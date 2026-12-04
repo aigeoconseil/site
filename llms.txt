@@ -2,7 +2,7 @@
 
 > AIGEO mesure si votre marque est citée quand un acheteur demande conseil à une IA, et vous dit quoi corriger. Test gratuit et audit à prix affiché.
 
-- Éditeur : Georges Hartmann, entrepreneur individuel, nom commercial Georges ADS, marque AIGEO, SIREN 103 768 628, Wasselonne (67310). Contact : contact@aigeoconseil.com.
+- Éditeur : Romain Boos, entrepreneur individuel, nom commercial AIGEO, SIREN 130 936 503, Marmoutier (67440). Contact : contact@aigeoconseil.com.
 - Cofondateurs : Georges Hartmann et Romain Boos.
 - Clients professionnels uniquement.
 - IA mesurées dans l'Audit : OpenAI (l'éditeur de ChatGPT) et Gemini (Google), avec recherche web. Gemini ne lance pas toujours de recherche sur le web. Quand il n'en lance pas, sa réponse est affichée mais n'est pas comptée.
