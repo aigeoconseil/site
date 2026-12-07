@@ -812,6 +812,33 @@ section.beyond-geo{padding:30px 0 70px;border-bottom:0}
   </section>
 
   <section>
+    <div class="wrap">
+      <h2>Pour apprendre à faire vous-même</h2>
+      <p class="lead">Un guide pratique pour fabriquer vous-même de courtes vidéos animées pour votre activité, avec Claude Code.</p>
+      <div class="grid start" style="max-width:560px;margin-top:32px">
+
+        <div class="plan">
+          <span class="badge soft">Guide pratique</span>
+          <h3>Créer des vidéos avec Claude</h3>
+          <div class="price"><b>99 €</b><span class="small">paiement unique</span></div>
+          <div class="grow">
+            <p class="small">Du brief à l'export, en faisant travailler Claude Code sur votre ordinateur. Le guide suit un exemple complet, plan par plan.</p>
+            <ul class="check">
+              <li>Le guide en PDF, 56 pages : 9 chapitres, 7 modèles, une grille de contrôle en 14 points et un glossaire</li>
+              <li>Un dossier d'exemple à télécharger, avec son résultat attendu pour vérifier le vôtre</li>
+              <li>9 vidéos d'environ 2 minutes, une par chapitre. Voix générée par IA</li>
+              <li>Accès dans votre espace dès la confirmation du paiement</li>
+            </ul>
+            <p class="tiny" style="margin-top:14px">Abonnement payant à Claude non compris. Mac ou Linux. Guide en accès libre, sans suivi et sans séance avec AIGEO.</p>
+          </div>
+          <div class="btns" style="margin-top:24px"><a class="cta full" href="/guide-videos/">Voir le guide</a></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section>
     <div class="wrap grid g3 start">
       <div>
         <h3>Paiement</h3>
@@ -1205,6 +1232,7 @@ PAGES.forEach(([id,label])=>{
 });
 {const v=document.createElement('a');v.href='/services/';v.textContent='Services';nav.insertBefore(v,nav.querySelector('button[data-id="methode"]'));}
 {const f=document.createElement('a');f.href='/faq/';f.textContent='FAQ';nav.insertBefore(f,nav.querySelector('button[data-id="contact"]'));}
+{const g=document.createElement('a');g.href='/guide-videos/';g.textContent='Guide vidéo';nav.insertBefore(g,nav.querySelector('button[data-id="methode"]'));}
 function go(id){
   id=ALIAS[id]||id;
   if(!document.getElementById(id)||!document.getElementById(id).classList.contains('page')) id='accueil';
