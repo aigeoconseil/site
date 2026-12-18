@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Fiche produit et IA : vérifier références et variantes · AIGEO</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Un cas réel de deux références proches dans Gemini, puis la vérification sur les fiches officielles. Découvrez quoi préciser sur votre catalogue.">
+<link rel="canonical" href="https://aigeoconseil.com/blog/ia-fiche-produit-reference-variante/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="L’IA rapproche deux produits : comment vérifier que la bonne référence ressort ?">
+<meta property="og:description" content="Un cas réel de deux références proches dans Gemini, puis la vérification sur les fiches officielles. Découvrez quoi préciser sur votre catalogue.">
+<meta property="og:url" content="https://aigeoconseil.com/blog/ia-fiche-produit-reference-variante/">
+<meta property="og:site_name" content="AIGEO">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:"Space Grotesk";src:url("/fonts/space-grotesk-var.woff2") format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url("/fonts/ibm-plex-sans-var.woff2") format("woff2");font-weight:100 700;font-stretch:85% 100%;font-style:normal;font-display:swap}
+:root{
+  --ink:#121216; --paper:#F5F5F7; --muted:#6B6B73; --line:#E4E2DC;
+  --accent:#6C10BF; --accent2:#D20DAD; --surface:#FFFFFF;
+  --g1:#6C10BF; --g2:#990DD2; --g3:#D20DAD;
+  --font-title:"Space Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --font-body:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+}
+[data-theme="dark"]{
+  --ink:#F2F2F4; --paper:#121216; --muted:#9A9AA6; --line:#2A2A34;
+  --accent:#C77DFF; --accent2:#E44FC6; --surface:#1A1A21;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--font-body);
+  font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;
+  transition:background .25s ease,color .25s ease;
+}
+h1,h2,h3,h4,.price b,.stat b{font-family:var(--font-title)}
+[data-theme="dark"] .grad{background-image:linear-gradient(90deg,#B57CF2,#C77DFF,#E44FC6)}
+
+a{color:inherit}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(31px,4.4vw,50px);font-weight:680}
+h2{font-size:clamp(23px,2.8vw,31px);font-weight:640;margin:46px 0 16px;scroll-margin-top:92px}
+h3{font-size:19px;font-weight:640;margin:34px 0 8px;scroll-margin-top:92px}
+p{margin:0 0 18px}
+.small{font-size:14.5px;color:var(--muted)}
+.tiny{font-size:13px;color:var(--muted)}
+.grad{background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:22px;height:72px;width:100%;padding:0 34px}
+.logo{height:27px;display:block}
+.bar>a:first-child{margin-right:auto}
+nav{display:flex;gap:2px;align-items:center;flex-wrap:wrap}
+nav a{font-size:15px;color:var(--muted);padding:8px 12px;border-radius:8px;text-decoration:none;transition:.15s}
+nav a:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.themebtn{width:38px;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;display:grid;place-items:center;margin-left:8px;flex:0 0 auto}
+.themebtn svg{width:17px;height:17px;stroke:var(--ink);fill:none;stroke-width:1.7}
+.cta{display:inline-block;background:var(--ink);color:var(--paper);border:0;font:inherit;font-size:16px;font-weight:600;padding:14px 26px;border-radius:9px;cursor:pointer;text-decoration:none;transition:.15s}
+.cta:hover{transform:translateY(-1px);opacity:.9}
+.cta.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+
+.wrap{max-width:760px;margin:0 auto;padding:0 28px}
+.hero{padding:64px 0 8px}
+.eyebrow{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:18px}
+.meta{font-size:14px;color:var(--muted);margin-top:22px;padding-bottom:26px;border-bottom:1px solid var(--line)}
+.chapo{font-size:clamp(18px,2vw,20px);color:var(--muted);margin:30px 0 8px}
+article{padding-bottom:20px}
+article ul{margin:0 0 20px;padding-left:22px}
+article li{margin-bottom:10px}
+figure{margin:38px 0}
+figure img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}
+figcaption{font-size:13px;color:var(--muted);margin-top:10px}
+.faq{border-top:1px solid var(--line);margin-top:14px;padding-top:6px}
+.faq .q{font-weight:640;margin:26px 0 6px}
+.end{margin:52px 0 20px;padding:30px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.end h3{margin:0 0 10px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.srcs{margin-top:48px;padding-top:26px;border-top:1px solid var(--line)}
+.srcs ol{padding-left:20px;margin:0}
+.srcs li{margin-bottom:12px;font-size:14px;color:var(--muted)}
+.srcs a{color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:34px 0 44px;font-size:13.5px;color:var(--muted)}
+@media(max-width:840px){
+  .bar{height:auto;padding:13px 20px;flex-wrap:wrap;gap:12px}
+  .logo{height:22px}
+  nav{width:100%;order:3;overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav a{white-space:nowrap;padding:7px 11px;font-size:14.5px}
+  .themebtn{margin-left:0}
+}
+@media(max-width:640px){ .hero{padding:40px 0 4px} .end{padding:22px} }
+@media(max-width:520px){nav a{padding:6px 5px;font-size:13px}}
+</style>
+
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="Une lettre d’écart, une fonction différente : GSR et GSB 18V-55.">
+<meta name="twitter:image" content="https://aigeoconseil.com/blog/ia-fiche-produit-reference-variante/cover.png">
+<link rel="stylesheet" href="/brand/motion.css">
+<script src="/brand/motion.js" defer></script>
+<meta property="og:image" content="https://aigeoconseil.com/blog/ia-fiche-produit-reference-variante/cover.png"><meta name="aigeo-content-id" content="AGC-6995cf4d-1302-449b-873b-51daf2f102a5"><meta name="aigeo-content-digest" content="81cc2577bec600e2acc2f4e37bf021073a45dcbb4e05c74d1fdc8e14875700da"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"L’IA rapproche deux produits : comment vérifier que la bonne référence ressort ?","description":"Un cas réel de deux références proches dans Gemini, puis la vérification sur les fiches officielles. Découvrez quoi préciser sur votre catalogue.","image":"https://aigeoconseil.com/blog/ia-fiche-produit-reference-variante/cover.png","datePublished":"2026-12-18T07:04:42.171Z","dateModified":"2026-12-18T07:04:42.171Z","author":{"@type":"Organization","name":"AIGEO","url":"https://aigeoconseil.com/"},"publisher":{"@type":"Organization","name":"AIGEO","url":"https://aigeoconseil.com/"},"mainEntityOfPage":"https://aigeoconseil.com/blog/ia-fiche-produit-reference-variante/"}</script><style>article figure{margin:30px 0}article figure img{width:100%;height:auto;border-radius:12px}article p+p{margin-top:1.1em}</style></head>
+<body>
+
+<header>
+  <div class="bar">
+    <a href="/"><img class="logo" id="logo" alt="AIGEO" src="/brand/aigeo-logo-noir.svg"></a>
+    <nav>
+      <a href="/#accueil">Accueil</a>
+      <a href="/#offres">Offres</a>
+      <a href="/services/">Services</a>
+      <a href="/guide-videos/">Guide vidéo</a>
+      <a href="/#methode">Méthode</a>
+      <a href="/#blog">Blog</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/#contact">Contact</a>
+      <a href="https://espace.aigeoconseil.com">Espace client</a>
+    </nav>
+    <button class="themebtn" onclick="toggleTheme()" aria-label="Changer de thème">
+      <svg id="ticon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="wrap"><div class="hero"><div class="eyebrow">Méthode AIGEO</div><h1>L’IA rapproche deux produits : comment vérifier que la bonne référence ressort ?</h1><div class="meta">Publié le 18 décembre 2026 · AIGEO</div></div><article><figure><img src="cover.png" alt="Une lettre d’écart, une fonction différente : GSR et GSB 18V-55." width="1200" height="675" loading="eager"></figure><p>Deux références produit se ressemblent presque à l&#39;identique. Pourtant, une seule correspond à une fonctionnalité très concrète. Si une IA les cite ensemble, sans expliquer cette différence, le client doit encore chercher la bonne version. Pour le responsable d’un catalogue, c’est un bon point de départ : montrer clairement les différences que le client doit comprendre avant de choisir.</p>
+<h2>Le relevé : une question d’achat, deux références rapprochées</h2>
+<p>Le 16 novembre 2026, nous avons posé à Gemini, dans une conversation neuve, la question : « Quelle perceuse-visseuse acheter pour bricoler à la maison ? ». Le modèle affiché était 3.5 Flash-Lite. C&#39;est un exemple réel, archivé, sans relation client avec les marques évoquées.</p>
+<p>La réponse classait ses propositions par profil d&#39;utilisation. Parmi les produits proposés comme valeurs sûres, elle regroupait deux références très proches, GSR et GSB 18V-55, sans expliquer ce qui les distinguait. Dans le même relevé, la présence ou l&#39;absence de percussion faisait partie des critères d’achat. C&#39;est précisément cette différence que le lecteur aurait eu besoin de retrouver.</p>
+<p>Nous ne prétendons pas que la réponse affirmait explicitement que les deux produits avaient la même fonctionnalité. Le problème observable est une distinction importante laissée implicite, pas une erreur de classement démontrée.</p>
+<h2>Ouvrir les deux fiches officielles</h2>
+<p>Le fabricant présente la <a href="https://www.bosch-professional.com/fr/fr/products/gsr-18v-55-06019H5205" target="_blank" rel="noopener noreferrer">référence GSR 18V-55</a> comme une perceuse-visseuse sans fil. La <a href="https://www.bosch-professional.com/fr/fr/products/gsb-18v-55-06019H5301" target="_blank" rel="noopener noreferrer">référence GSB 18V-55</a> est présentée comme une perceuse-visseuse à percussion. La <a href="https://www.bosch-professional.com/binary/manualsmedia/o402762v21_160992A7XG_202211.pdf#page=22" target="_blank" rel="noopener noreferrer">notice commune aux deux références</a> distingue également leurs usages.</p>
+<p>Les deux fiches sont des sources primaires qui permettent de retrouver la différence. Nous les avons consultées le 13 décembre 2026, après le relevé initial. Elles ne prouvent pas que Gemini avait consulté ces pages en novembre. Dans la réponse archivée, les sources visibles à côté de ces propositions étaient des liens vers YouTube.</p>
+<p>Ce cas ne constitue pas un conseil d&#39;utilisation d&#39;un outil. Nous examinons la manière dont deux références sont décrites, et non leur aptitude à un travail concret.</p>
+<h2>Ce qu&#39;un responsable de catalogue peut vérifier aujourd&#39;hui</h2>
+<p>Si vous proposez plusieurs versions d&#39;un même produit ou service, prenez deux fiches dont les références, les noms ou les caractéristiques sont proches.</p><figure><img src="explanation.png" alt="Comparaison de la désignation des deux références sur les fiches officielles consultées." width="1200" height="675" loading="lazy"></figure>
+<p>Commencez par mettre en regard les informations discriminantes : référence exacte, fonction disponible, conditions d&#39;usage, contenu du produit ou du kit. Assurez-vous que la différence est décrite dans le contenu visible de chaque page. Le client doit pouvoir l&#39;identifier sans parcourir dix documents.</p>
+<p>Vérifiez ensuite ce qui est publié chez les revendeurs ou sur les autres pages que vous contrôlez. Une photo identique ou une description commune n&#39;est pas nécessairement problématique ; en revanche, un texte qui efface une différence importante peut obliger l&#39;acheteur à refaire sa recherche.</p>
+<p>Enfin, contrôlez les données produit structurées lorsqu&#39;elles existent. Elles doivent correspondre au contenu affiché. <a href="https://developers.google.com/search/docs/appearance/structured-data/product" target="_blank" rel="noopener noreferrer">Google recommande de présenter des informations produit cohérentes et précises</a>. Le balisage n&#39;est pas une garantie que les réponses IA reprendront la bonne variante.</p>
+<h2>Un exemple de correction éditoriale</h2>
+<p>Imaginez deux versions d&#39;un équipement, A et B, dont seule la version B propose une fonction supplémentaire.</p>
+<h2>Avant : « Les modèles A et B sont polyvalents et adaptés à de nombreux usages. »</h2>
+<p>Après : « Modèle A : fonction standard. Modèle B : même fonction standard et fonctionnalité supplémentaire X. Vérifiez la référence avant de choisir. »</p>
+<p>Cet exemple est volontairement fictif. Dans une vraie fiche, on remplace X par la caractéristique vérifiée, avec ses limites, et on renvoie vers les documents du fabricant. Il est inutile d&#39;ajouter une fonctionnalité que le produit ne possède pas.</p>
+<h2>Comment vérifier après la correction ?</h2>
+<p>Conservez l&#39;ancienne formulation et une copie datée de la page. Puis testez une question générale et une question qui inclut le critère discriminant. Gardez les deux réponses, les passages exacts et les sources. Si la nouvelle réponse distingue mieux les variantes, notez ce constat et ses conditions. Ne concluez pas, à partir d&#39;un essai unique, que la correction a causé le changement.</p>
+<p>Votre catalogue peut contenir des différences que vos clients ne retrouvent pas dans les réponses IA. Le <a href="https://app.aigeoconseil.com/scan" target="_blank" rel="noopener noreferrer">test gratuit AIGEO</a> est un premier point de départ ; le <a href="https://aigeoconseil.com/tarifs/#audit" target="_blank" rel="noopener noreferrer">diagnostic de visibilité IA</a> permet d&#39;approfondir les situations d&#39;achat adaptées à votre activité. L&#39;ambition n&#39;est pas de promettre une place, mais de mieux comprendre les réponses et les informations à clarifier.</p><div class="srcs"><h2>Sources consultées</h2><ul><li><a href="https://www.bosch-professional.com/fr/fr/products/gsr-18v-55-06019H5205" target="_blank" rel="noopener noreferrer">Bosch Professional — GSR 18V-55</a> · vérifiée le 2026-12-13</li><li><a href="https://www.bosch-professional.com/fr/fr/products/gsb-18v-55-06019H5301" target="_blank" rel="noopener noreferrer">Bosch Professional — GSB 18V-55</a> · vérifiée le 2026-12-13</li><li><a href="https://www.bosch-professional.com/binary/manualsmedia/o402762v21_160992A7XG_202211.pdf#page=22" target="_blank" rel="noopener noreferrer">Bosch — Notice GSR et GSB</a> · vérifiée le 2026-12-13</li><li><a href="https://developers.google.com/search/docs/appearance/structured-data/product" target="_blank" rel="noopener noreferrer">Google — Données structurées de produit</a> · vérifiée le 2026-12-13</li></ul></div></article>
+
+  <footer>
+    © 2026 AIGEO · Georges Hartmann &amp; Romain Boos<br>
+    Visibilité des marques dans les réponses génératives · <a href="/#blog">Retour au blog</a> · <a href="/mentions-legales/">Mentions légales</a> · <a href="/confidentialite/">Confidentialité</a>
+  <div class="small" style="margin-top:8px"><a href="/#blog">Blog</a> · <a href="/#commerces">Commerces</a> · <a href="https://espace.aigeoconseil.com">Espace client</a> · <a href="https://www.instagram.com/aigeo.conseil/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@aigeo.conseil" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.linkedin.com/company/agence-aigeo/" target="_blank" rel="noopener">LinkedIn</a></div></footer>
+</main>
+
+
+
+
+<script>
+const SUN='<path d="M12 4V2m0 20v-2m8-8h2M2 12h2m13.7-5.7 1.4-1.4M4.9 19.1l1.4-1.4m0-11.4L4.9 4.9m14.2 14.2-1.4-1.4"/><circle cx="12" cy="12" r="4"/>';
+const MOON='<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+function applyTheme(t){
+  document.documentElement.dataset.theme=t;
+  document.getElementById('logo').src=(t==='dark')?'/brand/aigeo-logo-blanc.svg':'/brand/aigeo-logo-noir.svg';
+  document.getElementById('ticon').innerHTML=(t==='dark')?SUN:MOON;
+}
+function toggleTheme(){
+  const next=document.documentElement.dataset.theme==='dark'?'light':'dark';
+  applyTheme(next);
+  try{localStorage.setItem('aigeo-theme',next)}catch(e){}
+}
+let start='light';
+try{
+  const s=localStorage.getItem('aigeo-theme');
+  if(s) start=s;
+  else if(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches) start='dark';
+}catch(e){}
+applyTheme(start);
+</script>
+</body>
+</html>
