@@ -5,14 +5,14 @@
 - Éditeur : Romain Boos, entrepreneur individuel, nom commercial AIGEO, SIREN 130 936 503, Marmoutier (67440). Contact : contact@aigeoconseil.com.
 - Cofondateurs : Georges Hartmann et Romain Boos.
 - Clients professionnels uniquement.
-- IA mesurées dans l'Audit : OpenAI (l'éditeur de ChatGPT) et Gemini (Google), avec recherche web. Gemini ne lance pas toujours de recherche sur le web. Quand il n'en lance pas, sa réponse est affichée mais n'est pas comptée.
+- IA mesurées dans l'Audit : OpenAI (l'éditeur de ChatGPT) et Gemini (Google), avec recherche web. Gemini ne lance pas toujours de recherche sur le web. Quand il n'en lance pas, la question peut lui être reposée une fois avec une consigne de recherche, et nous vous l'indiquons. S'il ne cherche toujours pas, sa réponse n'est pas comptée.
 - Ce qu'aucune offre ne promet : aucune position, aucune citation, aucune progression dans les réponses des assistants IA.
 - Liste complète des pages : https://aigeoconseil.com/sitemap.xml
 
 ## Offres
 
 - [Test gratuit](https://app.aigeoconseil.com/scan): Trois situations adaptées à votre activité, une seule IA (OpenAI, l'éditeur de ChatGPT) et un résultat immédiat après traitement. Gratuit, sans obligation d'achat.
-- [Audit AIGEO, 149 €](https://aigeoconseil.com/tarifs/#audit): 20 questions d'acheteur propres à votre activité, posées à OpenAI (l'éditeur de ChatGPT) et à Gemini (Google) avec recherche web, 2 essais au plus par question, puis un diagnostic et vos actions prioritaires dans votre espace AIGEO. Le nombre de réponses exploitables n'est pas garanti. Gemini ne lance pas toujours de recherche sur le web. Quand il n'en lance pas, sa réponse est affichée mais n'est pas comptée. Paiement unique.
+- [Audit AIGEO, 149 €](https://aigeoconseil.com/tarifs/#audit): 20 questions d'acheteur propres à votre activité, posées à OpenAI (l'éditeur de ChatGPT) et à Gemini (Google) avec recherche web, 2 essais au plus par question, puis un diagnostic et vos actions prioritaires dans votre espace AIGEO. Le nombre de réponses exploitables n'est pas garanti. Gemini ne lance pas toujours de recherche sur le web. Quand il n'en lance pas, la question peut lui être reposée une fois avec une consigne de recherche, et nous vous l'indiquons. S'il ne cherche toujours pas, sa réponse n'est pas comptée. Paiement unique.
 - [Expert](https://aigeoconseil.com/tarifs/#sur-mesure): Les corrections identifiées par l'audit, livrées à date. À partir de 500 €.
 - [Pilote](https://aigeoconseil.com/tarifs/#sur-mesure): Nous pilotons le sujet avec vous, de la mesure à la publication. 699 € par mois.
 - [Guide « Créer des vidéos avec Claude », 99 €](https://aigeoconseil.com/guide-videos/): Guide pratique de 56 pages, dossier d'exemple et 9 vidéos pour créer de courtes vidéos animées avec Claude Code. Paiement unique, guide en accès libre, sans suivi. [Conditions de vente du guide](https://aigeoconseil.com/conditions-generales/guide-videos/).
