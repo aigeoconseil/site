@@ -438,7 +438,7 @@ section.beyond-geo{padding:30px 0 70px;border-bottom:0}
     <button class="logo-home" type="button" onclick="go('accueil')" aria-label="Accueil AIGEO"><img class="logo" id="logo" src="/brand/aigeo-logo-noir.svg" alt=""></button>
     <nav id="nav"></nav>
     <a class="espace-link" href="https://espace.aigeoconseil.com">Espace client</a>
-    <a class="cta glass-primary header-test-cta" href="https://app.aigeoconseil.com/scan" data-cta-location="header">Test gratuit</a>
+    <a class="cta glass-primary header-test-cta" href="https://app.aigeoconseil.com/scan?src=site" data-cta-location="header">Test gratuit</a>
     <button class="themebtn" onclick="toggleTheme()" aria-label="Changer de thème">
       <svg id="ticon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
     </button>
@@ -464,6 +464,7 @@ section.beyond-geo{padding:30px 0 70px;border-bottom:0}
     <div class="hero-secondary">
       <button class="cta glass-secondary" onclick="document.getElementById('test-gratuit').scrollIntoView({behavior:'smooth'})">Voir comment fonctionne le test</button>
     </div>
+    <p class="small"><a class="ilink" href="#commerces" onclick="go('commerces');return false">Commerce ou artisan ? Voir votre page</a></p>
   </div>
 
   <section>
@@ -527,7 +528,7 @@ section.beyond-geo{padding:30px 0 70px;border-bottom:0}
           </div>
           <div class="test-next">
             <h3>Et votre entreprise ?</h3>
-            <a class="cta big" href="https://app.aigeoconseil.com/scan" data-cta-location="middle">Tester mon entreprise gratuitement</a>
+            <a class="cta big" href="https://app.aigeoconseil.com/scan?src=site" data-cta-location="middle">Tester mon entreprise gratuitement</a>
           </div>
           <div class="test-next test-after">
           <p class="small">Après le test, échangeons sur votre résultat. L'Audit AIGEO va plus loin : il pose 20 questions d'acheteur propres à votre activité à OpenAI (l'éditeur de ChatGPT), à Gemini (Google) et à Claude (Anthropic), et analyse leurs réponses pour voir si votre entreprise y est nommée, et sur quelles sources ces IA s'appuient. Il transforme ensuite ces preuves en diagnostic et en actions.</p>
@@ -587,7 +588,7 @@ section.beyond-geo{padding:30px 0 70px;border-bottom:0}
     <div class="wrap">
       <h2>Pour qui</h2>
       <p class="lead">Des marques qui vendent un produit que l'on n'achète pas sans demander conseil : literie, nutrition animale, équipement sportif, mobilier, matériel technique, cosmétique. Nous travaillons à distance avec les marques e-commerce et nous nous déplaçons en Alsace pour les <a class="ilink" href="#commerces" onclick="go('commerces');return false">commerces et artisans</a>.</p>
-      <div class="cta-band"><p>Votre marque est-elle citée par les IA&nbsp;?<small>Test gratuit · 3 situations · résultat en ligne</small></p><div class="btns"><a class="cta big" href="https://app.aigeoconseil.com/scan" data-cta-location="final">Tester mon entreprise gratuitement</a><button class="cta big ghost" onclick="go('contact')">Parler à AIGEO</button></div></div>
+      <div class="cta-band"><p>Votre marque est-elle citée par les IA&nbsp;?<small>Test gratuit · 3 situations · résultat en ligne</small></p><div class="btns"><a class="cta big" href="https://app.aigeoconseil.com/scan?src=site" data-cta-location="final">Tester mon entreprise gratuitement</a><button class="cta big ghost" onclick="go('contact')">Parler à AIGEO</button></div></div>
     </div>
   </section>
 
@@ -599,41 +600,7 @@ section.beyond-geo{padding:30px 0 70px;border-bottom:0}
       <div class="reading-links">
         <a class="post" href="/blog/ia-confond-entreprises-meme-nom/" style="text-decoration:none"><img src="/blog/ia-confond-entreprises-meme-nom/cover.png" alt="Deux entreprises fictives portent le nom Atelier X. Une plaque en laiton sur une porte bleu nuit fait face à une plaque émaillée sur une porte mauve." width="1200" height="675" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 28 décembre 2026</div><h3>Votre entreprise porte le même nom qu’une autre : comment repérer une confusion dans les réponses IA</h3><p class="small grow">Deux commerces ont le même nom. Vérifiez l&#39;activité, l&#39;adresse, le domaine et les pages associées avec un protocole de désambiguïsation.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
         <a class="post" href="/blog/ia-lien-reservation-site-officiel-intermediaire/" style="text-decoration:none"><img src="/blog/ia-lien-reservation-site-officiel-intermediaire/cover.png" alt="Où mène le lien de réservation de l’IA ? Deux chemins violets aboutissent à deux tickets de restaurant." width="1200" height="675" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 27 décembre 2026</div><h3>L’IA vous recommande : le lien mène-t-il à votre réservation officielle ?</h3><p class="small grow">Vérifiez où un assistant envoie un client qui veut réserver, commander ou prendre rendez-vous. Une méthode concrète pour contrôler le bon parcours.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/retours-apres-fetes-conditions-produit-ia/" style="text-decoration:none"><img src="/blog/retours-apres-fetes-conditions-produit-ia/cover.png" alt="Retours après les fêtes. Une flèche en demi-tour sort d’un colis ouvert portant une étiquette vierge." width="1200" height="675" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 26 décembre 2026</div><h3>Retours après les fêtes : les quatre informations que votre fiche produit devrait rendre visibles</h3><p class="small grow">Délai, produit concerné, démarche et frais : vérifiez la lisibilité de votre politique de retour et les exceptions temporaires après les fêtes.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/avis-clients-criteres-choix-ia/" style="text-decoration:none"><img src="/blog/avis-clients-criteres-choix-ia/cover.png" alt="Avis clients. Que vérifier derrière un conseil d’IA ? Deux fiches annotées dans un carnet évoquent le calme et le bruit, sans note ni témoignage réel." width="1200" height="675" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 25 décembre 2026</div><h3>Les avis clients peuvent-ils éclairer un conseil d’IA ? Ce qu’il faut vérifier</h3><p class="small grow">Une note moyenne ne suffit pas pour comprendre ce qu&#39;un acheteur cherche. Apprenez à examiner les avis, le lieu, la date et les critères exacts.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/horaires-exceptionnels-google-fetes-visibilite-ia/" style="text-decoration:none"><img src="/blog/horaires-exceptionnels-google-fetes-visibilite-ia/cover.png" alt="Mise en situation. Sur la vitrine d’une boulangerie, une ardoise indique la fermeture à 13 h le 24 décembre et le retrait des commandes jusqu’à midi." width="1200" height="675" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 24 décembre 2026</div><h3>Horaires exceptionnels : votre magasin est-il vraiment ouvert quand l’IA le conseille ?</h3><p class="small grow">Avant un jour férié, vérifiez les horaires spéciaux de votre établissement et les pages que les assistants peuvent consulter. Un parcours simple et daté.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/date-limite-commande-livraison-ia/" style="text-decoration:none"><img src="/blog/date-limite-commande-livraison-ia/cover.png" alt="Mise en situation. Jusqu’à quand commander pour les fêtes ? Un colis au ruban violet repose devant un calendrier où le 23 est entouré." width="1200" height="675" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 23 décembre 2026</div><h3>Livraison avant une fête : rendre la vraie date limite de commande compréhensible</h3><p class="small grow">Expédition, livraison et retrait sont trois échéances différentes. Une méthode concrète pour rendre vos délais de commande lisibles avant les fêtes.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/search-console-mesurer-visibilite-ia-google/" style="text-decoration:none"><img src="/blog/search-console-mesurer-visibilite-ia-google/cover.png" alt="Vos pages dans les réponses IA de Google. Une fenêtre découpée dans une page en papier s’ouvre sur un paysage violet que pointe un curseur." width="1200" height="675" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 22 décembre 2026</div><h3>Votre site apparaît dans les réponses IA de Google : que mesurer dans Search Console ?</h3><p class="small grow">Google Search Console permet de suivre les impressions et clics liés aux fonctions IA. Découvrez comment les interpréter page par page et décider quoi améliorer.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/chatgpt-sources-independantes/" style="text-decoration:none"><img src="/blog/chatgpt-sources-independantes/cover.png" alt="Trois documents reprennent le même passage surligné. Les trois tracés violets se rejoignent en un seul point. Trois liens. Une seule origine ?" width="1200" height="675" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 21 décembre 2026</div><h3>ChatGPT cite trois sites : comment vérifier si les sources sont indépendantes ?</h3><p class="small grow">Trois liens peuvent reprendre la même information. Apprenez à remonter à la source originale et à vérifier ce que l&#39;IA affirme sur votre entreprise.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/ia-fiche-produit-reference-variante/" style="text-decoration:none"><img src="/blog/ia-fiche-produit-reference-variante/cover.png" alt="Une lettre d’écart, une fonction différente : GSR et GSB 18V-55." width="1200" height="675" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 18 décembre 2026</div><h3>L’IA rapproche deux produits : comment vérifier que la bonne référence ressort ?</h3><p class="small grow">Un cas réel de deux références proches dans Gemini, puis la vérification sur les fiches officielles. Découvrez quoi préciser sur votre catalogue.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
         <a class="post" href="/blog/chatgpt-recommande-concurrent-que-verifier/" style="text-decoration:none"><img src="/blog/chatgpt-recommande-concurrent-que-verifier/cover.png" alt="ChatGPT recommande un concurrent : réponse, source, action." width="1200" height="675" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 14 décembre 2026</div><h3>ChatGPT recommande un concurrent : que vérifier en premier ?</h3><p class="small grow">Un cas réel de recommandation ChatGPT : ouvrez la source, vérifiez les critères d&#39;achat, corrigez votre page et reprenez le relevé.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/apres-la-prestation-quels-fichiers-gardez-vous/" style="text-decoration:none"><img src="/blog/apres-la-prestation-quels-fichiers-gardez-vous/7ca7a4b8a3b083eccf586afee34dc0973a0f0af942ecc51ef7e71aa14c333d77.png" alt="Couverture de l’article Le rendu. Et les fichiers. Texte : Le rendu. Et les fichiers. Précisez ce que le client reçoit." width="1600" height="900" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 13 novembre 2026</div><h3>Après la prestation, quels fichiers gardez-vous ?</h3><p class="small grow">Faire distinguer un rendu final des fichiers nécessaires pour modifier ou reprendre un travail, sans affirmer un droit de propriété automatique.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/livrer-a-une-adresse-ne-dit-pas-comment-entrer/" style="text-decoration:none"><img src="/blog/livrer-a-une-adresse-ne-dit-pas-comment-entrer/f5b352a71b55801f2b850a28e791299d166b177b3594bf5e90ef3983538bc93b.png" alt="Couverture de l’article Livrer. Et pouvoir entrer. Texte : Livrer. Et pouvoir entrer. L’accès change la prestation." width="1600" height="900" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 11 novembre 2026</div><h3>Livrer à une adresse ne dit pas comment entrer.</h3><p class="small grow">Rendre visibles les conditions physiques de réception à vérifier pour une commande volumineuse, sans promettre un service de pose.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/une-piece-ou-une-serie-dites-ce-que-vous-vendez/" style="text-decoration:none"><img src="/blog/une-piece-ou-une-serie-dites-ce-que-vous-vendez/2714d236d29f169774091ca2d06adc47d86b775e6a95ba000b270a57a31dab5b.png" alt="Couverture de l’article Une pièce. Ou une série. Texte : Une pièce. Ou une série. Dites ce que vous vendez." width="1600" height="900" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 9 novembre 2026</div><h3>Une pièce ou une série : dites ce que vous vendez.</h3><p class="small grow">Permettre à l’acheteur de reconnaître si une commande unitaire ou une série est possible avant de prendre contact.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/photo-texte-service-visibilite-ia/" style="text-decoration:none"><img src="/blog/photo-texte-service-visibilite-ia/e1d43fc8264b8017dad6dc8edd8cac764f1badcef27991b63c8045c27415578c.png" alt="Votre plus belle photo ne dit pas tout de votre service. Illustration conceptuelle, composition A." width="1600" height="900" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 2 novembre 2026</div><h3>Votre plus belle photo ne dit pas tout de votre service.</h3><p class="small grow">Ajoutez sous une réalisation ce que vous avez réellement fait, pour qui et dans quelle zone. Une méthode AIGEO sans résultat ni visibilité garantis.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/reecrire-reponse-faq-perimetre-condition/" style="text-decoration:none"><img src="/blog/reecrire-reponse-faq-perimetre-condition/cover.png" alt="FAQ · ÉCRIRE · Une réponse précise. · Une promesse · maîtrisée. · entreprise.example / maintenance · La refonte est distincte. · Corrections de contenu · prévues au contrat. · La condition garde son sens. · Méthode AIGEO · Pour dirigeants de TPE / PME · Une décision. Une réponse. Une limite. · aigeoconseil.com · Exemple fictif · Méthode AIGEO · Aucune visibilité garantie.. Interface illustrative entièrement fictive ; aucune offre réelle ou preuve de résultat." width="1600" height="900" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 30 octobre 2026</div><h3>Réécrire une réponse de FAQ sans ajouter de promesse</h3><p class="small grow">Une démonstration fictive pour répondre directement, nommer une prestation et conserver sa condition sans ajouter de promesse.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/reponse-ia-lire-la-source/" style="text-decoration:none"><img src="/blog/reponse-ia-lire-la-source/cover.png" alt="Un lien est un début. Lisez la source. Couverture AIGEO accompagnée d’une illustration fictive du sujet." width="1800" height="1000" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 28 octobre 2026</div><h3>Un lien dans une réponse IA : prenez le temps de lire la source</h3><p class="small grow">Un titre ou un lien ne suffit pas à vérifier une réponse. Une méthode simple pour lire le passage utile, son contexte et la date de l’information.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/correction-contenu-observer-visibilite-ia/" style="text-decoration:none"><img src="/blog/correction-contenu-observer-visibilite-ia/b53c3d038eb25c16f71a6c33321bac13847f94619357b3eb9d89bafc0b610deb.png" alt="Deux états d’une page fictive clarifient la zone de service ; la correction est documentée et son effet reste à observer." width="1600" height="900" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 26 octobre 2026</div><h3>Après une correction, conservez ce qui a vraiment changé</h3><p class="small grow">Après une correction du site, conservez les changements et des relevés comparables pour interpréter la visibilité IA sans promettre un effet garanti.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/mieux-presenter-entreprise-en-ligne-premieres-actions/" style="text-decoration:none"><img src="/blog/mieux-presenter-entreprise-en-ligne-premieres-actions/cover.png" alt="Nom. Métier. Zone. Commencez par là. Couverture AIGEO accompagnée d’une illustration fictive du sujet." width="1800" height="1000" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 23 octobre 2026</div><h3>Par où commencer pour mieux présenter votre entreprise en ligne ?</h3><p class="small grow">Nom, activité, clients, zone et conditions : une première vérification simple pour rendre votre entreprise plus compréhensible sur votre site et vos profils.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/citation-ia-verifier-passage-source/" style="text-decoration:none"><img src="/blog/citation-ia-verifier-passage-source/cover_v2.png" alt="Un lien ne suffit pas : deux maillons 3D à droite, titre à gauche, sur fond anthracite. Signature AIGEO." width="1600" height="900" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 21 octobre 2026</div><h3>Une citation se vérifie dans le passage source</h3><p class="small grow">Une citation ne se lit pas seule. Retrouvez le passage source et ses conditions pour vérifier une affirmation sur votre entreprise.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/entreprise-citee-ou-recommandee/" style="text-decoration:none"><img src="/blog/entreprise-citee-ou-recommandee/cover-v2.png" alt="Être cité ne signifie pas être recommandé : quatre états de lecture." width="1200" height="675" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 19 octobre 2026</div><h3>Comment savoir si ChatGPT recommande vraiment votre entreprise ?</h3><p class="small grow">Distinguez une citation de marque, une recommandation, une réserve et une absence dans ChatGPT. Vérifiez la question, le passage et les sources.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/client-cherche-solution-avant-votre-nom/" style="text-decoration:none"><img src="/blog/client-cherche-solution-avant-votre-nom/cover.png" alt="Il cherche une solution. Pas forcément votre nom. Couverture AIGEO accompagnée d’une illustration fictive du sujet." width="1800" height="1000" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 16 octobre 2026</div><h3>Votre client cherche une solution avant de chercher votre nom</h3><p class="small grow">Une présentation de marque et une recherche de prestataire répondent à deux besoins différents. Apprenez à partir d’une vraie question de client.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/geo-explique-simplement-entreprises/" style="text-decoration:none"><img src="/blog/geo-explique-simplement-entreprises/cover.png" alt="Le GEO, en mots simples. Couverture AIGEO accompagnée d’une illustration fictive du sujet." width="1800" height="1000" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 14 octobre 2026</div><h3>Le GEO, expliqué simplement aux entreprises</h3><p class="small grow">Le GEO concerne la présence de votre entreprise dans les réponses des IA. Comprenez le sujet avec un exemple simple et une première action utile.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/aigeo-comprendre-place-reponses-ia/" style="text-decoration:none"><img src="/blog/aigeo-comprendre-place-reponses-ia/cover.png" alt="AIGEO, concrètement. Couverture AIGEO accompagnée d’une illustration fictive du sujet." width="1800" height="1000" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 12 octobre 2026</div><h3>AIGEO : comprendre votre place dans les réponses des IA</h3><p class="small grow">Découvrez l’approche AIGEO : partir des questions de vos clients, examiner les réponses des IA et choisir les premières informations à améliorer.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/robots-ia-recherche-entrainement/" style="text-decoration:none"><img src="/blog/robots-ia-recherche-entrainement/cover_access_v3.png" alt="Deux chemins indépendants partent d’un site : recherche et entraînement. Chaque chemin possède son propre contrôle. Schéma de principe, sans état réel de site." width="1600" height="900" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 9 octobre 2026</div><h3>Recherche et entraînement : deux accès à distinguer</h3><p class="small grow">Recherche et entraînement ont des usages distincts. Voici les questions à poser avant de modifier les accès des robots sur votre site.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/coherence-informations-entreprise-visibilite/" style="text-decoration:none"><img src="/blog/coherence-informations-entreprise-visibilite/cover_pilot_v2.png" alt="Deux supports de la même entreprise fictive : accompagnement à distance en France et déplacements dans une région. Vérifier les conditions avant de conclure à une contradiction." width="1600" height="900" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 8 octobre 2026</div><h3>Votre entreprise raconte-t-elle la même histoire partout ?</h3><p class="small grow">Nom, activité, zone de service et coordonnées : une méthode pour vérifier la cohérence des informations de votre entreprise sur ses supports.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/geo-vs-seo-ce-qui-change/" style="text-decoration:none">
-          <div class="meta">Méthode · 6 min</div>
-          <h3>GEO vs SEO : ce qui change quand Google répond à votre place</h3>
-          <p class="small grow">Comprendre la différence entre être trouvé dans les résultats et être cité dans une réponse.</p>
-          <p class="small mb0"><b>Lire l'article &rarr;</b></p>
-        </a>
-        <a class="post" href="/blog/requetes-conversationnelles-achat/" style="text-decoration:none">
-          <div class="meta">Comportement d'achat · 6 min</div>
-          <h3>Ce que les Français demandent à l'IA avant d'acheter</h3>
-          <p class="small grow">Les questions posées avant l'achat et ce qu'elles changent pour une entreprise.</p>
-          <p class="small mb0"><b>Lire l'article &rarr;</b></p>
-        </a>
       </div>
       <div class="btns"><button class="cta ghost" type="button" onclick="go('blog')">Voir tous les articles</button></div>
     </div>
@@ -683,7 +650,7 @@ section.beyond-geo{padding:30px 0 70px;border-bottom:0}
   <div class="wrap hero">
     <div class="eyebrow">Méthode</div>
     <h1>Mesurer, comprendre,<br><span class="grad">corriger.</span></h1>
-    <p class="lead" style="margin-top:24px">Quatre étapes. La première est facturée et se suffit à elle-même : vous pouvez vous arrêter là et repartir avec un document exploitable par n'importe qui.</p>
+    <p class="lead" style="margin-top:24px">Quatre étapes. L'Audit couvre les trois premières et se suffit à lui-même : vous pouvez vous arrêter là et repartir avec un document exploitable par n'importe qui.</p>
   </div>
 
   <section>
@@ -691,7 +658,7 @@ section.beyond-geo{padding:30px 0 70px;border-bottom:0}
       <div class="card">
         <div class="num">1</div>
         <h3>Cartographier les questions</h3>
-        <p class="small mb0">Nous reconstituons les questions réelles de vos acheteurs, dans leurs mots, à chaque étape : découverte, comparaison, objection, cas particulier. Ce sont ces questions qui sont posées aux modèles, pas vos mots-clés.</p>
+        <p class="small mb0">Nous préparons les questions que vos acheteurs peuvent poser, dans leurs mots, à partir de votre activité, de vos clients et de votre zone. Ce sont ces questions qui sont posées aux modèles, pas vos mots-clés.</p>
       </div>
       <div class="card">
         <div class="num">2</div>
@@ -701,12 +668,12 @@ section.beyond-geo{padding:30px 0 70px;border-bottom:0}
       <div class="card">
         <div class="num">3</div>
         <h3>Diagnostiquer</h3>
-        <p class="small mb0">Nous remontons aux causes : quelles sources le modèle a consultées, quels attributs manquent à vos fiches, quelles pages existent chez vos concurrents et pas chez vous, où votre nom est mal associé.</p>
+        <p class="small mb0">Nous relevons ce qui peut être corrigé : quelles sources les réponses citent, quels attributs manquent à vos fiches, quelles pages existent chez vos concurrents et pas chez vous, où votre nom est mal associé.</p>
       </div>
       <div class="card">
         <div class="num">4</div>
         <h3>Restructurer, puis re-mesurer</h3>
-        <p class="small mb0">Catalogue produit, données structurées, corpus éditorial, présence sur les sources tierces. Puis on repose exactement les mêmes questions, et on compare au relevé initial. C'est la seule preuve qui compte.</p>
+        <p class="small mb0">Catalogue produit, données structurées, corpus éditorial, présence sur les sources tierces. Puis on repose exactement les mêmes questions, et on compare au relevé initial. Nous montrons ce qui a changé, sans affirmer que la correction en est la cause.</p>
       </div>
     </div>
   </section>
@@ -760,7 +727,7 @@ section.beyond-geo{padding:30px 0 70px;border-bottom:0}
               <li>Un diagnostic et vos actions prioritaires</li>
               <li>Résultats sous 5 jours ouvrés après le paiement, délai suspendu tant que vos questions ne sont pas confirmées, dans votre espace AIGEO</li>
             </ul>
-            <p class="tiny" style="margin-top:14px"><span data-bf-deduction>149 € déduits</span> de l'Expert ou du Pilote si vous les commandez dans les 30 jours suivant votre Audit. Une seule déduction par Audit.</p>
+            <p class="tiny" style="margin-top:14px"><span data-bf-deduction>Le montant payé pour votre Audit est déduit</span> de l'Expert ou du Pilote si vous acceptez le devis dans les 30 jours suivant vos résultats. Une seule déduction par Audit.</p>
           </div>
           <div class="btns" style="margin-top:24px"><button class="cta full" type="button" data-topic="audit" data-audit-cta onclick="go('contact')">Définir mon audit</button></div>
           <p class="tiny" style="margin-top:12px" data-audit-parcours="ferme" hidden>Écrivez-nous : nous ouvrons avec vous votre compte et votre projet dans l'espace client. Aucun paiement n'est demandé avant.</p>
@@ -872,7 +839,7 @@ section.beyond-geo{padding:30px 0 70px;border-bottom:0}
 <div class="wrap hero short">
     <div class="eyebrow">Commerces et artisans</div>
     <h1>Vos clients demandent<br>conseil à une IA. <span class="grad">Et elle répond.</span></h1>
-    <p class="lead" style="margin-top:24px">Un traiteur, un vélociste, un caviste, un artisan. Quand quelqu'un demande à ChatGPT ou à Google qui appeler dans votre secteur, un nom sort. Nous mesurons si c'est le vôtre, nous cherchons pourquoi, et nous écrivons avec vous les réponses qui manquent.</p>
+    <p class="lead" style="margin-top:24px">Un traiteur, un vélociste, un caviste, un artisan. Quand quelqu'un demande à ChatGPT ou à Google qui appeler dans votre secteur, un nom peut sortir. Nous mesurons si c'est le vôtre, nous relevons ce qui manque, et nous écrivons avec vous les réponses utiles.</p>
     <p class="small" style="margin-top:18px">Nous nous déplaçons en Alsace. Le premier échange ne coûte rien.</p>
   </div>
 
@@ -886,7 +853,7 @@ section.beyond-geo{padding:30px 0 70px;border-bottom:0}
           <span class="badge soft">Présence locale</span>
           <h3>Être trouvé</h3>
           <div class="grow">
-            <p class="small">Quand la question porte sur votre ville, la réponse vient des annuaires et des fiches, pas de votre site. Encore faut-il y figurer, et dans la bonne catégorie.</p>
+            <p class="small">Quand la question porte sur votre ville, la réponse s'appuie souvent sur des annuaires et des fiches, en plus de votre site. Encore faut-il y figurer, et dans la bonne catégorie.</p>
             <ul class="check">
               <li>Fiche Google Business Profile</li>
               <li>Cohérence des annuaires et des pages jaunes</li>
@@ -915,7 +882,7 @@ section.beyond-geo{padding:30px 0 70px;border-bottom:0}
           <span class="badge soft">Lecture par les IA</span>
           <h3>Être lisible</h3>
           <div class="grow">
-            <p class="small">Un modèle lit le texte de vos pages. S'il est enfermé dans une image ou dans un PDF à télécharger, il n'existe pas pour lui.</p>
+            <p class="small">Un modèle lit le texte de vos pages. S'il est enfermé dans une image, il risque de ne pas être lu. Un PDF est plus difficile à exploiter qu'une page.</p>
             <ul class="check">
               <li>Données structurées du site</li>
               <li>Accès des robots d'IA à vos pages</li>
@@ -941,8 +908,8 @@ section.beyond-geo{padding:30px 0 70px;border-bottom:0}
         </div>
         <div class="card">
           <div class="num">2</div>
-          <h3>Vingt minutes</h3>
-          <p class="small mb0">Sur place, chez vous, à une heure creuse. Nous regardons votre site, vos fiches, vos annuaires, et nous vous disons ce qui bloque.</p>
+          <h3>Un premier échange</h3>
+          <p class="small mb0">En visio, 30 minutes, ou sur place en Alsace si vous le demandez. Nous regardons votre site, vos fiches, vos annuaires, et nous vous disons ce qui bloque. <a class="ilink" href="/?sujet=commerce#contact" data-topic="commerce" onclick="go('contact');return false">Demander une visite en Alsace</a></p>
         </div>
         <div class="card">
           <div class="num">3</div>
@@ -952,10 +919,10 @@ section.beyond-geo{padding:30px 0 70px;border-bottom:0}
         <div class="card">
           <div class="num">4</div>
           <h3>La re-mesure</h3>
-          <p class="small mb0">Les mêmes questions, quelques semaines plus tard, avec les captures datées. Vous voyez ce qui a bougé, et ce qui n'a pas bougé.</p>
+          <p class="small mb0">Les mêmes questions, quelques semaines plus tard, avec les réponses datées. Vous voyez ce qui a bougé, et ce qui n'a pas bougé.</p>
         </div>
       </div>
-      <div class="cta-band"><p>Votre marque est-elle citée par les IA&nbsp;?<small>Test gratuit · 3 situations · résultat en ligne</small></p><div class="btns"><a class="cta big" href="https://app.aigeoconseil.com/scan" data-cta-location="middle">Tester mon entreprise gratuitement</a><a class="cta big ghost" href="/rendez-vous/">Réserver un relevé en direct</a></div></div>
+      <div class="cta-band"><p>Votre marque est-elle citée par les IA&nbsp;?<small>Test gratuit · 3 situations · résultat en ligne</small></p><div class="btns"><a class="cta big" href="https://app.aigeoconseil.com/scan?src=site" data-cta-location="middle">Tester mon entreprise gratuitement</a><a class="cta big ghost" href="/rendez-vous/">Réserver un relevé en direct</a></div></div>
     </div>
   </section>
 
@@ -963,7 +930,7 @@ section.beyond-geo{padding:30px 0 70px;border-bottom:0}
     <div class="wrap grid g2 start">
       <div class="card">
         <h3>Ce qui est toujours inclus</h3>
-        <p class="small mb0">Quand nous travaillons à votre place : un relevé avant et un relevé après, sur les mêmes questions, avec les captures horodatées. S'il ne bouge pas, nous vous le disons aussi.</p>
+        <p class="small mb0">Quand nous travaillons à votre place : un relevé avant et un relevé après, sur les mêmes questions, avec les réponses datées. S'il ne bouge pas, nous vous le disons aussi.</p>
       </div>
       <div class="card">
         <h3>Ce que nous ne faisons jamais</h3>
@@ -1001,7 +968,7 @@ section.beyond-geo{padding:30px 0 70px;border-bottom:0}
 <div class="wrap hero short">
     <div class="eyebrow">Blog</div>
     <h1>Ce que nous voyons<br>dans les <span class="grad">réponses.</span></h1>
-    <p class="lead" style="margin-top:24px">Nos relevés, nos méthodes et nos erreurs, et ce que nous lisons du marché. Pas de conseils génériques : quand nous avançons un chiffre, il vient soit de nos propres mesures avec les captures qui vont avec, soit d'une source citée.</p>
+    <p class="lead" style="margin-top:24px">Nos relevés, nos méthodes et nos erreurs, et ce que nous lisons du marché. Pas de conseils génériques : quand nous avançons un chiffre, il vient soit de nos propres mesures, datées, soit d'une source citée.</p>
   </div>
 
   <section>
@@ -1045,7 +1012,7 @@ section.beyond-geo{padding:30px 0 70px;border-bottom:0}
         <a class="post" href="/blog/publicite-reponses-ia-visibilite-marque-geo/" style="text-decoration:none">
           <div class="meta">Publicité et GEO · 8 septembre 2026 · 6 min</div>
           <h3>Publicité dans les réponses IA : faut-il l'intégrer à votre visibilité de marque ?</h3>
-          <p class="small grow">ChatGPT teste des annonces sponsorisées, Google migre ses campagnes Search vers AI Max, Perplexity a fait marche arrière. Trois positions opposées en 2026.</p>
+          <p class="small grow">ChatGPT teste des annonces sponsorisées, Google fait passer deux réglages de campagne vers AI Max, Perplexity a fait marche arrière. Trois positions opposées en 2026.</p>
           <p class="small mb0"><b>Lire l'article &rarr;</b></p>
         </a>
         <a class="post" href="/blog/geo-vs-seo-ce-qui-change/" style="text-decoration:none">
@@ -1060,11 +1027,6 @@ section.beyond-geo{padding:30px 0 70px;border-bottom:0}
           <p class="small grow">Un cyberacheteur sur trois utilise l'IA quand il achète en ligne, surtout avant l'achat. Ce qu'il lui demande, et ce que ça change.</p>
           <p class="small mb0"><b>Lire l'article &rarr;</b></p>
         </a>
-        <div class="post">
-          <div class="meta">Étude de cas · à paraître</div>
-          <h3>Une marque de nutrition animale, absente de ses cinq questions</h3>
-          <p class="small grow">Cinq questions d'acheteur réelles sur le marché de l'alimentation pour chien. La marque étudiée n'apparaît dans aucune. Sur la question qui la décrit mot pour mot, le modèle cite des concurrents et pas elle.</p>
-        </div>
 
       </div>
 
@@ -1168,6 +1130,7 @@ function heroScanDestination(rawValue){
   website.hash='';
   const destination=new URL(FREE_SCAN_URL);
   destination.searchParams.set('url',website.toString());
+  destination.searchParams.set('src','site');
   return destination.toString();
 }
 
@@ -1217,7 +1180,7 @@ const PAGES=[
   ['blog','Blog'],['contact','Contact']
 ];
 const ALIAS={local:'commerces',preuve:'methode',recevez:'offres',apropos:'accueil',veille:'offres',audit:'offres'};
-const TOPICS={audit:"Définir mon Audit AIGEO",expert:"Expert ou Pilote"};
+const TOPICS={audit:"Définir mon Audit AIGEO",expert:"Expert ou Pilote",commerce:"Commerce ou artisan en Alsace"};
 function setTopic(k){const s=document.getElementById('f0');if(s&&TOPICS[k])s.value=TOPICS[k];}
 
 /* ========================= MOTEUR ========================= */
