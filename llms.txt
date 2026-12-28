@@ -22,8 +22,9 @@
 
 ## Services
 
-- [Services AIGEO](https://aigeoconseil.com/services/): Être cité par les IA, et tout ce qui rend une marque visible autour. Le GEO au centre, six services pour les professionnels, chiffrés sur devis, sauf le SEO, qui suit les prix affichés de l'offre Expert.
+- [Services AIGEO](https://aigeoconseil.com/services/): Être cité par les IA, et tout ce qui rend une marque visible autour. Le GEO au centre, sept services pour les professionnels, chiffrés sur devis, sauf le SEO, qui suit les prix affichés de l'offre Expert.
 - [SEO](https://aigeoconseil.com/services/#seo): Les corrections trouvées par l'Audit AIGEO, faites pour vous, sur votre site et vos fiches. Prix affichés : offre Expert.
+- [Fiche Google](https://aigeoconseil.com/services/#fiche-google): Votre fiche Google Maps remise en ordre : catégories, horaires, services, description et photos. Vous restez propriétaire de la fiche et validez chaque changement. Sur devis.
 - [Création de CRM](https://aigeoconseil.com/services/#crm): Un outil simple, fait pour votre façon de travailler, pour suivre vos clients et vos devis. Sur devis.
 - [Création de site internet](https://aigeoconseil.com/services/#site): Un site clair et rapide sur téléphone, écrit pour vos clients et lisible par les moteurs et les IA. Sur devis.
 - [Vidéos courtes en motion design](https://aigeoconseil.com/services/#videos): Des vidéos animées au format vertical, à vos couleurs, pour vos réseaux. Sur devis.
