@@ -24,14 +24,15 @@
   d.querySelector('[data-fermer]').addEventListener('click', () => d.close());
   d.addEventListener('close', () => { if (opener) opener.focus(); });
 
-  // Les liens vers #crm ouvrent le formulaire, y compris à l’arrivée depuis un autre site.
-  const openCrmFromLink = () => {
-    if (window.location.hash !== '#crm' || d.open) return;
-    const button = document.querySelector('#crm [data-projet="crm"]');
-    if (button) open('crm', button);
+  // Les liens vers #crm et #site ouvrent le bon formulaire, y compris à l’arrivée depuis une autre page.
+  const openFromLink = () => {
+    const v = window.location.hash.slice(1);
+    if (!['crm', 'site'].includes(v) || d.open) return;
+    const button = document.querySelector(`#${v} [data-projet="${v}"]`);
+    if (button) open(v, button);
   };
-  window.addEventListener('hashchange', openCrmFromLink);
-  openCrmFromLink();
+  window.addEventListener('hashchange', openFromLink);
+  openFromLink();
 
   // « Je n'ai pas encore de site » : l'adresse devient inutile
   d.querySelectorAll('input[data-aucun]').forEach((u) => {
