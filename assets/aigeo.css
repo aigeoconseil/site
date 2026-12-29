@@ -2410,3 +2410,24 @@ dialog.projet .small{font-size:14px}dialog.projet a{color:var(--violet);text-dec
  #tarifs .tier .paliers{grid-row:span 3;grid-template-rows:subgrid;row-gap:0}
  #tarifs .tier .btn{margin-top:0;align-self:start}
 }
+/* Exemple d'audit : constat, preuve, correction */
+#exemple .compare{width:100%;display:grid;grid-template-columns:1fr 1.45fr;gap:0 36px;margin-bottom:34px;padding-bottom:26px;border-bottom:1px solid var(--line);font-size:16px}
+#exemple .compare div{display:block}
+#exemple .compare div+div{margin:0;padding:0 0 0 36px;border-top:0;border-left:1px solid var(--line)}
+#exemple .compare dd{margin-top:4px}
+#caseOutcome{max-width:900px;font-size:clamp(30px,3.55vw,47px);letter-spacing:-.045em;line-height:1.12;margin:18px 0 12px;text-wrap:balance}
+#exemple #caseQuestion{font-size:17px;letter-spacing:-.01em;line-height:1.45;color:var(--grey);margin:0 0 28px}
+#caseQuestion:before{content:'Question posée : '}
+.priorite h3{font-size:clamp(21px,2vw,27px);letter-spacing:-.03em;line-height:1.2;margin-top:8px;text-wrap:balance}
+.priorite .mismatch b,.priorite .verifyRows b{display:flex;align-items:flex-start}
+.chiffres{border-top:1px solid var(--line);border-bottom:0}
+.chiffres>summary{font-size:15px;padding:15px 4.5%}
+.chiffres[open]>summary>.icon{transform:rotate(180deg)}
+#dashContent:has(.chiffres){justify-content:flex-start}
+@media (max-width:760px){
+ .priorite .detailHeading{flex-direction:column;align-items:flex-start;gap:2px;margin-top:8px}
+ .priorite .detailHeading button{text-align:left;min-height:44px}
+ #exemple .compare{grid-template-columns:1fr;gap:14px;margin-bottom:24px;padding-bottom:20px;font-size:15px}
+ #exemple .compare div+div{padding:14px 0 0;border-left:0;border-top:1px solid var(--line)}
+ #exemple #caseQuestion{font-size:15.5px;margin-bottom:20px}
+}

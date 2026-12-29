@@ -108,22 +108,24 @@
  </section>
  <section class="section" id="exemple">
   <div class="wrap">
+   <dl class="compare" aria-label="Différence entre le test gratuit et l’audit"><div><dt>Test gratuit</dt><dd>Vérifiez si vous apparaissez, sur 3 questions posées à OpenAI.</dd></div><div><dt>Audit · 149 €</dt><dd>Comparez 20 questions sur GPT, Gemini et Claude, ouvrez les sources et voyez quoi corriger, page par page.</dd></div></dl>
    <div class="caseChoice" role="group" aria-label="Cas à examiner"><button data-case="0"><svg class="icon" aria-hidden="true"><use href="#i-Coffee"/></svg> Café du dimanche</button><button data-case="1"><svg class="icon" aria-hidden="true"><use href="#i-ShoppingBag"/></svg> Livraison de baskets</button></div>
    <div class="fiction"><span><svg class="icon" aria-hidden="true"><use href="#i-BookOpen"/></svg> Exemple fictif · aucune réponse IA mesurée</span><strong id="caseName">Café Lumière · Strasbourg</strong></div>
-   <h2 id="caseQuestion">Où déjeuner dimanche midi à Strasbourg avec deux enfants ?</h2>
+   <h2 id="caseOutcome">L’IA vous recommande pour déjeuner. La cuisine est fermée.</h2>
+   <p id="caseQuestion">Où déjeuner dimanche midi à Strasbourg avec deux enfants ?</p>
    <div class="caseSteps">
-    <article><span class="stepNumber"><svg class="icon" aria-hidden="true"><use href="#i-MessagesSquare"/></svg> 01</span><h3>Ce que l’IA dit</h3><p id="caseAnswer">Le Café Lumière est une bonne option pour déjeuner en famille le dimanche.</p><button class="textLink" data-case-step="1">Lire la réponse <svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"/></svg></button></article>
-    <article><span class="stepNumber"><svg class="icon" aria-hidden="true"><use href="#i-FileSearch"/></svg> 02</span><h3>Ce que la page prouve</h3><div id="caseCheck"><p>La fiche fictive indique une ouverture le dimanche à 10 h. La cuisine est fermée ce jour-là.</p><p><strong>Le café est bien recommandé, pour un repas qu’il ne sert pas.</strong></p></div><button class="textLink" data-case-step="2">Voir la vérification <svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"/></svg></button></article>
-    <article><span class="stepNumber"><svg class="icon" aria-hidden="true"><use href="#i-PenLine"/></svg> 03</span><h3>Quoi corriger</h3><div id="caseEdit"><p class="placement">Fiche du café · Horaires · Dimanche</p><p class="suggestion">Dimanche : café et pâtisseries de 10 h à 17 h. Pas de service de déjeuner.</p></div><button class="textLink" data-case-step="3">Ouvrir la fiche d’action <svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"/></svg></button></article>
+    <article><span class="stepNumber"><svg class="icon" aria-hidden="true"><use href="#i-MessagesSquare"/></svg> 01</span><h3>Ce que l’IA dit</h3><p id="caseAnswer">Le Café Lumière est une bonne option pour déjeuner en famille le dimanche.</p></article>
+    <article><span class="stepNumber"><svg class="icon" aria-hidden="true"><use href="#i-FileSearch"/></svg> 02</span><h3>Ce que la page prouve</h3><div id="caseCheck"><p>La fiche fictive indique une ouverture le dimanche à 10 h. La cuisine est fermée ce jour-là.</p><p><strong>Le café est bien recommandé, pour un repas qu’il ne sert pas.</strong></p></div></article>
+    <article><span class="stepNumber"><svg class="icon" aria-hidden="true"><use href="#i-PenLine"/></svg> 03</span><h3>Quoi corriger</h3><div id="caseEdit"><p class="placement">Fiche du café · Horaires · Dimanche</p><p class="suggestion">Dimanche : le café est ouvert à partir de 10 h. Pas de service de déjeuner.</p></div></article>
    </div>
-   <button id="beginCase" class="btn outline"><svg class="icon" aria-hidden="true"><use href="#i-LayoutDashboard"/></svg> Ouvrir la question dans l’audit <svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"/></svg></button>
+   <button id="beginCase" class="btn outline"><svg class="icon" aria-hidden="true"><use href="#i-LayoutDashboard"/></svg> Voir cette correction dans l’exemple d’audit <svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"/></svg></button>
   </div>
  </section>
  <section class="section" id="audit">
   <div class="wrap">
    <div class="sectIntro">
-    <div><div class="pretitle">Audit AIGEO · 149 € en une fois</div><h2>Votre tableau <em>de bord.</em></h2></div>
-    <dl class="compare"><div><dt>Test gratuit</dt><dd>3 questions sur OpenAI pour un premier aperçu.</dd></div><div><dt>Audit · 149 €</dt><dd>20 questions métier sur GPT, Gemini et Claude. Réponses, sources et corrections prioritaires page par page.</dd></div></dl>
+    <div><div class="pretitle">Audit AIGEO · 149 € en une fois</div><h2>Voilà ce que l’audit vous <em>aide à décider.</em></h2></div>
+    <p>Comparez les réponses, ouvrez leurs sources et découvrez la première correction à transmettre à votre webmaster.</p>
    </div>
    <div class="auditContext">
     <label class="sectorInput"><span id="auditIcon"></span><select id="auditSector" aria-label="Secteur de l’exemple d’audit"></select><svg class="icon" aria-hidden="true"><use href="#i-ChevronDown"/></svg></label>
