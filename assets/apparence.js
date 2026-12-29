@@ -1,6 +1,6 @@
 (()=>{
  const root=document.documentElement,button=document.querySelector('.themeButton');
- const key='aigeo.display',systeme=matchMedia('(prefers-color-scheme: dark)'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const key='aigeo.display',reduced=matchMedia('(prefers-reduced-motion: reduce)');
  let end;
  function paint(mode,animate=false){
   if(animate&&root.dataset.theme!==mode&&!reduced.matches){
@@ -17,14 +17,13 @@
  }
  function sync(){
   let choix=null;try{choix=localStorage.getItem(key)}catch{}
-  paint(['dark','light'].includes(choix)?choix:systeme.matches?'dark':'light')
+  paint(choix==='dark'?'dark':'light')
  }
  paint(root.dataset.theme);
  button.addEventListener('click',()=>{
   const mode=root.dataset.theme==='dark'?'light':'dark';
   paint(mode,true);try{localStorage.setItem(key,mode)}catch{}
  });
- systeme.addEventListener('change',sync);
  window.addEventListener('pageshow',e=>{if(e.persisted)sync()});
  window.addEventListener('storage',e=>{if(e.key===key)sync()})
 })();
