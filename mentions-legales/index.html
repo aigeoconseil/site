@@ -1,106 +1,26 @@
 <!doctype html>
-<html lang="fr" data-theme="light">
-<head>
+<html lang="fr"><head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="index, follow">
+<title>Mentions légales · AIGEO</title>
+<meta name="description" content="Mentions légales du site aigeoconseil.com : éditeur, hébergeur, propriété intellectuelle, données personnelles et cookies.">
+<link rel="canonical" href="https://aigeoconseil.com/mentions-legales/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>Mentions légales · AIGEO</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Mentions légales du site aigeoconseil.com : éditeur, hébergeur, propriété intellectuelle, données personnelles et cookies.">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://aigeoconseil.com/mentions-legales/">
-<style>
-@font-face{font-family:"Space Grotesk";src:url("/fonts/space-grotesk-var.woff2") format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
-@font-face{font-family:"IBM Plex Sans";src:url("/fonts/ibm-plex-sans-var.woff2") format("woff2");font-weight:100 700;font-stretch:85% 100%;font-style:normal;font-display:swap}
-:root{
-  --ink:#121216; --paper:#F5F5F7; --muted:#6B6B73; --line:#E4E2DC;
-  --accent:#6C10BF; --accent2:#D20DAD; --surface:#FFFFFF;
-  --g1:#6C10BF; --g2:#990DD2; --g3:#D20DAD;
-  --font-title:"Space Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-  --font-body:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-}
-[data-theme="dark"]{
-  --ink:#F2F2F4; --paper:#121216; --muted:#9A9AA6; --line:#2A2A34;
-  --accent:#C77DFF; --accent2:#E44FC6; --surface:#1A1A21;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;background:var(--paper);color:var(--ink);
-  font-family:var(--font-body);
-  font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;
-  transition:background .25s ease,color .25s ease;
-}
-h1,h2,h3,h4,.price b,.stat b{font-family:var(--font-title)}
-[data-theme="dark"] .grad{background-image:linear-gradient(90deg,#B57CF2,#C77DFF,#E44FC6)}
+<script>(()=>{
+ const root=document.documentElement;
+ let mode=null;
+ try{mode=localStorage.getItem('aigeo.display')}catch{}
+ if(mode!=='dark'&&mode!=='light')mode=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+ root.dataset.theme=root.dataset.mode=mode;
+ root.style.colorScheme=mode
+})();
+</script>
+<link rel="stylesheet" href="/assets/aigeo.css">
 
-a{color:inherit}
-h1,h2,h3{line-height:1.15;letter-spacing:-.02em;margin:0}
-h1{font-size:clamp(31px,4.4vw,50px);font-weight:680}
-h2{font-size:clamp(23px,2.8vw,31px);font-weight:640;margin:46px 0 16px;scroll-margin-top:92px}
-h3{font-size:19px;font-weight:640;margin:34px 0 8px;scroll-margin-top:92px}
-p{margin:0 0 18px}
-.small{font-size:14.5px;color:var(--muted)}
-.tiny{font-size:13px;color:var(--muted)}
-.grad{background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
-
-header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:22px;height:72px;width:100%;padding:0 34px}
-.logo{height:27px;display:block}
-.bar>a:first-child{margin-right:auto}
-nav{display:flex;gap:2px;align-items:center;flex-wrap:wrap}
-nav a{font-size:15px;color:var(--muted);padding:8px 12px;border-radius:8px;text-decoration:none;transition:.15s}
-nav a:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent)}
-.themebtn{width:38px;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;display:grid;place-items:center;margin-left:8px;flex:0 0 auto}
-.themebtn svg{width:17px;height:17px;stroke:var(--ink);fill:none;stroke-width:1.7}
-.cta{display:inline-block;background:var(--ink);color:var(--paper);border:0;font:inherit;font-size:16px;font-weight:600;padding:14px 26px;border-radius:9px;cursor:pointer;text-decoration:none;transition:.15s}
-.cta:hover{transform:translateY(-1px);opacity:.9}
-.cta.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-
-.wrap{max-width:760px;margin:0 auto;padding:0 28px}
-.hero{padding:64px 0 8px}
-.eyebrow{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:18px}
-.meta{font-size:14px;color:var(--muted);margin-top:22px;padding-bottom:26px;border-bottom:1px solid var(--line)}
-.chapo{font-size:clamp(18px,2vw,20px);color:var(--muted);margin:30px 0 8px}
-article{padding-bottom:20px}
-article ul{margin:0 0 20px;padding-left:22px}
-article li{margin-bottom:10px}
-figure{margin:38px 0}
-figure img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}
-figcaption{font-size:13px;color:var(--muted);margin-top:10px}
-.faq{border-top:1px solid var(--line);margin-top:14px;padding-top:6px}
-.faq .q{font-weight:640;margin:26px 0 6px}
-.end{margin:52px 0 20px;padding:30px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
-.end h3{margin:0 0 10px}
-.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
-.srcs{margin-top:48px;padding-top:26px;border-top:1px solid var(--line)}
-.srcs ol{padding-left:20px;margin:0}
-.srcs li{margin-bottom:12px;font-size:14px;color:var(--muted)}
-.srcs a{color:var(--muted)}
-footer{border-top:1px solid var(--line);margin-top:56px;padding:34px 0 44px;font-size:13.5px;color:var(--muted)}
-@media(max-width:840px){
-  .bar{height:auto;padding:13px 20px;flex-wrap:wrap;gap:12px}
-  .logo{height:22px}
-  nav{width:100%;order:3;overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-  nav::-webkit-scrollbar{display:none}
-  nav a{white-space:nowrap;padding:7px 11px;font-size:14.5px}
-  .themebtn{margin-left:0}
-}
-@media(max-width:640px){ .hero{padding:40px 0 4px} .end{padding:22px} }
-@media(max-width:520px){nav a{padding:6px 5px;font-size:13px}}
-</style><style>
-.wrap{max-width:720px}
-.legal h2{font-size:clamp(20px,2.4vw,25px);margin:44px 0 14px}
-.legal h3{margin:26px 0 6px}
-.legal p{font-size:16px}
-dl.idcard{margin:0;padding:22px 24px;border:1px solid var(--line);border-radius:14px;background:var(--surface);display:grid;grid-template-columns:minmax(150px,34%) 1fr;gap:10px 20px;font-size:15.5px}
-dl.idcard dt{color:var(--muted);font-size:13.5px;letter-spacing:.01em;padding-top:2px}
-dl.idcard dd{margin:0}
-.todo{color:var(--accent2);font-weight:600}
-@media(max-width:600px){dl.idcard{grid-template-columns:1fr;gap:2px 0}dl.idcard dd{margin-bottom:12px}}
-</style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AIGEO">
 <meta property="og:locale" content="fr_FR">
@@ -108,44 +28,26 @@ dl.idcard dd{margin:0}
 <meta property="og:description" content="Mentions légales du site aigeoconseil.com : éditeur, hébergeur, propriété intellectuelle, données personnelles et cookies.">
 <meta property="og:url" content="https://aigeoconseil.com/mentions-legales/">
 <meta property="og:image" content="https://aigeoconseil.com/brand/og/aigeo-og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="AIGEO : votre marque est-elle citée par les IA ?">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://aigeoconseil.com/brand/og/aigeo-og.jpg">
-<link rel="stylesheet" href="/brand/motion.css">
-<script src="/brand/motion.js" defer></script>
-</head>
-<body>
+</head><body id="accueil" class="innerPage"><svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><symbol id="i-Sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol><symbol id="i-Moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol><symbol id="i-ArrowRight" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol><symbol id="i-ArrowUpRight" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol><symbol id="i-ArrowUp" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol><symbol id="i-ChevronDown" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-ChevronRight" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol><symbol id="i-Menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol><symbol id="i-X" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol><symbol id="i-Search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol></defs></svg><a class="skip" href="#contenu">Aller au contenu</a><header id="header" class="floating">
+ <div class="wrap bar">
+  <a class="brand" href="/" aria-label="AIGEO · Accueil"><img class="lightAsset" alt="AIGEO" width="136" height="29" src="/assets/logo.svg"><img class="darkAsset" alt="AIGEO" width="136" height="29" src="/assets/logo-blanc.svg"></a>
+  <nav id="mainnav" aria-label="Navigation principale"><a href="/#exemple">Exemple d’audit</a><a href="/methode/">Méthode</a><a href="/tarifs/">Tarifs</a><a href="/blog/">Guides</a><a href="/faq/">FAQ</a></nav>
+  <div class="rightnav">
+   <div class="themeSwitch">
+ <button class="themeButton" type="button" aria-label="Passer en mode sombre" title="Passer en mode sombre"><svg class="icon" aria-hidden="true"><use href="#i-Moon"/></svg></button>
+</div>
 
-<header>
-  <div class="bar">
-    <a href="/"><img class="logo" id="logo" alt="AIGEO" src="/brand/aigeo-logo-noir.svg"></a>
-    <nav>
-      <a href="/#accueil">Accueil</a>
-      <a href="/#offres">Offres</a>
-      <a href="/services/">Services</a>
-      <a href="/guide-videos/">Guide vidéo</a>
-      <a href="/#methode">Méthode</a>
-      <a href="/#blog">Blog</a>
-      <a href="/faq/">FAQ</a>
-      <a href="/#contact">Contact</a>
-      <a href="https://espace.aigeoconseil.com">Espace client</a>
-    </nav>
-    <button class="themebtn" onclick="toggleTheme()" aria-label="Changer de thème">
-      <svg id="ticon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-    </button>
+   <a class="login" href="https://espace.aigeoconseil.com" aria-label="Espace client"><span class="loginLong">Espace client</span><span class="loginCourt" aria-hidden="true">Espace</span></a>
+   <div class="navAction"><a class="btn small accent" id="dock" href="/#test-gratuit" >Test gratuit <svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"></use></svg></a></div>
+   <button class="mobilemenu round" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobilenav"><svg class="icon" aria-hidden="true"><use href="#i-Menu"/></svg></button>
   </div>
-</header>
-
-<main class="wrap">
-  <div class="hero">
-    <div class="eyebrow">Informations légales</div>
-    <h1>Mentions <span class="grad">légales.</span></h1>
-    <div class="meta">Site aigeoconseil.com · Dernière mise à jour le 7 décembre 2026</div>
-  </div>
-
-  <article class="legal">
+ </div>
+ <div id="mobilenav" hidden>
+  <nav class="wrap" aria-label="Navigation mobile"><a href="/#exemple">Exemple d’audit<svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"></use></svg></a><a href="/methode/">Méthode<svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"></use></svg></a><a href="/tarifs/">Tarifs<svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"></use></svg></a><a href="/blog/">Guides<svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"></use></svg></a><a href="/faq/">FAQ<svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"></use></svg></a><a href="/#test-gratuit">Test gratuit<svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"></use></svg></a><a href="/services/">Services<svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"></use></svg></a><a href="/contact/">Contact<svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"></use></svg></a><a href="https://espace.aigeoconseil.com">Espace client<svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"></use></svg></a></nav>
+ </div>
+</header><main id="contenu" class="inside wrap"><div class="pageIntro"><nav class="trail" aria-label="Fil d’Ariane"><a href="/">Accueil</a><svg class="icon" aria-hidden="true"><use href="#i-ChevronRight"></use></svg><span>Informations légales</span></nav><h1>Mentions légales.</h1><div class="pageMeta">Site aigeoconseil.com · Dernière mise à jour le 7 décembre 2026</div></div><div class="reading "><details class="mobileToc"><summary>Sur cette page<svg class="icon" aria-hidden="true"><use href="#i-ChevronDown"></use></svg></summary><nav class="chapterNav" aria-label="Sommaire"><a href="#editeur">Éditeur du site</a><a href="#hebergeur">Hébergement</a><a href="#activite">Activité</a><a href="#conditions">Conditions applicables aux prestations</a><a href="#propriete-intellectuelle">Propriété intellectuelle</a><a href="#donnees-personnelles">Données personnelles</a><a href="#cookies">Cookies et mesure d&#x27;audience</a><a href="#liens-sortants">Liens sortants</a><a href="#responsabilite">Responsabilité</a><a href="#droit-applicable">Droit applicable</a></nav></details><aside class="sideNav"><strong>Sur cette page</strong><nav class="chapterNav" aria-label="Sommaire"><a href="#editeur">Éditeur du site</a><a href="#hebergeur">Hébergement</a><a href="#activite">Activité</a><a href="#conditions">Conditions applicables aux prestations</a><a href="#propriete-intellectuelle">Propriété intellectuelle</a><a href="#donnees-personnelles">Données personnelles</a><a href="#cookies">Cookies et mesure d&#x27;audience</a><a href="#liens-sortants">Liens sortants</a><a href="#responsabilite">Responsabilité</a><a href="#droit-applicable">Droit applicable</a></nav></aside><div class="articleCol"><article class="prose">
 
     <h2 id="editeur">Éditeur du site</h2>
     <dl class="idcard">
@@ -158,15 +60,15 @@ dl.idcard dd{margin:0}
       <dt>Immatriculation</dt><dd>Registre national des entreprises (RNE), immatriculée le 2 octobre 2026</dd>
       <dt>Code APE</dt><dd>70.21Z, conseil en relations publiques et communication</dd>
       <dt>TVA</dt><dd>TVA non applicable, article 293 B du code général des impôts</dd>
-      <dt>Contact</dt><dd><a href="mailto:contact@aigeoconseil.com">contact@aigeoconseil.com</a></dd>
+      <dt>Contact</dt><dd>contact@aigeoconseil.com</dd>
       <dt>Directeur de la publication</dt><dd>Romain Boos</dd>
     </dl>
     <p class="small">AIGEO est le nom du service et la marque sous laquelle il est commercialisé. Il n'existe pas de personne morale distincte : le site est édité et les prestations sont facturées par l'entreprise individuelle ci-dessus. Georges Hartmann est cofondateur du projet et intervient sur les missions.</p>
 
     <h2 id="hebergeur">Hébergement</h2>
     <dl class="idcard">
-      <dt>Site vitrine aigeoconseil.com</dt><dd>Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis. Téléphone : +1 559 288 7060. <a href="https://vercel.com" target="_blank" rel="noopener">vercel.com</a></dd>
-      <dt>Test gratuit (app.aigeoconseil.com) et espace client (espace.aigeoconseil.com)</dt><dd>OVH SAS, 2 rue Kellermann, 59100 Roubaix, France. Téléphone : 1007 (service clients OVHcloud, depuis la France). <a href="https://www.ovhcloud.com" target="_blank" rel="noopener">ovhcloud.com</a>. Serveur situé en France (Gravelines)</dd>
+      <dt>Site vitrine aigeoconseil.com</dt><dd>Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis. Téléphone : +1 559 288 7060. <a href="https://vercel.com" target="_blank" rel="noopener noreferrer">vercel.com</a></dd>
+      <dt>Test gratuit (app.aigeoconseil.com) et espace client (espace.aigeoconseil.com)</dt><dd>OVH SAS, 2 rue Kellermann, 59100 Roubaix, France. Téléphone : 1007 (service clients OVHcloud, depuis la France). <a href="https://www.ovhcloud.com" target="_blank" rel="noopener noreferrer">ovhcloud.com</a>. Serveur situé en France (Gravelines)</dd>
     </dl>
     <p class="small">Le site vitrine aigeoconseil.com est un ensemble de pages statiques servies par Vercel. Il ne contient pas la base de données utilisée par le test gratuit AIGEO.</p>
 
@@ -196,7 +98,7 @@ dl.idcard dd{margin:0}
     <p>L'adresse IP brute n'est pas conservée par le test gratuit. Une empreinte pseudonymisée est utilisée pour limiter les abus et appliquer les quotas du service.</p>
     <p>Lorsque la mesure par intelligence artificielle est activée, les questions nécessaires au test sont traitées sans session personnelle ni historique personnel de conversation.</p>
     <p>Les pages de résultats sont configurées pour ne pas être indexées par les moteurs de recherche.</p>
-    <p>Pour toute question ou demande concernant ces données, vous pouvez écrire à <a href="mailto:contact@aigeoconseil.com">contact@aigeoconseil.com</a>.</p>
+    <p>Pour toute question ou demande concernant ces données, vous pouvez écrire à contact@aigeoconseil.com.</p>
     <h3 id="scan-email">Email laissé pendant le test gratuit</h3>
     <p>Le test gratuit fonctionne sans adresse email. Si vous laissez la vôtre pendant le test, en répondant à « Où vous envoyer votre résultat ? », ou ensuite depuis le détail du résultat, elle sert à deux usages : vous envoyer votre résultat et son détail complet (les réponses obtenues, les entreprises citées, chaque action en entier avec son texte prêt à coller et les liens utiles), puis vous adresser des informations sur nos offres, en lien avec votre activité et le résultat de votre test. Elle n'est jamais transmise aux fournisseurs d'intelligence artificielle, ni vendue, ni cédée.</p>
     <dl class="idcard">
@@ -204,7 +106,7 @@ dl.idcard dd{margin:0}
       <dt>Finalités</dt><dd>Envoi du détail du test que vous demandez ; information sur nos offres</dd>
       <dt>Base juridique</dt><dd>Envoi du détail : votre demande, article 6.1.b du RGPD. Information sur nos offres : intérêt légitime d'AIGEO à présenter ses services aux professionnels, article 6.1.f du RGPD, dans les conditions de l'article L34-5 du code des postes et des communications électroniques</dd>
       <dt>Sous-traitants</dt><dd>OVHcloud, hébergement du serveur et de la base de données, France ; Brevo, envoi des emails, France ; Google Workspace, messagerie d'AIGEO</dd>
-      <dt>Droit d'opposition</dt><dd>Vous pouvez vous opposer à tout moment, sans motif et sans frais, à recevoir nos informations sur nos offres. Chaque email que nous vous envoyons contient un lien de désinscription : après confirmation, nous ne vous écrivons plus et les emails encore en attente sont annulés. Vous pouvez aussi écrire à <a href="mailto:contact@aigeoconseil.com">contact@aigeoconseil.com</a>. Si vous redemandez vous-même le détail d'un test, nous vous envoyons seulement ce détail.</dd>
+      <dt>Droit d'opposition</dt><dd>Vous pouvez vous opposer à tout moment, sans motif et sans frais, à recevoir nos informations sur nos offres. Chaque email que nous vous envoyons contient un lien de désinscription : après confirmation, nous ne vous écrivons plus et les emails encore en attente sont annulés. Vous pouvez aussi écrire à contact@aigeoconseil.com. Si vous redemandez vous-même le détail d'un test, nous vous envoyons seulement ce détail.</dd>
       <dt>Durée de conservation</dt><dd>Trois ans après votre dernière demande de détail, puis suppression automatique. Si vous vous opposez, votre adresse ne sert plus qu'à respecter cette opposition ; elle est supprimée au plus tard trois ans après celle-ci.</dd>
     </dl>
     <h3 id="mesure-parcours">Mesure du parcours du test gratuit</h3>
@@ -228,7 +130,7 @@ dl.idcard dd{margin:0}
       <dt>Base juridique</dt><dd>Exécution de mesures précontractuelles prises à votre demande, article 6.1.b du RGPD</dd>
       <dt>Durée de conservation</dt><dd>12 mois</dd>
     </dl>
-    <p class="small" style="margin-top:14px">Les cookies et données de navigation que Calendly collecte sur son propre site relèvent de sa politique de confidentialité. Si vous préférez ne pas utiliser ce service, vous pouvez convenir d'un rendez-vous en nous écrivant à <a href="mailto:contact@aigeoconseil.com">contact@aigeoconseil.com</a>.</p>
+    <p class="small">Les cookies et données de navigation que Calendly collecte sur son propre site relèvent de sa politique de confidentialité. Si vous préférez ne pas utiliser ce service, vous pouvez convenir d'un rendez-vous en nous écrivant à contact@aigeoconseil.com.</p>
     <h3 id="paiement">Paiement en ligne</h3>
     <p>Les offres à prix affiché se règlent sur une page de paiement Stripe. Stripe collecte et traite les données de paiement en qualité de responsable de traitement distinct ; AIGEO n'a accès ni au numéro complet de carte ni aux coordonnées bancaires complètes. AIGEO reçoit de Stripe la raison sociale, l'adresse de facturation, l'adresse email et, le cas échéant, le numéro de TVA saisis lors du paiement, ainsi que l'état du paiement.</p>
     <dl class="idcard">
@@ -257,7 +159,7 @@ dl.idcard dd{margin:0}
     </dl>
     <p>Si vous ne souhaitez pas que notre robot lise votre site, interdisez AIGEOAuditBot dans votre fichier robots.txt. Les constats qui dépendent de votre site seront alors indiqués comme inconnus dans votre audit.</p>
     <h3>Vos droits</h3>
-    <p>Conformément au règlement général sur la protection des données et à la loi Informatique et Libertés, vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation et d'opposition sur les données vous concernant. Pour l'exercer, écrivez à <a href="mailto:contact@aigeoconseil.com">contact@aigeoconseil.com</a>. Pour ne plus recevoir nos informations sur nos offres, vous pouvez aussi utiliser le lien de désinscription présent dans chaque email. Vous pouvez également introduire une réclamation auprès de la CNIL, <a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>.</p>
+    <p>Conformément au règlement général sur la protection des données et à la loi Informatique et Libertés, vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation et d'opposition sur les données vous concernant. Pour l'exercer, écrivez à contact@aigeoconseil.com. Pour ne plus recevoir nos informations sur nos offres, vous pouvez aussi utiliser le lien de désinscription présent dans chaque email. Vous pouvez également introduire une réclamation auprès de la CNIL, <a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer">cnil.fr</a>.</p>
 
     <h2 id="cookies">Cookies et mesure d'audience</h2>
     <p>Ce site ne dépose aucun cookie publicitaire, aucun cookie de mesure d'audience et aucun traceur tiers. Aucun outil d'analyse comportementale n'est installé sur ces pages ; pour le test gratuit, voir « Mesure du parcours du test gratuit ».</p>
@@ -274,34 +176,4 @@ dl.idcard dd{margin:0}
     <h2 id="droit-applicable">Droit applicable</h2>
     <p>Le présent site et les mentions ci-dessus sont soumis au droit français. En cas de litige, et à défaut de résolution amiable, les tribunaux français sont seuls compétents.</p>
 
-  </article>
-
-  <footer>
-    © 2026 AIGEO · Georges Hartmann &amp; Romain Boos<br>
-    Visibilité des marques dans les réponses génératives · <a href="/">Retour à l'accueil</a> · <a href="/conditions-generales/">Conditions générales</a> · <a href="/confidentialite/">Confidentialité</a>
-  <div class="small" style="margin-top:8px"><a href="/#blog">Blog</a> · <a href="/#commerces">Commerces</a> · <a href="https://espace.aigeoconseil.com">Espace client</a> · <a href="https://www.instagram.com/aigeo.conseil/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@aigeo.conseil" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.linkedin.com/company/agence-aigeo/" target="_blank" rel="noopener">LinkedIn</a></div></footer>
-</main>
-
-<script>
-const SUN='<path d="M12 4V2m0 20v-2m8-8h2M2 12h2m13.7-5.7 1.4-1.4M4.9 19.1l1.4-1.4m0-11.4L4.9 4.9m14.2 14.2-1.4-1.4"/><circle cx="12" cy="12" r="4"/>';
-const MOON='<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
-function applyTheme(t){
-  document.documentElement.dataset.theme=t;
-  document.getElementById('logo').src=(t==='dark')?'/brand/aigeo-logo-blanc.svg':'/brand/aigeo-logo-noir.svg';
-  document.getElementById('ticon').innerHTML=(t==='dark')?SUN:MOON;
-}
-function toggleTheme(){
-  const next=document.documentElement.dataset.theme==='dark'?'light':'dark';
-  applyTheme(next);
-  try{localStorage.setItem('aigeo-theme',next)}catch(e){}
-}
-let start='light';
-try{
-  const s=localStorage.getItem('aigeo-theme');
-  if(s) start=s;
-  else if(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches) start='dark';
-}catch(e){}
-applyTheme(start);
-</script>
-</body>
-</html>
+  </article></div></div></main><footer class="globalFoot"><div class="wrap"><div class="footGrid"><div><a class="brand" href="/" aria-label="AIGEO · Accueil"><img class="lightAsset" alt="AIGEO" width="136" height="29" src="/assets/logo.svg"><img class="darkAsset" alt="AIGEO" width="136" height="29" src="/assets/logo-blanc.svg"></a><p>Georges Hartmann<br>et Romain Boos<br>Alsace · France</p></div><div><strong>Découvrir</strong><a href="/#test-gratuit">Test gratuit</a><a href="/#audit">Exemple d’audit</a><a href="/methode/">Fonctionnement</a><a href="/tarifs/">Tarifs</a><a href="/services/">Services</a><a href="/commerces/">Commerces et artisans</a></div><div><strong>Ressources</strong><a href="/blog/">Tous les guides</a><a href="/blog/#analyses">Analyses publiées</a><a href="/#etudes">Études externes</a><a href="/faq/">Questions fréquentes</a><a href="/guide-videos/">Guide vidéo</a></div><div><strong>AIGEO</strong><a href="/a-propos/">À propos</a><a href="/contact/">Contact</a><a href="/rendez-vous/">Rendez-vous</a><a href="https://espace.aigeoconseil.com">Espace client</a></div><div><strong>Informations légales</strong><a href="/mentions-legales/">Mentions légales</a><a href="/confidentialite/">Confidentialité</a><a href="/conditions-generales/">Conditions générales</a><a href="/conditions-generales/espace/">Espace et données</a><a href="/conditions-generales/guide-videos/">Vente du guide</a><a href="/conditions-generales/retractation/">Rétractation</a></div></div><div class="footEnd"><span>© 2026 AIGEO</span><span class="footSocial"><a href="https://www.linkedin.com/company/agence-aigeo/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/aigeo.conseil/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@aigeo.conseil" target="_blank" rel="noopener">TikTok</a></span><a href="#accueil">Haut de page <svg class="icon" aria-hidden="true"><use href="#i-ArrowUp"></use></svg></a></div></div></footer><script src="/assets/apparence.js"></script></body></html>

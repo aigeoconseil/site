@@ -18,6 +18,11 @@
 - [Guide « Créer des vidéos avec Claude », 99 €](https://aigeoconseil.com/guide-videos/): Guide pratique de 56 pages, dossier d'exemple et 9 vidéos pour créer de courtes vidéos animées avec Claude Code. Paiement unique, guide en accès libre, sans suivi. [Conditions de vente du guide](https://aigeoconseil.com/conditions-generales/guide-videos/).
 - [Relevé en direct](https://aigeoconseil.com/rendez-vous/): Réservez un relevé en direct avec AIGEO : nous posons devant vous, à une IA, des questions d'acheteur de votre marché, et vous voyez si votre marque est citée.
 - [Tarifs](https://aigeoconseil.com/tarifs/): Tarifs AIGEO : Audit AIGEO 149 €, Expert à partir de 500 €, Pilote 699 € par mois. TVA non applicable, article 293 B du CGI.
+- [Audit AIGEO à 149 € · Méthode et tableau de bord](https://aigeoconseil.com/methode/): Découvrez les 20 questions métier de l’audit, les réponses de GPT, Gemini et Claude, les sources disponibles et les corrections prioritaires page par page.
+- [Visibilité IA des commerces et artisans en Alsace](https://aigeoconseil.com/commerces/): Vérifiez comment les IA présentent votre commerce, votre zone et vos services. Premier échange gratuit en visio ou sur place en Alsace sur demande.
+- [Georges Hartmann et Romain Boos, cofondateurs d’AIGEO](https://aigeoconseil.com/a-propos/): Découvrez qui réalise les audits AIGEO et comment les deux associés accompagnent les marques en ligne, les commerces et les artisans en Alsace.
+- [Contacter AIGEO pour un test, un audit ou une visite](https://aigeoconseil.com/contact/): Préparez votre question pour Georges ou Romain, découvrez le rendez-vous gratuit de 30 minutes ou demandez une visite pour votre commerce en Alsace.
+- [Guides et analyses sur les réponses des IA](https://aigeoconseil.com/blog/): Parcourez les guides AIGEO sur le GEO. Comprendre les réponses, vérifier les sources, corriger ses pages et mesurer les changements.
 - [Questions fréquentes](https://aigeoconseil.com/faq/): Questions fréquentes sur AIGEO, agence de visibilité dans les réponses des IA : être cité par ChatGPT ou Gemini, choisir une agence GEO, test gratuit, Audit AIGEO à 149 €, suivi et commande.
 
 ## Services
