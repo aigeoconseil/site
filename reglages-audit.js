@@ -12,7 +12,13 @@
    cette valeur) pour que son texte et son JSON-LD suivent.
    ========================================================= */
 var AIGEO_AUDIT_ACHAT_OUVERT = true;
-var AIGEO_AUDIT_ACHAT_URL = 'https://espace.aigeoconseil.com/offre-audit149?src=site';
+// Paiement avant la création du compte (choix de Georges, 29/12/2026).
+// Laisser à false tant que /offre-audit149/payer n'est pas en production sur l'espace : l'adresse répondrait 404.
+// Avant de passer à true : textes de Tarifs et de la FAQ, et CGV validées par Georges et Romain.
+var AIGEO_AUDIT_PAYER_AVANT_COMPTE = false;
+var AIGEO_AUDIT_ACHAT_URL = AIGEO_AUDIT_PAYER_AVANT_COMPTE
+  ? 'https://espace.aigeoconseil.com/offre-audit149/payer?src=site'
+  : 'https://espace.aigeoconseil.com/offre-audit149?src=site';
 
 (function () {
   function appliquer() {
