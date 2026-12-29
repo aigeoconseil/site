@@ -2383,3 +2383,30 @@ dialog.projet .small{font-size:14px}dialog.projet a{color:var(--violet);text-dec
 @media(max-width:950px){.homePage .quickform{margin-top:16px}}
 @media(min-width:951px){.homePage .quickform{margin-top:14px}}
 @media(max-width:600px){.reperDemo{position:absolute;top:7px;left:calc(50% + 9px)}}
+
+/* Trois offres : mêmes lignes et même grille de mesure, pour voir l'écart d'un coup d'œil */
+.mesure{display:grid;gap:9px;margin-top:22px;padding:16px;border-radius:14px;background:var(--wash)}
+.ligneIA{display:flex;align-items:center;gap:10px}
+.ligneIA .ai{font-size:17px;display:flex}
+.ligneIA i{flex:1;height:9px;background:linear-gradient(var(--violet),var(--violet)) 0 0/calc(var(--n)*5%) 100% no-repeat,color-mix(in srgb,var(--edge) 45%,transparent);-webkit-mask:radial-gradient(circle at center,#000 3.4px,transparent 3.9px) 0 0/5% 100%;mask:radial-gradient(circle at center,#000 3.4px,transparent 3.9px) 0 0/5% 100%}
+.ligneIA.vide .ai{filter:grayscale(1);opacity:.35}
+.mesure b{font-size:14px;font-weight:600;margin-top:4px}
+.pilote .mesure{border:1px solid var(--violet);margin-right:10px;margin-bottom:10px;box-shadow:5px 5px 0 -1px var(--card),5px 5px 0 0 var(--violet),10px 10px 0 -1px var(--card),10px 10px 0 0 var(--violet)}
+.paliers{margin:22px 0 26px;display:grid}
+.paliers>div{padding:13px 0;border-top:1px solid var(--line)}
+.paliers dt{font-size:13px;color:var(--grey);margin-bottom:3px}
+.paliers dd{margin:0;font-size:15px;line-height:1.4;font-weight:550}
+.paliers .non dd{color:var(--grey);font-weight:400}
+.finPilote small{display:block;text-align:center;font-size:13.5px;color:var(--grey);margin-top:11px}
+#tarifs .tier p{min-height:0}
+#tarifs .tier h3{margin-bottom:14px}
+@media(max-width:950px){
+ .prices{grid-template-columns:minmax(0,1fr)}
+ .tier.pilote{grid-column:auto}
+ .tier.selected{grid-row:auto}
+}
+@media(min-width:951px){
+ #tarifs .tier{display:grid;grid-row:span 9;grid-template-rows:subgrid;row-gap:0}
+ #tarifs .tier .paliers{grid-row:span 3;grid-template-rows:subgrid;row-gap:0}
+ #tarifs .tier .btn{margin-top:0;align-self:start}
+}

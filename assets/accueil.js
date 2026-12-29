@@ -376,11 +376,11 @@ function billing(index){
  $$('[data-bill]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.bill===index));
  const p=$('#price');
  p.innerHTML=annual?'8&#8239;388 € <small>/ an</small>':'699 € <small>/ mois</small>';
- $('#contract').innerHTML=ico('Check')+(annual?'Soit 699 € par mois · 12 mois':'3 mois minimum, soit 2 097 €');
+ $('#contract').innerHTML=(annual?'Soit 699 € par mois · 12 mois':'3 mois minimum, soit 2 097 €');
  p.classList.remove('reveal');void p.offsetWidth;p.classList.add('reveal')
 }
 billing(0);on('[data-bill]',e=>billing(+e.currentTarget.dataset.bill));
-$$('.tier li:not(#contract)').forEach(li=>li.insertAdjacentHTML('afterbegin',ico('Check')));
+$$('[data-ia]').forEach(e=>e.innerHTML=ai(+e.dataset.ia));
 function offerExpert(){
  modal(heading('Expert · À partir de 500 €','Faire corriger vos pages.','Vous choisissez les corrections à déléguer sur la base de votre audit. Le devis précise les pages, les interventions et les dates.')+item('Mise en ligne','Votre équipe ou AIGEO publie les modifications validées.')+item('Vérification à huit semaines','On reprend les questions de départ pour comparer les réponses et leurs sources.')+primary('Choisir la date du contrôle'));
  $('#primary').onclick=()=>remeasure('expert',offerExpert)
