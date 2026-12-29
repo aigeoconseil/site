@@ -2382,3 +2382,4 @@ dialog.projet .small{font-size:14px}dialog.projet a{color:var(--violet);text-dec
 #scene #verdict[data-kind="3"]{color:var(--violet);background:var(--tint)}
 @media(max-width:950px){.homePage .quickform{margin-top:16px}}
 @media(min-width:951px){.homePage .quickform{margin-top:14px}}
+@media(max-width:600px){.reperDemo{position:absolute;top:7px;left:calc(50% + 9px)}}
