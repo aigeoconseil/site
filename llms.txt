@@ -12,7 +12,7 @@
 ## Offres
 
 - [Test gratuit](https://app.aigeoconseil.com/scan): Trois situations adaptées à votre activité, une seule IA (OpenAI, l'éditeur de ChatGPT) et un résultat immédiat après traitement. Gratuit, sans obligation d'achat.
-- [Audit AIGEO, 149 €](https://aigeoconseil.com/tarifs/#audit): 20 questions d'acheteur propres à votre activité, posées à OpenAI (l'éditeur de ChatGPT), à Gemini (Google) et à Claude (Anthropic) avec recherche web, 2 essais au plus par question et par IA, puis un diagnostic et vos actions prioritaires dans votre espace AIGEO. Le nombre de réponses exploitables n'est pas garanti. Gemini ne lance pas toujours de recherche sur le web. Quand il n'en lance pas, la question peut lui être reposée une fois avec une consigne de recherche, et nous vous l'indiquons. S'il ne cherche toujours pas, sa réponse n'est pas comptée. Paiement unique.
+- [Audit AIGEO, 149 €](https://aigeoconseil.com/tarifs/#audit): 20 questions d'acheteur propres à votre activité, posées à OpenAI (l'éditeur de ChatGPT), à Gemini (Google) et à Claude (Anthropic) avec recherche web, jusqu'à deux essais par question et par IA, puis un diagnostic et vos actions prioritaires dans votre espace AIGEO. Le nombre de réponses exploitables n'est pas garanti. Gemini ne lance pas toujours de recherche sur le web. Quand il n'en lance pas, la question peut lui être reposée une fois avec une consigne de recherche, et nous vous l'indiquons. S'il ne cherche toujours pas, sa réponse n'est pas comptée. Paiement unique.
 - [Expert](https://aigeoconseil.com/tarifs/#sur-mesure): Les corrections identifiées par l'audit, livrées à date. À partir de 500 €.
 - [Pilote](https://aigeoconseil.com/tarifs/#sur-mesure): Nous pilotons le sujet avec vous, de la mesure à la publication. 699 € par mois, 3 mois minimum.
 - [Guide « Créer des vidéos avec Claude », 99 €](https://aigeoconseil.com/guide-videos/): Guide pratique de 56 pages, dossier d'exemple et 9 vidéos pour créer de courtes vidéos animées avec Claude Code. Paiement unique, guide en accès libre, sans suivi. [Conditions de vente du guide](https://aigeoconseil.com/conditions-generales/guide-videos/).
@@ -22,7 +22,7 @@
 - [Visibilité IA des commerces et artisans en Alsace](https://aigeoconseil.com/commerces/): Vérifiez comment les IA présentent votre commerce, votre zone et vos services. Premier échange gratuit en visio ou sur place en Alsace sur demande.
 - [Georges Hartmann et Romain Boos, cofondateurs d’AIGEO](https://aigeoconseil.com/a-propos/): Découvrez qui réalise les audits AIGEO et comment les deux associés accompagnent les marques en ligne, les commerces et les artisans en Alsace.
 - [Contacter AIGEO pour un test, un audit ou une visite](https://aigeoconseil.com/contact/): Préparez votre question pour Georges ou Romain, découvrez le rendez-vous gratuit de 30 minutes ou demandez une visite pour votre commerce en Alsace.
-- [Guides et analyses sur les réponses des IA](https://aigeoconseil.com/blog/): Parcourez les guides AIGEO sur le GEO. Comprendre les réponses, vérifier les sources, corriger ses pages et mesurer les changements.
+- [Ressources : guides pratiques et cas analysés](https://aigeoconseil.com/blog/): Parcourez les guides AIGEO sur le GEO. Comprendre les réponses, vérifier les sources, corriger ses pages et mesurer les changements.
 - [Questions fréquentes](https://aigeoconseil.com/faq/): Questions fréquentes sur AIGEO, agence de visibilité dans les réponses des IA : être cité par ChatGPT ou Gemini, choisir une agence GEO, test gratuit, Audit AIGEO à 149 €, suivi et commande.
 
 ## Services
@@ -67,6 +67,7 @@
 - [Retours après les fêtes : les quatre informations que votre fiche produit devrait rendre visibles](https://aigeoconseil.com/blog/retours-apres-fetes-conditions-produit-ia/): Délai, produit concerné, démarche et frais : vérifiez la lisibilité de votre politique de retour et les exceptions temporaires après les fêtes.
 - [L’IA vous recommande : le lien mène-t-il à votre réservation officielle ?](https://aigeoconseil.com/blog/ia-lien-reservation-site-officiel-intermediaire/): Vérifiez où un assistant envoie un client qui veut réserver, commander ou prendre rendez-vous. Une méthode concrète pour contrôler le bon parcours.
 - [Votre entreprise porte le même nom qu’une autre : comment repérer une confusion dans les réponses IA](https://aigeoconseil.com/blog/ia-confond-entreprises-meme-nom/): Deux commerces ont le même nom. Vérifiez l'activité, l'adresse, le domaine et les pages associées avec un protocole de désambiguïsation.
+- [« À partir de 99 € » : le prix que l’IA reprend est-il celui que le client peut réellement obtenir ?](https://aigeoconseil.com/blog/tarif-a-partir-de-condition-prix-reponse-ia/): Distinguez le prix de base, les variantes et les conditions du devis. Une méthode concrète pour vérifier un tarif public cité dans une réponse IA.
 
 ## Optional
 

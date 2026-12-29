@@ -394,7 +394,7 @@ $('#subscribe').onclick=()=>remeasure('pilote');
 function remeasure(offer,ret=null){
  const recurring=offer==='pilote',expert=offer==='expert';
  const name=recurring?'Pilote '+(annual?'annuel':'mensuel'):expert?'Expert':'Audit AIGEO';
- const price=recurring?(annual?'8 388 € par an · projection':'699 € par mois'):expert?'dès 500 €':'149 € en une fois';
+ const price=recurring?(annual?'8 388 € par an · projection':'699 € par mois'):expert?'dès 500 €':'149 € en un seul paiement';
  const options=recurring?[
  ['Chaque semaine','Suivi inclus','Retrouvez les réponses, les nouvelles sources et les concurrents cités dans le suivi hebdomadaire.'],
  ['Après une modification','En complément, sur devis','Choisissez une date pour refaire le relevé des questions affectées par une correction. Le suivi hebdomadaire reste inclus.']
