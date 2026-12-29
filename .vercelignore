@@ -5,3 +5,4 @@ facturation/
 .env
 .env.*
 node_modules/
+/PUBLIER-UN-ARTICLE.md

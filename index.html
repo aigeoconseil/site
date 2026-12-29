@@ -1,1311 +1,230 @@
 <!doctype html>
-<html lang="fr">
-<head>
+<html lang="fr"><head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="index, follow">
+<title>AIGEO · Est-ce que les IA recommandent votre marque ?</title>
+<meta name="description" content="Testez trois questions sur OpenAI et explorez un exemple de l’audit AIGEO à 149 € sur GPT, Gemini et Claude, avec ses actions prioritaires.">
+<link rel="canonical" href="https://aigeoconseil.com/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>AIGEO · Votre marque est-elle citée par les IA ?</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="AIGEO mesure si votre marque est citée quand un acheteur demande conseil à une IA, et vous dit quoi corriger. Test gratuit et audit à prix affiché.">
-<link rel="canonical" href="https://aigeoconseil.com/">
-<style>
-@font-face{font-family:"Space Grotesk";src:url("/fonts/space-grotesk-var.woff2") format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
-@font-face{font-family:"IBM Plex Sans";src:url("/fonts/ibm-plex-sans-var.woff2") format("woff2");font-weight:100 700;font-stretch:85% 100%;font-style:normal;font-display:swap}
-:root{
-  --ink:#121216; --paper:#F5F5F7; --muted:#6B6B73; --line:#E4E2DC;
-  --accent:#6C10BF; --accent2:#D20DAD; --surface:#FFFFFF;
-  --g1:#6C10BF; --g2:#990DD2; --g3:#D20DAD;
-  --font-title:"Space Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-  --font-body:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-  --absent:#E0432E; --cite:#12A15C; --shadow:0 1px 2px rgba(14,14,18,.05),0 12px 32px rgba(14,14,18,.06);
-  --glass-primary:rgba(14,14,18,.92); --glass-primary-hover:rgba(27,22,38,.96);
-  --glass-secondary:rgba(255,255,255,.46); --glass-secondary-hover:rgba(255,255,255,.72);
-}
-[data-theme="dark"]{
-  --ink:#F2F2F4; --paper:#121216; --muted:#9A9AA6; --line:#2A2A34;
-  --accent:#C77DFF; --accent2:#E44FC6; --surface:#1A1A21;
-  --absent:#FF6A55; --cite:#3ED18A; --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.35);
-  --glass-primary:rgba(14,14,18,.88); --glass-primary-hover:rgba(28,22,40,.96);
-  --glass-secondary:rgba(255,255,255,.055); --glass-secondary-hover:rgba(255,255,255,.09);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;background:var(--paper);color:var(--ink);
-  font-family:var(--font-body);
-  font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;
-  transition:background .25s ease,color .25s ease;
-}
-h1,h2,h3,h4,.price b,.stat b{font-family:var(--font-title)}
-[data-theme="dark"] .grad{background-image:linear-gradient(90deg,#B57CF2,#C77DFF,#E44FC6)}
+<script>(()=>{
+ const root=document.documentElement;
+ let mode=null;
+ try{mode=localStorage.getItem('aigeo.display')}catch{}
+ if(mode!=='dark'&&mode!=='light')mode=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+ root.dataset.theme=root.dataset.mode=mode;
+ root.style.colorScheme=mode
+})();
+</script>
+<script>(()=>{
+ const h=location.hash,q=new URLSearchParams(location.search);
+ if(h==='#contact'||q.has('sujet')||q.has('scan')||q.has('offre'))location.replace('/contact/'+location.search);
+ else if(h==='#commerces')location.replace('/commerces/')
+})();
+</script>
+<link rel="stylesheet" href="/assets/aigeo.css">
 
-.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
-a{color:inherit}
-.ilink{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 35%,transparent);font-weight:600}
-.ilink:hover{border-bottom-color:var(--accent)}
-h1,h2,h3{line-height:1.15;letter-spacing:-.02em;margin:0}
-h1{font-size:clamp(34px,5.2vw,60px);font-weight:680}
-h2{font-size:clamp(25px,3.2vw,36px);font-weight:640;margin-bottom:18px}
-h3{font-size:19px;font-weight:640;margin-bottom:8px}
-p{margin:0 0 18px}
-.lead{font-size:clamp(18px,2.1vw,21px);color:var(--muted);max-width:62ch}
-.small{font-size:14.5px;color:var(--muted)}
-.tiny{font-size:13px;color:var(--muted)}
-.grad{background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
-
-/* ---------- header : pleine largeur, logo collé à gauche ---------- */
-header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:22px;height:72px;width:100%;padding:0 34px}
-.logo-home{min-width:148px;min-height:44px;padding:0;border:0;background:transparent;display:flex;align-items:center;cursor:pointer;margin-right:auto;flex:0 0 auto}
-.logo{height:27px;display:block}
-nav{display:flex;gap:2px;align-items:center;flex-wrap:wrap}
-nav button{
-  font:inherit;font-size:15px;background:none;border:0;color:var(--muted);
-  min-height:44px;padding:8px 12px;border-radius:8px;cursor:pointer;transition:.15s;
-}
-nav button:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent)}
-nav button.on{color:var(--ink);font-weight:600}
-.themebtn{width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;display:grid;place-items:center;margin-left:8px;flex:0 0 auto}
-.themebtn svg{width:17px;height:17px;stroke:var(--ink);fill:none;stroke-width:1.7}
-.cta{
-  background:var(--ink);color:var(--paper);border:0;font:inherit;font-size:15px;font-weight:600;
-  min-height:44px;padding:10px 18px;border-radius:9px;cursor:pointer;transition:.15s;white-space:nowrap;
-}
-.cta:hover{transform:translateY(-1px);opacity:.9}
-.cta.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.cta.big{padding:14px 26px;font-size:16px}
-.cta.full{width:100%}
-a.cta{display:inline-block;text-decoration:none;text-align:center}
-.header-test-cta{margin-left:8px}
-button:focus-visible,a:focus-visible,[role="button"]:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.glass-primary{
-  color:#fff;background:var(--glass-primary);border:1px solid rgba(255,255,255,.18);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 5px 16px rgba(14,14,18,.08);
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-}
-.glass-primary:hover{color:#fff;background:var(--glass-primary-hover);border-color:color-mix(in srgb,var(--accent) 30%,rgba(255,255,255,.22));box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 7px 18px rgba(14,14,18,.11);opacity:1;transform:translateY(-1px)}
-.glass-secondary{
-  color:var(--ink);background:var(--glass-secondary);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 14px rgba(14,14,18,.035);
-  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-}
-.glass-secondary:hover{color:var(--ink);background:var(--glass-secondary-hover);border-color:color-mix(in srgb,var(--accent) 22%,var(--line));opacity:1;transform:translateY(-1px)}
-
-/* ---------- barre de test du hero ---------- */
-.hero-scan{max-width:860px;margin-top:26px}
-.hero-scan-label{font-size:15.5px;font-weight:640;margin-bottom:8px}
-.hero-scan-shell{display:flex;align-items:center;gap:7px;padding:6px;background:#fff;border:1px solid #D8D6D0;border-radius:13px;box-shadow:0 1px 2px rgba(14,14,18,.04),0 8px 24px rgba(14,14,18,.05)}
-.hero-scan-shell:focus-within{outline:3px solid var(--accent);outline-offset:3px}
-.hero-scan-input{min-width:0;min-height:46px;flex:1;border:0;background:transparent;color:#0E0E12;padding:10px 14px;font-size:16.5px;box-shadow:none}
-.hero-scan-input::placeholder{color:#777782;opacity:1}
-.hero-scan-input:focus{outline:0}
-.hero-scan-submit{min-height:46px;padding:10px 20px;border-radius:9px}
-.hero-scan-help{margin:8px 0 0;font-size:13px;color:var(--muted)}
-.hero-scan-error{margin:9px 0 0;font-size:14px;font-weight:600;color:var(--absent)}
-.hero-scan-error[hidden]{display:none}
-.hero-secondary{margin-top:12px}
-.hero-secondary .cta{min-height:42px;padding:9px 16px;font-size:14.5px}
-
-/* ---------- layout ---------- */
-.page{display:none;animation:in .3s ease}
-.page.on{display:block}
-@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-section{padding:74px 0;border-bottom:1px solid var(--line)}
-section:last-child{border-bottom:0}
-section.tight{padding-top:0}
-.hero{padding-top:92px;padding-bottom:72px}
-.hero.short{padding-bottom:44px}
-.eyebrow{font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:640;margin-bottom:22px;display:flex;align-items:center;gap:11px}
-.eyebrow::before{content:"";width:26px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3))}
-.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
-.grid{display:grid;gap:24px}
-.g2{grid-template-columns:repeat(2,1fr)}
-.g3{grid-template-columns:repeat(3,1fr)}
-.g4{grid-template-columns:repeat(4,1fr)}
-.start{align-items:start}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px;box-shadow:var(--shadow)}
-.card p:last-child{margin-bottom:0}
-.num{font-variant-numeric:tabular-nums;font-size:13px;font-weight:700;color:var(--paper);background:var(--ink);width:24px;height:24px;border-radius:6px;display:grid;place-items:center;margin-bottom:14px}
-.bars{display:flex;flex-direction:column;gap:5px;margin-bottom:18px}
-.bars i{height:7px;border-radius:2px;background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3))}
-.bars i:nth-child(1){width:64px}.bars i:nth-child(2){width:46px}.bars i:nth-child(3){width:26px}
-
-/* ---------- relevé demo ---------- */
-.demo{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
-.demo-head{padding:20px 26px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.row{display:grid;grid-template-columns:1fr 150px 220px;gap:16px;padding:16px 26px;border-bottom:1px solid var(--line);align-items:center;font-size:15.5px}
-.row:last-child{border-bottom:0}
-.row.head{font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:640}
-.tag{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:640}
-.tag::before{content:"";width:8px;height:8px;border-radius:50%}
-.tag.no::before{background:var(--absent)} .tag.no{color:var(--absent)}
-.tag.yes::before{background:var(--cite)} .tag.yes{color:var(--cite)}
-
-/* ---------- offres ---------- */
-.plan{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:var(--shadow);display:flex;flex-direction:column}
-.plan.hi{border-color:transparent;outline:2px solid var(--accent);outline-offset:-2px}
-.plan .grow{flex:1}
-.plan{min-width:0}
-.badge{display:inline-block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:5px 10px;border-radius:999px;background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));color:#fff;margin-bottom:14px}
-.badge.soft{background:none;border:1px solid var(--line);color:var(--muted)}
-.price{display:flex;align-items:baseline;gap:9px;margin:4px 0 18px;flex-wrap:wrap}
-.price b{font-size:38px;font-weight:680;letter-spacing:-.03em}
-ul.check{list-style:none;padding:0;margin:0 0 8px}
-ul.check li{padding-left:26px;position:relative;margin-bottom:11px;font-size:15px}
-ul.check li::before{content:"";position:absolute;left:0;top:9px;width:11px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3))}
-ul.no{list-style:none;padding:0;margin:0}
-ul.no li{padding-left:26px;position:relative;margin-bottom:11px;color:var(--muted);font-size:15px}
-ul.no li::before{content:"×";position:absolute;left:4px;top:-1px;color:var(--muted);font-size:18px}
-.tranches{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
-.tranches th,.tranches td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}
-.tranches thead th{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;border-bottom:1px solid var(--line)}
-.tranches tbody td:first-child{font-weight:640}
-.tranches tbody tr:last-child td{border-bottom:0}
-.tranches td:not(:first-child){font-variant-numeric:tabular-nums;color:var(--muted)}
-.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
-
-/* ---------- blog ---------- */
-.post{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:.15s}
-.post:hover{transform:translateY(-2px)}
-.post .meta{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:640;margin-bottom:13px}
-.post h3{margin-bottom:10px}
-.post .grow{flex:1}
-.feature{display:grid;grid-template-columns:1.15fr 1fr;gap:0;overflow:hidden;padding:0}
-.feature .txt{padding:34px}
-.feature .vis{background:linear-gradient(140deg,var(--g1),var(--g2),var(--g3));display:grid;place-items:center;padding:34px;min-height:230px}
-.feature .vis div{color:#fff;font-size:15px;line-height:1.5;max-width:26ch}
-.feature .vis b{display:block;font-size:34px;letter-spacing:-.02em;margin-bottom:8px}
-
-/* ---------- portraits ---------- */
-.person{padding:0;overflow:hidden;display:flex;flex-direction:column}
-.person img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 22%;display:block;background:var(--line)}
-.person .txt{padding:24px 26px 26px}
-.person .txt .bars{margin-bottom:14px}
-.faces{display:flex;gap:16px;align-items:center;margin-top:4px}
-.face{width:54px;height:54px;border-radius:50%;object-fit:cover;object-position:center 20%;flex:0 0 auto;border:1px solid var(--line)}
-[data-photos="nb"] .person img,[data-photos="nb"] .face{filter:grayscale(1) contrast(1.04)}
-
-/* ---------- témoignages ---------- */
-.testi{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px;box-shadow:var(--shadow);display:flex;flex-direction:column}
-.testi .q{font-size:16.5px;line-height:1.6;flex:1;margin-bottom:20px}
-.testi .who{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:16px}
-.testi .av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--g1),var(--g2),var(--g3));flex:0 0 auto}
-.notice{border:1px dashed var(--line);border-radius:12px;padding:14px 18px;font-size:14px;color:var(--muted);margin-bottom:24px;background:color-mix(in srgb,var(--ink) 3%,transparent)}
-
-/* ---------- aperçu du test gratuit ---------- */
-.test-intro{max-width:66ch}
-.test-layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(330px,.92fr);gap:64px;align-items:start;margin-top:38px}
-.test-flow{margin:0 0 20px;font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:700}
-.test-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 34px}
-.test-step{border-top:1px solid var(--line);padding-top:20px}
-.test-step:last-child{grid-column:1/-1}
-.test-step .num{margin-bottom:16px}
-.test-step h3{margin-bottom:9px}
-.test-step p{margin-bottom:0}
-.test-next{margin-top:38px;padding-top:28px;border-top:1px solid var(--line)}
-.test-next h3{font-size:23px;margin-bottom:14px}
-.test-after{margin-top:26px;padding-top:22px}
-.test-after .small{margin-bottom:0}
-.test-after .btns{margin-top:14px}
-.test-example{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:34px;box-shadow:var(--shadow)}
-.example-label{font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:26px}
-.example-score{display:flex;align-items:center;gap:24px;padding-bottom:28px;border-bottom:1px solid var(--line)}
-.score-ring{width:132px;height:132px;border-radius:50%;flex:0 0 auto;background:conic-gradient(var(--accent) 0 33.333%,var(--line) 33.333% 100%);display:grid;place-items:center;position:relative}
-.score-ring::after{content:"";position:absolute;inset:10px;border-radius:50%;background:var(--surface)}
-.score-ring strong{position:relative;z-index:1;font-size:34px;line-height:1;letter-spacing:-.04em}
-.score-copy{font-size:16px;line-height:1.45;font-weight:640;max-width:15ch}
-.example-companies{padding-top:26px}
-.example-companies h3{font-size:15px;margin-bottom:14px}
-.example-company{display:flex;justify-content:space-between;gap:18px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px}
-.example-company:last-of-type{border-bottom:0}
-.example-company b{font-variant-numeric:tabular-nums}
-.example-action{margin-top:24px;padding:20px 0 0;border-top:1px solid var(--line)}
-.example-action-label{margin:0 0 8px;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:750}
-.example-action strong{display:block;font-size:15px;line-height:1.5;max-width:31ch}
-.example-note{margin:18px 0 0;font-size:12.5px;color:var(--muted)}
-
-/* ---------- misc ---------- */
-.quote{border-left:3px solid transparent;border-image:linear-gradient(180deg,var(--g1),var(--g2),var(--g3)) 1;padding-left:22px;font-size:19px;line-height:1.55;max-width:64ch}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:34px}
-.stat b{display:block;font-size:32px;font-weight:680;letter-spacing:-.02em;line-height:1.2}
-form{display:grid;gap:14px}
-input,textarea,select{font:inherit;padding:13px 15px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);width:100%;appearance:none}
-select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 19px) 21px,calc(100% - 14px) 21px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;cursor:pointer}
-input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
-input::placeholder,textarea::placeholder{color:var(--muted);opacity:.75}
-.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-label{font-size:14px;font-weight:600;line-height:1.5;margin-bottom:6px;display:block}
-.social{display:flex;gap:10px;flex-wrap:wrap}
-.social a{
-  width:44px;height:44px;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;
-  color:var(--muted);text-decoration:none;transition:.15s;background:var(--surface);
-}
-.social a:hover{color:var(--ink);border-color:var(--ink);transform:translateY(-1px)}
-.social svg{width:19px;height:19px;fill:currentColor}
-footer .social a{width:44px;height:44px}
-footer .social svg{width:16px;height:16px}
-footer{padding:44px 0;color:var(--muted);font-size:14.5px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line)}
-.mt0{margin-top:0}.mb0{margin-bottom:0}
-@media(max-width:1020px){
-  .g4{grid-template-columns:repeat(2,1fr)}
-  .feature{grid-template-columns:1fr}
-  .test-layout{grid-template-columns:1fr;gap:42px}
-  .test-example{max-width:620px}
-}
-@media(max-width:840px){
-  .wrap{padding:0 22px}
-  .g2,.g3,.g4,.stats{grid-template-columns:1fr}
-  .f2{grid-template-columns:1fr}
-  .row{grid-template-columns:1fr;gap:6px;padding:18px 22px}
-  .row.head{display:none}
-  .bar{height:auto;padding:13px 20px;flex-wrap:wrap;gap:12px}
-  .logo-home{min-width:110px}
-  .logo{height:22px}
-  nav{width:100%;order:3;margin-left:0;overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-  nav::-webkit-scrollbar{display:none}
-  nav button{white-space:nowrap;padding:7px 11px;font-size:14.5px}
-  .header-test-cta{margin-left:0;order:1}
-  .themebtn{margin-left:0;order:2}
-  section{padding:54px 0}
-  .hero{padding-top:56px;padding-bottom:44px}
-}
-@media(max-width:640px){
-  .test-steps{grid-template-columns:1fr;gap:24px}
-  .test-example{padding:26px}
-  .example-score{align-items:center}
-  .hero-scan{margin-top:24px}
-  .hero-scan-shell{display:grid;grid-template-columns:1fr;gap:8px;padding:0;background:transparent;border:0;box-shadow:none}
-  .hero-scan-shell:focus-within{outline:0}
-  .hero-scan-input{width:100%;border:1px solid #D8D6D0;border-radius:12px;background:#fff}
-  .hero-scan-input:focus{outline:3px solid var(--accent);outline-offset:3px}
-  .hero-scan-submit{width:100%;min-height:48px}
-}
-@media(max-width:390px){
-  .bar{padding:10px 12px;gap:8px}
-  .header-test-cta{padding:10px 12px;font-size:14px}
-  .btns>.cta.big{width:100%}
-  .test-example{padding:22px}
-  .example-score{gap:18px}
-  .score-ring{width:112px;height:112px}
-  .score-ring strong{font-size:30px}
-}
-
-/* Veille : onglets avec ou sans engagement, jauge d'économie */
-.vj{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:18px;margin-top:6px}
-.vj-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:11px;background:color-mix(in srgb,var(--ink) 6%,transparent)}
-.vj-tabs button{-webkit-tap-highlight-color:transparent;font:inherit;font-size:14.5px;font-weight:600;border:0;border-radius:8px;padding:10px 8px;background:transparent;color:var(--muted);cursor:pointer}
-.vj-tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(14,14,18,.12)}
-.vj-tabs button:focus-visible,.vj input:focus-visible,.vj-go:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.vj-price{display:flex;align-items:baseline;gap:8px;margin:18px 0 4px;flex-wrap:wrap}
-.vj-price b{font-size:34px;font-weight:680;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.vj-price span{font-size:14.5px;color:var(--muted)}
-.vj-sub{font-size:14px;color:var(--muted);margin:0 0 16px}
-.vj-range{margin:0 0 18px}
-.vj-range label{display:block;font-size:14px;margin-bottom:8px}
-.vj-range input{width:100%;accent-color:var(--accent);margin:0}
-.vj .vj-range input[type=range]{-webkit-appearance:auto;appearance:auto;background:none;border:0;padding:0;height:auto;min-height:0;box-shadow:none;border-radius:0}
-.vj-ticks{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-top:4px}
-.vj-ticks button{-webkit-tap-highlight-color:transparent;font:inherit;border:0;background:none;color:inherit;padding:2px 0;cursor:pointer}
-.vj-ticks button[aria-pressed="true"]{color:var(--ink);font-weight:700}
-.vj-gauge{margin:0 0 18px}
-.vj-gauge-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13.5px;color:var(--muted);margin-bottom:8px}
-.vj-gauge-head b{font-size:20px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
-.vj-bar{height:12px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent);overflow:hidden}
-.vj-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));transition:width .35s ease}
-.vj-save{font-size:14px;margin-top:8px}
-.vj-gift{font-size:13.5px;font-weight:650;color:var(--accent);margin:0 0 14px}
-.vj-go{display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none;background:var(--ink);color:var(--paper);font-weight:600;font-size:16px;padding:14px 18px;border-radius:9px}
-.vj-go:hover{opacity:.9}
-.vj [hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){.vj-bar i{transition:none}}
-@media (max-width:349px){.vj-tabs button{white-space:normal}}
-@media (max-width:520px){.vj{padding:12px}.plan .vj{border:0;padding:0;background:none;margin-top:14px}.vj-tabs button{font-size:13px;padding:10px 2px;white-space:nowrap}.vj-gauge-head span{font-size:12.5px}.vj-price{margin-top:14px}.vj-price b{font-size:30px}.vj-gauge-head{font-size:13px}.vj-gauge-head b{font-size:18px}.vj-go{font-size:15px;padding:13px 10px}}
-nav a{
-  font:inherit;font-size:15px;background:none;border:0;color:var(--muted);
-  min-height:44px;padding:8px 12px;border-radius:8px;cursor:pointer;transition:.15s;
-}
-nav a:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent)}
-nav a.on{color:var(--ink);font-weight:600}
-nav a{white-space:nowrap;padding:7px 11px;font-size:14.5px}
-
-nav a{text-decoration:none}
-#nav a{display:inline-flex;align-items:center;font-size:15px;padding:8px 12px}
-@media(max-width:840px){#nav a{padding:7px 11px;font-size:14.5px}}
-@media(max-width:520px){#nav a{padding:6px 5px;font-size:13px}}
-.espace-link{font-size:14px;color:var(--muted);text-decoration:none;white-space:nowrap;margin-right:6px}
-.espace-link:hover{color:var(--ink)}
-.hero-scan-help{margin-top:10px}
-.offers{align-items:stretch}
-.offers .plan{display:flex;flex-direction:column}
-.offers .plan .grow{flex:1}
-.offer-note{font-size:13px;color:var(--muted);margin:10px 0 0}
-.recv .card h3{font-size:18px}
-.recv-ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);font-weight:700;margin-bottom:14px}
-.center{text-align:center}
-.center .lead{margin-left:auto;margin-right:auto}
-.contact-box{max-width:680px;margin:0 auto}
-.contact-alt{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:22px}
-.hp{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
-#contact-status{margin-top:12px;font-size:14.5px}
-footer .flinks a{margin-right:4px}
-.hero{text-align:center}
-.hero .eyebrow,.sh .eyebrow{justify-content:center}
-.hero .hero-scan{margin-left:auto;margin-right:auto;text-align:left}
-.hero .hero-scan-label,.hero .hero-scan-help,.hero .hero-scan-error{text-align:center}
-.sh{text-align:center}
-.offers .plan .badge{align-self:flex-start}
-.note-c{text-align:center}
-@media(max-width:840px){.espace-link{display:none}}
-
-/* onglets (reprise de l'aperçu de Romain) */
-.reading-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
-.reading-links .post{box-shadow:none}
-.reading-links .post h3{font-size:19px}
-.contact-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(290px,.8fr);gap:24px;align-items:start}
-.contact-panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:30px;box-shadow:var(--shadow)}
-.contact-panel h2{font-size:26px;margin-bottom:10px}
-.contact-panel form{margin-top:25px}
-.contact-aside{display:grid;gap:22px}
-.contact-aside .contact-panel{box-shadow:none}
-.contact-aside .check{margin:18px 0 24px}
-.contact-note{border-top:1px solid var(--line);padding-top:19px;margin-top:22px}
-.contact-note p{margin-bottom:0}
-.contact-extra{border-top:1px solid var(--line);padding-top:13px}
-.contact-extra summary{font-size:14px;font-weight:650;color:var(--accent);cursor:pointer;min-height:32px}
-.contact-extra .f2{margin-top:14px}
-.contact-meta{display:flex;gap:12px 24px;flex-wrap:wrap;padding-top:26px;color:var(--muted);font-size:13.5px}
-.contact-meta a{color:var(--accent)}
-.footer-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
-.hero-secondary{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-@media(max-width:840px){.reading-links,.contact-layout,.contact-aside{grid-template-columns:1fr}}
-@media(max-width:640px){.contact-panel{padding:22px}}
-nav button{white-space:nowrap}
-.hero .lead{margin-left:auto;margin-right:auto}
-.hero .btns{justify-content:center}
-.plan .badge{align-self:flex-start}
-@media(max-width:520px){nav button{padding:6px 5px;font-size:13px}}
-
-/* ---------- éléments graphiques de la charte (Hugo, 02/10) ---------- */
-.hero{position:relative;isolation:isolate}
-.hero-art{position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);z-index:-1;pointer-events:none;overflow:hidden}
-body{overflow-x:clip}
-.hero-art img{position:absolute;width:120px;opacity:.22}
-.hero-art .a1{right:max(96px,7vw);top:36px;transform:rotate(38deg);animation:aigeo-float 14s ease-in-out infinite}
-.hero-art .a2{left:max(90px,7vw);bottom:24px;width:92px;transform:rotate(-52deg);opacity:.16;animation:aigeo-float 18s ease-in-out infinite reverse}
-[data-theme="dark"] .hero-art img{opacity:.38}
-[data-theme="dark"] .hero-art .a2{opacity:.26}
-@keyframes aigeo-float{0%,100%{translate:0 0}50%{translate:0 -14px}}
-.cta-band{margin-top:30px;display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;padding:30px 32px;border-radius:18px;color:#fff;background:linear-gradient(90deg,rgba(18,18,22,.72),rgba(18,18,22,.25)),url(/brand/fonds/bandeau-violet.webp) center/cover,#6C10BF}
-.cta-band p{margin:0;font-family:var(--font-title);font-size:22px;font-weight:600;line-height:1.25;max-width:30ch;color:#fff}
-.cta-band small{display:block;margin-top:6px;font-family:var(--font-body);font-size:14px;font-weight:400;color:rgba(255,255,255,.82)}
-.cta-band .btns{margin:0}
-.cta-band .cta{background:#fff;color:#121216;border-color:#fff}
-.cta-band .cta.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55)}
-.feature .vis{background:linear-gradient(140deg,rgba(18,18,22,.62),rgba(108,16,191,.35)),url(/brand/fonds/metaball-organique.webp) center/cover,#121216}
-section{border-bottom:0;position:relative}
-section:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:-9px;width:150px;height:18px;transform:translateX(-50%);background:url(/brand/separateur-metaball.svg) center/contain no-repeat;opacity:.35;pointer-events:none}
-[data-theme="dark"] section:not(:last-child)::after{opacity:.55}
-section:has(+ section[style*="padding-top:0"])::after,section:has(+ section.tight)::after{display:none}
-@media (prefers-reduced-motion:reduce){.hero-art img{animation:none}}
-@media (max-width:640px){.hero-art .a1{width:52px;right:52px;top:8px}.hero-art .a2{display:none}.cta-band{padding:24px 20px}.cta-band p{font-size:19px}}
-/* Bandeau « Au-delà du GEO » (11/11), en fin d'accueil */
-section.beyond-geo{padding:30px 0 70px;border-bottom:0}
-.beyond-geo .card{display:flex;align-items:center;justify-content:space-between;gap:14px 28px;flex-wrap:wrap;padding:20px 26px}
-.beyond-geo .eyebrow{margin-bottom:8px}
-</style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AIGEO">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="AIGEO · Votre marque est-elle citée par les IA ?">
-<meta property="og:description" content="AIGEO mesure si votre marque est citée quand un acheteur demande conseil à une IA, et vous dit quoi corriger. Test gratuit et audit à prix affiché.">
+<meta property="og:title" content="AIGEO · Est-ce que les IA recommandent votre marque ?">
+<meta property="og:description" content="Testez trois questions sur OpenAI et explorez un exemple de l’audit AIGEO à 149 € sur GPT, Gemini et Claude, avec ses actions prioritaires.">
 <meta property="og:url" content="https://aigeoconseil.com/">
 <meta property="og:image" content="https://aigeoconseil.com/brand/og/aigeo-og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="AIGEO : votre marque est-elle citée par les IA ?">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://aigeoconseil.com/brand/og/aigeo-og.jpg">
-<link rel="stylesheet" href="/brand/motion.css">
-<script src="/brand/motion.js" defer></script>
-<script src="/reglages-audit.js" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aigeoconseil.com/#organisation", "name": "AIGEO", "url": "https://aigeoconseil.com/", "logo": {"@type": "ImageObject", "url": "https://aigeoconseil.com/logo-sur-clair.png", "width": 1134, "height": 240}, "image": "https://aigeoconseil.com/brand/og/aigeo-og.jpg", "description": "AIGEO mesure si votre marque est citée quand un acheteur demande conseil à une IA, et vous dit quoi corriger. Test gratuit et audit à prix affiché.", "email": "contact@aigeoconseil.com", "address": {"@type": "PostalAddress", "addressLocality": "Marmoutier", "postalCode": "67440", "addressCountry": "FR"}, "identifier": {"@type": "PropertyValue", "propertyID": "SIREN", "value": "130936503"}, "founder": [{"@type": "Person", "name": "Georges Hartmann", "jobTitle": "Cofondateur"}, {"@type": "Person", "name": "Romain Boos", "jobTitle": "Cofondateur"}], "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "email": "contact@aigeoconseil.com", "availableLanguage": "fr"}, "hasOfferCatalog": {"@id": "https://aigeoconseil.com/tarifs/#offres"}, "sameAs": ["https://www.instagram.com/aigeo.conseil/", "https://www.tiktok.com/@aigeo.conseil", "https://www.linkedin.com/company/agence-aigeo/"]}, {"@type": "WebSite", "@id": "https://aigeoconseil.com/#site", "name": "AIGEO", "url": "https://aigeoconseil.com/", "inLanguage": "fr-FR", "publisher": {"@id": "https://aigeoconseil.com/#organisation"}}]}</script>
-</head>
-<body>
-<header>
-  <div class="bar">
-    <button class="logo-home" type="button" onclick="go('accueil')" aria-label="Accueil AIGEO"><img class="logo" id="logo" src="/brand/aigeo-logo-noir.svg" alt=""></button>
-    <nav id="nav"></nav>
-    <a class="espace-link" href="https://espace.aigeoconseil.com">Espace client</a>
-    <a class="cta glass-primary header-test-cta" href="https://app.aigeoconseil.com/scan?src=site" data-cta-location="header">Test gratuit</a>
-    <button class="themebtn" onclick="toggleTheme()" aria-label="Changer de thème">
-      <svg id="ticon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-    </button>
-  </div>
-</header>
-<main>
+</head><body id="accueil" class="homePage"><svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><symbol id="i-Sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol><symbol id="i-Moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol><symbol id="i-LayoutDashboard" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></symbol><symbol id="i-ChartNoAxesColumnIncreasing" viewBox="0 0 24 24"><path d="M5 21v-6"/><path d="M12 21V9"/><path d="M19 21V3"/></symbol><symbol id="i-PanelsTopLeft" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></symbol><symbol id="i-Lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol><symbol id="i-ListFilter" viewBox="0 0 24 24"><path d="M2 5h20"/><path d="M6 12h12"/><path d="M9 19h6"/></symbol><symbol id="i-ListOrdered" viewBox="0 0 24 24"><path d="M11 5h10"/><path d="M11 12h10"/><path d="M11 19h10"/><path d="M4 4h1v5"/><path d="M4 9h2"/><path d="M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02"/></symbol><symbol id="i-ClipboardList" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol><symbol id="i-ClipboardCheck" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol><symbol id="i-CircleCheckBig" viewBox="0 0 24 24"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></symbol><symbol id="i-ChartPie" viewBox="0 0 24 24"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"/><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/></symbol><symbol id="i-ChartColumn" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol><symbol id="i-PanelLeft" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></symbol><symbol id="i-Users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></symbol><symbol id="i-MessagesSquare" viewBox="0 0 24 24"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"/></symbol><symbol id="i-List" viewBox="0 0 24 24"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></symbol><symbol id="i-CheckCheck" viewBox="0 0 24 24"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></symbol><symbol id="i-ChevronLast" viewBox="0 0 24 24"><path d="m7 18 6-6-6-6"/><path d="M17 6v12"/></symbol><symbol id="i-Forward" viewBox="0 0 24 24"><path d="m15 17 5-5-5-5"/><path d="M4 18v-2a4 4 0 0 1 4-4h12"/></symbol><symbol id="i-SendHorizontal" viewBox="0 0 24 24"><path d="M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904z"/><path d="M6 12h16"/></symbol><symbol id="i-FileDown" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></symbol><symbol id="i-CornerDownRight" viewBox="0 0 24 24"><path d="m15 10 5 5-5 5"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/></symbol><symbol id="i-SquareArrowOutUpRight" viewBox="0 0 24 24"><path d="M21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6"/><path d="m21 3-9 9"/><path d="M15 3h6v6"/></symbol><symbol id="i-MousePointer2" viewBox="0 0 24 24"><path d="M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z"/></symbol><symbol id="i-BookMarked" viewBox="0 0 24 24"><path d="M10 2v8l3-3 3 3V2"/><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></symbol><symbol id="i-FileChartColumn" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M8 18v-1"/><path d="M12 18v-6"/><path d="M16 18v-3"/></symbol><symbol id="i-CornerDownLeft" viewBox="0 0 24 24"><path d="M20 4v7a4 4 0 0 1-4 4H4"/><path d="m9 10-5 5 5 5"/></symbol><symbol id="i-Navigation2" viewBox="0 0 24 24"><polygon points="12 2 19 21 12 17 5 21 12 2"/></symbol><symbol id="i-ChartLine" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></symbol><symbol id="i-TrendingUp" viewBox="0 0 24 24"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></symbol><symbol id="i-Inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol><symbol id="i-MousePointerClick" viewBox="0 0 24 24"><path d="M14 4.1 12 6"/><path d="m5.1 8-2.9-.8"/><path d="m6 12-1.9 2"/><path d="M7.2 2.2 8 5.1"/><path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z"/></symbol><symbol id="i-PanelTopOpen" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="m15 14-3 3-3-3"/></symbol><symbol id="i-CircleArrowRight" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m12 16 4-4-4-4"/><path d="M8 12h8"/></symbol><symbol id="i-PanelRightOpen" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/><path d="m10 15-3-3 3-3"/></symbol><symbol id="i-MailCheck" viewBox="0 0 24 24"><path d="M22 13V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h8"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/><path d="m16 19 2 2 4-4"/></symbol><symbol id="i-Shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol><symbol id="i-Signpost" viewBox="0 0 24 24"><path d="M12 13v8"/><path d="M12 3v3"/><path d="M2.354 10.354a1.207 1.207 0 0 1 0-1.708l2.06-2.06A2 2 0 0 1 5.828 6h12.344a2 2 0 0 1 1.414.586l2.06 2.06a1.207 1.207 0 0 1 0 1.708l-2.06 2.06a2 2 0 0 1-1.414.586H5.828a2 2 0 0 1-1.414-.586z"/></symbol><symbol id="i-ReceiptText" viewBox="0 0 24 24"><path d="M13 16H8"/><path d="M14 8H8"/><path d="M16 12H8"/><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"/></symbol><symbol id="i-ShoppingBag" viewBox="0 0 24 24"><path d="M16 10a4 4 0 0 1-8 0"/><path d="M3.103 6.034h17.794"/><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"/></symbol><symbol id="i-BadgeCheck" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-Loader" viewBox="0 0 24 24"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></symbol><symbol id="i-Star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol><symbol id="i-MoveUpRight" viewBox="0 0 24 24"><path d="M13 5H19V11"/><path d="M19 5L5 19"/></symbol><symbol id="i-CalendarCheck" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></symbol><symbol id="i-CalendarRange" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M3 10h18"/><path d="M8 2v4"/><path d="M17 14h-6"/><path d="M13 18H7"/><path d="M7 14h.01"/><path d="M17 18h.01"/></symbol><symbol id="i-CalendarClock" viewBox="0 0 24 24"><path d="M16 14v2.2l1.6 1"/><path d="M16 2v4"/><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M3 10h5"/><path d="M8 2v4"/><circle cx="16" cy="16" r="6"/></symbol><symbol id="i-Clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol><symbol id="i-CircleDot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="i-CircleDashed" viewBox="0 0 24 24"><path d="M10.1 2.182a10 10 0 0 1 3.8 0"/><path d="M13.9 21.818a10 10 0 0 1-3.8 0"/><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"/><path d="M2.182 13.9a10 10 0 0 1 0-3.8"/><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"/><path d="M21.818 10.1a10 10 0 0 1 0 3.8"/><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"/><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"/></symbol><symbol id="i-CircleHelp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol><symbol id="i-AudioLines" viewBox="0 0 24 24"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></symbol><symbol id="i-CircleChevronRight" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 4 4-4 4"/></symbol><symbol id="i-MoveRight" viewBox="0 0 24 24"><path d="M18 8L22 12L18 16"/><path d="M2 12H22"/></symbol><symbol id="i-Timer" viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></symbol><symbol id="i-Repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol><symbol id="i-FileCheck2" viewBox="0 0 24 24"><path d="M10.5 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v6"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="m14 20 2 2 4-4"/></symbol><symbol id="i-Quote" viewBox="0 0 24 24"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></symbol><symbol id="i-Target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol><symbol id="i-ChartNoAxesColumn" viewBox="0 0 24 24"><path d="M5 21v-6"/><path d="M12 21V3"/><path d="M19 21V9"/></symbol><symbol id="i-ArrowRight" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol><symbol id="i-ArrowLeft" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol><symbol id="i-ArrowUpRight" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol><symbol id="i-ArrowUp" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol><symbol id="i-ChevronDown" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-ChevronUp" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol><symbol id="i-ChevronLeft" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol><symbol id="i-ChevronRight" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol><symbol id="i-Menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol><symbol id="i-X" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol><symbol id="i-Play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol><symbol id="i-Pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></symbol><symbol id="i-CirclePlay" viewBox="0 0 24 24"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"/><circle cx="12" cy="12" r="10"/></symbol><symbol id="i-Coffee" viewBox="0 0 24 24"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></symbol><symbol id="i-Armchair" viewBox="0 0 24 24"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"/><path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M5 18v2"/><path d="M19 18v2"/></symbol><symbol id="i-Hotel" viewBox="0 0 24 24"><path d="M10 22v-6.57"/><path d="M12 11h.01"/><path d="M12 7h.01"/><path d="M14 15.43V22"/><path d="M15 16a5 5 0 0 0-6 0"/><path d="M16 11h.01"/><path d="M16 7h.01"/><path d="M8 11h.01"/><path d="M8 7h.01"/><rect x="4" y="2" width="16" height="20" rx="2"/></symbol><symbol id="i-Hammer" viewBox="0 0 24 24"><path d="m15 12-9.373 9.373a1 1 0 0 1-3.001-3L12 9"/><path d="m18 15 4-4"/><path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172v-.344a2 2 0 0 0-.586-1.414l-1.657-1.657A6 6 0 0 0 12.516 3H9l1.243 1.243A6 6 0 0 1 12 8.485V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5"/></symbol><symbol id="i-Bike" viewBox="0 0 24 24"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></symbol><symbol id="i-Building2" viewBox="0 0 24 24"><path d="M10 12h4"/><path d="M10 8h4"/><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/></symbol><symbol id="i-Globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol><symbol id="i-Check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-CircleCheck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-Copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol><symbol id="i-RefreshCw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol><symbol id="i-ExternalLink" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol><symbol id="i-Link2" viewBox="0 0 24 24"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" x2="16" y1="12" y2="12"/></symbol><symbol id="i-MapPin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol><symbol id="i-Clock3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/></symbol><symbol id="i-Mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol><symbol id="i-CalendarDays" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></symbol><symbol id="i-Send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol><symbol id="i-Monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></symbol><symbol id="i-FileSearch" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><circle cx="11.5" cy="14.5" r="2.5"/><path d="M13.3 16.3 15 18"/></symbol><symbol id="i-FileText" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol><symbol id="i-Search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol><symbol id="i-ListChecks" viewBox="0 0 24 24"><path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/></symbol><symbol id="i-Plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol><symbol id="i-Minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="i-Undo2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></symbol><symbol id="i-PanelTop" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/></symbol><symbol id="i-Info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol><symbol id="i-WandSparkles" viewBox="0 0 24 24"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"/><path d="m14 7 3 3"/><path d="M5 6v4"/><path d="M19 14v4"/><path d="M10 2v2"/><path d="M7 8H3"/><path d="M21 16h-4"/><path d="M11 3H9"/></symbol><symbol id="i-Maximize2" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></symbol><symbol id="i-Minimize2" viewBox="0 0 24 24"><path d="m14 10 7-7"/><path d="M20 10h-6V4"/><path d="m3 21 7-7"/><path d="M4 14h6v6"/></symbol><symbol id="i-RotateCcw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol><symbol id="i-BookOpen" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol><symbol id="i-Sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></symbol><symbol id="i-ChartNoAxesCombined" viewBox="0 0 24 24"><path d="M12 16v5"/><path d="M16 14v7"/><path d="M20 10v11"/><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/><path d="M4 18v3"/><path d="M8 14v7"/></symbol><symbol id="i-Utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol><symbol id="i-Store" viewBox="0 0 24 24"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"/><path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"/><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"/></symbol><symbol id="i-BriefcaseBusiness" viewBox="0 0 24 24"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol><symbol id="i-HeartPulse" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/><path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></symbol><symbol id="i-Image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol><symbol id="i-Flag" viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></symbol><symbol id="i-Download" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol><symbol id="i-Repeat2" viewBox="0 0 24 24"><path d="m2 9 3-3 3 3"/><path d="M13 18H7a2 2 0 0 1-2-2V6"/><path d="m22 15-3 3-3-3"/><path d="M11 6h6a2 2 0 0 1 2 2v10"/></symbol><symbol id="i-MessageCircle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></symbol><symbol id="i-Eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-ArrowDown" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol><symbol id="i-ArrowDownRight" viewBox="0 0 24 24"><path d="m7 7 10 10"/><path d="M17 7v10H7"/></symbol><symbol id="i-Navigation" viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"/></symbol><symbol id="i-Map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></symbol><symbol id="i-Crosshair" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="22" x2="18" y1="12" y2="12"/><line x1="6" x2="2" y1="12" y2="12"/><line x1="12" x2="12" y1="6" y2="2"/><line x1="12" x2="12" y1="22" y2="18"/></symbol><symbol id="i-ShoppingCart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></symbol><symbol id="i-PenLine" viewBox="0 0 24 24"><path d="M13 21h8"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></symbol><symbol id="i-ShieldCheck" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-ScanLine" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></symbol><symbol id="i-LoaderCircle" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></symbol></defs></svg><a class="skip" href="#contenu">Aller au contenu</a><header id="header">
+ <div class="wrap bar">
+  <a class="brand" href="/" aria-label="AIGEO · Accueil"><img class="lightAsset" alt="AIGEO" width="136" height="29" src="/assets/logo.svg"><img class="darkAsset" alt="AIGEO" width="136" height="29" src="/assets/logo-blanc.svg"></a>
+  <nav id="mainnav" aria-label="Navigation principale"><a href="#exemple">Exemple d’audit</a><a href="/methode/">Méthode</a><a href="/tarifs/">Tarifs</a><a href="/blog/">Guides</a><a href="/faq/">FAQ</a></nav>
+  <div class="rightnav">
+   <div class="themeSwitch">
+ <button class="themeButton" type="button" aria-label="Passer en mode sombre" title="Passer en mode sombre"><svg class="icon" aria-hidden="true"><use href="#i-Moon"/></svg></button>
+</div>
 
-<!-- ================= ACCUEIL ================= -->
-<div class="page on" id="accueil">
-  <div class="wrap hero">
-    <div class="hero-art" aria-hidden="true"><img class="a1" src="/brand/forme-metaball.svg" alt=""><img class="a2" src="/brand/forme-metaball.svg" alt=""></div>
-    <div class="eyebrow">Visibilité des marques dans les réponses IA</div>
-    <h1>Votre marque est-elle citée <span class="grad">par les IA&nbsp;?</span></h1>
-    <form class="hero-scan" id="hero-scan-form" data-cta-location="hero-search" onsubmit="submitHeroScan(event)" novalidate>
-      <label class="hero-scan-label" for="hero-scan-url">L'adresse de votre site</label>
-      <div class="hero-scan-shell">
-        <input class="hero-scan-input" id="hero-scan-url" name="website" type="text" inputmode="url" autocomplete="url" maxlength="2048" placeholder="votreentreprise.fr" aria-describedby="hero-scan-help hero-scan-error" oninput="clearHeroScanError()">
-        <button class="cta glass-primary hero-scan-submit" type="submit">Tester mon entreprise gratuitement</button>
-      </div>
-      <p class="hero-scan-help" id="hero-scan-help">Test gratuit · 3 situations · résultat en ligne</p>
-      <p class="hero-scan-error" id="hero-scan-error" role="alert" aria-live="polite" hidden></p>
+   <a class="login" target="_blank" rel="noopener" href="https://espace.aigeoconseil.com" aria-label="Espace client"><span class="loginLong">Espace client</span><span class="loginCourt" aria-hidden="true">Espace</span> <svg class="icon" aria-hidden="true"><use href="#i-ArrowUpRight"/></svg></a>
+   <div class="navAction"><a class="btn small accent" id="dock" href="#test-gratuit" data-test aria-hidden="true" tabindex="-1">Test gratuit <svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"></use></svg></a></div>
+   <button class="mobilemenu round" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobilenav"><svg class="icon" aria-hidden="true"><use href="#i-Menu"/></svg></button>
+  </div>
+ </div>
+ <div id="mobilenav" hidden>
+  <nav class="wrap" aria-label="Navigation mobile"><a href="#exemple">Exemple d’audit<svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"></use></svg></a><a href="/methode/">Méthode<svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"></use></svg></a><a href="/tarifs/">Tarifs<svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"></use></svg></a><a href="/blog/">Guides<svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"></use></svg></a><a href="/faq/">FAQ<svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"></use></svg></a><a href="#test-gratuit">Test gratuit<svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"></use></svg></a><a href="/services/">Services<svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"></use></svg></a><a href="/contact/">Contact<svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"></use></svg></a><a href="https://espace.aigeoconseil.com">Espace client<svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"></use></svg></a></nav>
+ </div>
+</header><main id="contenu">
+ <section class="intro" id="test-gratuit">
+
+  <div class="hero wrap">
+   <div class="pitch">
+    <h1>Est-ce que les IA <br>recommandent <br><em>votre marque ?</em></h1>
+    <p class="lead">Voyez qui les IA recommandent quand vos clients cherchent une entreprise comme la vôtre, et quoi corriger en priorité.</p>
+        <form class="quickform" novalidate autocomplete="off">
+     <div class="urlcontrol"><svg class="icon" aria-hidden="true"><use href="#i-Globe"/></svg><input type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="2048" aria-label="Adresse de votre site" placeholder="votre-site.fr" id="landingdomain" aria-describedby="hint"></div>
+     <button class="btn accent" id="launch">Tester mon site gratuitement <svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"/></svg></button>
     </form>
-    <div class="hero-secondary">
-      <button class="cta glass-secondary" onclick="document.getElementById('test-gratuit').scrollIntoView({behavior:'smooth'})">Voir comment fonctionne le test</button>
+    <div id="hint" role="alert"></div>
+    <div class="terms"><svg class="icon" aria-hidden="true"><use href="#i-Check"/></svg><span>Sans compte · 3 questions sur OpenAI · résultat en ligne</span></div>
+   </div>
+   <noscript><p><a class="btn accent" href="https://app.aigeoconseil.com/scan?src=site">Tester mon site gratuitement</a></p></noscript><div id="showcase" aria-label="Exemple fictif d’audit par secteur">
+    <div class="pile">
+     <div class="slipOne"></div><div class="slipTwo"></div>
+     <div class="sheet">
+      <div class="toolbar">
+       <div id="sectorControl">
+        <button id="pick" aria-expanded="false" aria-controls="sectors"><span id="current"></span><svg class="icon" aria-hidden="true"><use href="#i-ChevronDown"/></svg></button>
+        <div id="sectors" hidden></div>
+       </div>
+       <div class="simLabel">Exemple fictif</div>
+       <button id="replay" class="mini" aria-label="Rejouer la saisie" title="Rejouer"><svg class="icon" aria-hidden="true"><use href="#i-RotateCcw"/></svg></button>
+       <button id="pauser" class="mini" aria-label="Mettre en pause"><svg class="icon" aria-hidden="true"><use href="#i-Pause"/></svg></button>
+      </div>
+      <div id="scene" aria-live="off">
+       <div class="queryStage" aria-hidden="true">
+        <div id="salute"></div>
+        <div class="typing"><span id="searchStyle"></span><span class="typingLine"><span id="typed"></span><span id="needle"></span></span><span class="key"><svg class="icon" aria-hidden="true"><use href="#i-ArrowUp"/></svg></span><span class="mouse"><svg class="icon" aria-hidden="true"><use href="#i-MousePointer2"/></svg></span></div>
+       </div>
+       <div class="exchange">
+        <div id="question"></div>
+        <div id="assistant"></div>
+        <div class="thinking" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="speech"></div>
+        <button id="proof"></button>
+        <button id="verdict"></button>
+       </div>
+      </div>
+      <div class="pager" role="group" aria-label="Choisir le moteur de la démonstration"></div>
+     </div>
     </div>
-    <p class="small"><a class="ilink" href="#commerces" onclick="go('commerces');return false">Commerce ou artisan ? Voir votre page</a></p>
+    <div class="offerPreview">
+     <strong>Audit AIGEO · 149 €</strong>
+     <a class="textLink" id="toAudit" href="#audit">Voir un exemple d’audit <svg class="icon" aria-hidden="true"><use href="#i-ArrowDown"/></svg></a>
+     <p>20 questions sur GPT, Gemini et Claude. Un plan d’action page par page.</p>
+    </div>
+   </div>
   </div>
-
-  <section>
-    <div class="wrap">
-      <h2>Le problème n'est pas votre notoriété.</h2>
-      <p class="lead">Quand un acheteur pose sa question à une IA, le modèle ne classe pas des pages. Il compose une réponse et choisit quelques marques à nommer. Ce choix ne dépend pas de votre budget publicitaire. Il dépend de la façon dont votre catalogue et vos contenus sont structurés, et de ce que le reste du web dit de vous.</p>
-      <div class="grid g3" style="margin-top:38px">
-        <div class="card">
-          <div class="bars"><i></i><i></i><i></i></div>
-          <h3>Un catalogue illisible</h3>
-          <p class="small mb0">Vos fiches produits sont écrites pour un humain qui parcourt une grille. Le modèle, lui, cherche des attributs explicites : usage, morphologie, contre-indication, matière, cas d'emploi.</p>
-        </div>
-        <div class="card">
-          <div class="bars"><i></i><i></i><i></i></div>
-          <h3>Un corpus absent</h3>
-          <p class="small mb0">Les marques citées le sont souvent parce qu'un comparateur, un blog spécialisé ou leur propre documentation existent et sont exploitables. Quand personne n'écrit sur vous de façon structurée, le modèle a peu de matière pour vous citer.</p>
-        </div>
-        <div class="card">
-          <div class="bars"><i></i><i></i><i></i></div>
-          <h3>Un concurrent à votre place</h3>
-          <p class="small mb0">L'espace dans une réponse est limité à quelques noms, et parfois à aucun. Quand vous êtes absent, c'est souvent un concurrent qui est nommé, et parfois personne : la place reste à prendre.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="test-gratuit">
-    <div class="wrap">
-      <div class="eyebrow">Test gratuit AIGEO</div>
-      <h2>Un test. Trois situations réalistes.</h2>
-      <p class="lead test-intro">3 situations réalistes testées gratuitement avec un assistant IA et sa recherche web. Pas de score et pas de simulation : vous voyez ce qui est observé, les preuves disponibles et de premières actions.</p>
-      <div class="test-layout">
-        <div>
-          <p class="test-flow">Mesurer · Comprendre · Agir</p>
-          <div class="test-steps">
-            <div class="test-step">
-              <div class="num">1</div>
-              <h3>Votre activité est comprise</h3>
-              <p class="small">AIGEO consulte jusqu'à cinq pages publiques de votre site.</p>
-            </div>
-            <div class="test-step">
-              <div class="num">2</div>
-              <h3>Vous confirmez les situations</h3>
-              <p class="small">Trois questions réalistes sont préparées à partir de votre activité.</p>
-            </div>
-            <div class="test-step">
-              <div class="num">3</div>
-              <h3>La réponse IA est mesurée</h3>
-              <p class="small">Le test actuel interroge OpenAI (l'éditeur de ChatGPT) avec recherche web, une fois par situation, sans historique de conversation. Le moteur est rappelé dans le résultat.</p>
-            </div>
-            <div class="test-step">
-              <div class="num">4</div>
-              <h3>Vous voyez ce qui est observé</h3>
-              <p class="small">Dans combien de situations votre entreprise est citée, quelles autres entreprises le sont, et les sources lorsque la réponse en affiche.</p>
-            </div>
-            <div class="test-step">
-              <div class="num">5</div>
-              <h3>Vous savez par quoi commencer</h3>
-              <p class="small">De premières actions, lorsque les éléments observés permettent de les justifier. Le résultat dit aussi ce que le test ne permet pas de conclure.</p>
-            </div>
-          </div>
-          <div class="test-next">
-            <h3>Et votre entreprise ?</h3>
-            <a class="cta big" href="https://app.aigeoconseil.com/scan?src=site" data-cta-location="middle">Tester mon entreprise gratuitement</a>
-          </div>
-          <div class="test-next test-after">
-          <p class="small">Après le test, échangeons sur votre résultat. L'Audit AIGEO va plus loin : il pose 20 questions d'acheteur propres à votre activité à OpenAI (l'éditeur de ChatGPT), à Gemini (Google) et à Claude (Anthropic), et analyse leurs réponses pour voir si votre entreprise y est nommée, et sur quelles sources ces IA s'appuient. Il transforme ensuite ces preuves en diagnostic et en actions.</p>
-            <div class="btns"><button class="cta" type="button" onclick="go('offres')" data-cta-location="after-free-scan">Découvrir l'Audit AIGEO · <span data-prix-audit>149 €</span></button><button class="cta ghost" type="button" onclick="go('contact')">Parler à l'équipe</button></div>
-          </div>
-        </div>
-        <aside class="test-example" aria-label="Exemple fictif de résultat du test AIGEO">
-          <div class="example-label">Exemple fictif</div>
-          <div class="example-score">
-            <div class="score-ring" aria-label="Une situation sur trois"><strong>1/3</strong></div>
-            <div class="score-copy">situations où votre entreprise apparaît</div>
-          </div>
-          <div class="example-companies">
-            <h3>Entreprises apparues</h3>
-            <div class="example-company"><span>Entreprise Alpha</span><b>3/3</b></div>
-            <div class="example-company"><span>Entreprise Beta</span><b>2/3</b></div>
-            <div class="example-company"><span>Votre entreprise</span><b>1/3</b></div>
-          </div>
-          <div class="example-action">
-            <p class="example-action-label">Première action</p>
-            <strong>Clarifier dès la page d'accueil ce que votre entreprise propose.</strong>
-          </div>
-          <p class="example-note">Exemple fictif. Les chiffres, les entreprises et l'action servent uniquement à illustrer la lecture d'un résultat. Un vrai résultat indique aussi l'IA utilisée, la date du test et les sources de chaque réponse.</p>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <h2>Trois façons de travailler avec nous</h2>
-      <div class="grid g3 start" style="margin-top:30px">
-        <div class="card">
-          <div class="num">1</div>
-          <h3>Le test gratuit</h3>
-          <p class="small">Trois situations adaptées à votre activité, une seule IA (OpenAI, l'éditeur de ChatGPT) et un résultat immédiat après traitement. Vous voyez si votre entreprise apparaît, quelles entreprises sont citées et les premières actions que le test permet de justifier.</p>
-          <p class="small mb0"><b>Gratuit, sans obligation d'achat.</b></p>
-        </div>
-        <div class="card">
-          <div class="num">2</div>
-          <h3>L'Audit AIGEO</h3>
-          <p class="small">Panel de 20 questions d'acheteur validé avec vous, réponses et concurrents observés, sources disponibles, diagnostic étayé et plan d'action.</p>
-          <p class="small mb0"><b>Audit <span data-prix-audit>149 €</span>, paiement unique.</b></p>
-        </div>
-        <div class="card">
-          <div class="num">3</div>
-          <h3>Expert et Pilote</h3>
-          <p class="small">Nous faisons à votre place : les corrections trouvées par l'audit, livrées à date (Expert) ou pilotées chaque mois (Pilote).</p>
-          <p class="small mb0"><b>Expert à partir de 500 €. Pilote 699 € par mois.</b></p>
-        </div>
-      </div>
-      <div class="btns"><button class="cta" onclick="go('offres')">Voir le détail des offres</button><a class="cta ghost" href="/tarifs/">Voir les tarifs</a></div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <h2>Pour qui</h2>
-      <p class="lead">Des marques qui vendent un produit que l'on n'achète pas sans demander conseil : literie, nutrition animale, équipement sportif, mobilier, matériel technique, cosmétique. Nous travaillons à distance avec les marques e-commerce et nous nous déplaçons en Alsace pour les <a class="ilink" href="#commerces" onclick="go('commerces');return false">commerces et artisans</a>.</p>
-      <div class="cta-band"><p>Votre marque est-elle citée par les IA&nbsp;?<small>Test gratuit · 3 situations · résultat en ligne</small></p><div class="btns"><a class="cta big" href="https://app.aigeoconseil.com/scan?src=site" data-cta-location="final">Tester mon entreprise gratuitement</a><button class="cta big ghost" onclick="go('contact')">Parler à AIGEO</button></div></div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="eyebrow">À lire</div>
-      <h2>Comprendre ce qui change</h2>
-      <p class="lead">Nos articles expliquent les réponses IA, leurs sources et leurs effets possibles sur la visibilité d'une marque.</p>
-      <div class="reading-links">
-        <a class="post" href="/blog/ia-confond-entreprises-meme-nom/" style="text-decoration:none"><img src="/blog/ia-confond-entreprises-meme-nom/cover.png" alt="Deux entreprises fictives portent le nom Atelier X. Une plaque en laiton sur une porte bleu nuit fait face à une plaque émaillée sur une porte mauve." width="1200" height="675" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 28 décembre 2026</div><h3>Votre entreprise porte le même nom qu’une autre : comment repérer une confusion dans les réponses IA</h3><p class="small grow">Deux commerces ont le même nom. Vérifiez l&#39;activité, l&#39;adresse, le domaine et les pages associées avec un protocole de désambiguïsation.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/ia-lien-reservation-site-officiel-intermediaire/" style="text-decoration:none"><img src="/blog/ia-lien-reservation-site-officiel-intermediaire/cover.png" alt="Où mène le lien de réservation de l’IA ? Deux chemins violets aboutissent à deux tickets de restaurant." width="1200" height="675" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 27 décembre 2026</div><h3>L’IA vous recommande : le lien mène-t-il à votre réservation officielle ?</h3><p class="small grow">Vérifiez où un assistant envoie un client qui veut réserver, commander ou prendre rendez-vous. Une méthode concrète pour contrôler le bon parcours.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/chatgpt-recommande-concurrent-que-verifier/" style="text-decoration:none"><img src="/blog/chatgpt-recommande-concurrent-que-verifier/cover.png" alt="ChatGPT recommande un concurrent : réponse, source, action." width="1200" height="675" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 14 décembre 2026</div><h3>ChatGPT recommande un concurrent : que vérifier en premier ?</h3><p class="small grow">Un cas réel de recommandation ChatGPT : ouvrez la source, vérifiez les critères d&#39;achat, corrigez votre page et reprenez le relevé.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-      </div>
-      <div class="btns"><button class="cta ghost" type="button" onclick="go('blog')">Voir tous les articles</button></div>
-    </div>
-  </section>
-
-  <section id="apropos">
-    <div class="wrap"><div class="sh"><div class="eyebrow">À propos</div><h2>Deux associés, une méthode.</h2></div></div>
-  </section>
-  <section style="padding-top:0">
-    <div class="wrap grid g2 start">
-      <div class="card person">
-        <div class="txt">
-          <div class="bars"><i></i><i></i><i></i></div>
-          <h3>Georges Hartmann</h3>
-          <p class="tiny" style="margin-bottom:12px">Cofondateur</p>
-          <p class="small mb0">Issu de la sphère sportive, diplômes fédéraux et licence STAPS, il a lancé à son compte des accompagnements de campagnes créatives pour des marques e-commerce du sport. Aujourd'hui il s'associe à Romain dans un second défi, AIGEO.</p>
-        </div>
-      </div>
-      <div class="card person">
-        <div class="txt">
-          <div class="bars"><i></i><i></i><i></i></div>
-          <h3>Romain Boos</h3>
-          <p class="tiny" style="margin-bottom:12px">Cofondateur</p>
-          <p class="small mb0">Issu du monde de l'innovation, il donne suite à son master de marketing digital avec AIGEO. Passionné d'innovation digitale depuis le lycée, c'est tout naturellement qu'il fait le choix d'accompagner autrui face aux grands défis à venir.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section style="padding-top:0">
-    <div class="wrap"><h3>Une structure légère, volontairement</h3>
-        <p class="small">Nous sommes deux, nous n'avons pas de bureau à amortir et pas de structure à nourrir. C'est ce qui nous permet de proposer un audit à un tarif que les grandes agences ne peuvent pas tenir, et d'accepter des marques qu'elles trouvent trop petites.</p>
-        <p class="small mb0">Nous nous connaissons depuis le lycée, ce qui rend les désaccords rapides et les décisions courtes. C'est aussi ce qui nous impose une limite : nous n'acceptons qu'un petit nombre de missions en simultané, pour garder le temps de produire. Quand c'est plein, nous le disons.</p>
-      </div>
-  </section>
-  <section class="beyond-geo" aria-label="Au-delà du GEO">
-    <div class="wrap">
-      <div class="card">
-        <div><div class="eyebrow">Au-delà du GEO</div><p class="small mb0">Site internet, fiche Google, CRM, vidéos, formations à l&#x27;IA : sept services sur devis, autour de votre visibilité.</p></div>
-        <a class="cta ghost" href="/services/">Voir les services</a>
-      </div>
-    </div>
-  </section>
-</div>
-
-<!-- ================= MÉTHODE ================= -->
-<div class="page" id="methode">
-  <div class="wrap hero">
-    <div class="eyebrow">Méthode</div>
-    <h1>Mesurer, comprendre,<br><span class="grad">corriger.</span></h1>
-    <p class="lead" style="margin-top:24px">Quatre étapes. L'Audit couvre les trois premières et se suffit à lui-même : vous pouvez vous arrêter là et repartir avec un document exploitable par n'importe qui.</p>
+ </section>
+ <section class="section" id="exemple">
+  <div class="wrap">
+   <div class="caseChoice" role="group" aria-label="Cas à examiner"><button data-case="0"><svg class="icon" aria-hidden="true"><use href="#i-Coffee"/></svg> Café du dimanche</button><button data-case="1"><svg class="icon" aria-hidden="true"><use href="#i-ShoppingBag"/></svg> Livraison de baskets</button></div>
+   <div class="fiction"><span><svg class="icon" aria-hidden="true"><use href="#i-BookOpen"/></svg> Exemple fictif · aucune réponse IA mesurée</span><strong id="caseName">Café Lumière · Strasbourg</strong></div>
+   <h2 id="caseQuestion">Où déjeuner dimanche midi à Strasbourg avec deux enfants ?</h2>
+   <div class="caseSteps">
+    <article><span class="stepNumber"><svg class="icon" aria-hidden="true"><use href="#i-MessagesSquare"/></svg> 01</span><h3>Ce que l’IA dit</h3><p id="caseAnswer">Le Café Lumière est une bonne option pour déjeuner en famille le dimanche.</p><button class="textLink" data-case-step="1">Lire la réponse <svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"/></svg></button></article>
+    <article><span class="stepNumber"><svg class="icon" aria-hidden="true"><use href="#i-FileSearch"/></svg> 02</span><h3>Ce que la page prouve</h3><div id="caseCheck"><p>La fiche fictive indique une ouverture le dimanche à 10 h. La cuisine est fermée ce jour-là.</p><p><strong>Le café est bien recommandé, pour un repas qu’il ne sert pas.</strong></p></div><button class="textLink" data-case-step="2">Voir la vérification <svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"/></svg></button></article>
+    <article><span class="stepNumber"><svg class="icon" aria-hidden="true"><use href="#i-PenLine"/></svg> 03</span><h3>Quoi corriger</h3><div id="caseEdit"><p class="placement">Fiche du café · Horaires · Dimanche</p><p class="suggestion">Dimanche : café et pâtisseries de 10 h à 17 h. Pas de service de déjeuner.</p></div><button class="textLink" data-case-step="3">Ouvrir la fiche d’action <svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"/></svg></button></article>
+   </div>
+   <button id="beginCase" class="btn outline"><svg class="icon" aria-hidden="true"><use href="#i-LayoutDashboard"/></svg> Ouvrir la question dans l’audit <svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"/></svg></button>
   </div>
-
-  <section>
-    <div class="wrap grid g2">
-      <div class="card">
-        <div class="num">1</div>
-        <h3>Cartographier les questions</h3>
-        <p class="small mb0">Nous préparons les questions que vos acheteurs peuvent poser, dans leurs mots, à partir de votre activité, de vos clients et de votre zone. Ce sont ces questions qui sont posées aux modèles, pas vos mots-clés.</p>
-      </div>
-      <div class="card">
-        <div class="num">2</div>
-        <h3>Relever</h3>
-        <p class="small mb0">Chaque question est posée en conversation neuve, sans mémoire ni personnalisation. Tout est daté, et les conditions de chaque mesure sont écrites. Aucune affirmation qui ne soit pas documentée.</p>
-      </div>
-      <div class="card">
-        <div class="num">3</div>
-        <h3>Diagnostiquer</h3>
-        <p class="small mb0">Nous relevons ce qui peut être corrigé : quelles sources les réponses citent, quels attributs manquent à vos fiches, quelles pages existent chez vos concurrents et pas chez vous, où votre nom est mal associé.</p>
-      </div>
-      <div class="card">
-        <div class="num">4</div>
-        <h3>Restructurer, puis re-mesurer</h3>
-        <p class="small mb0">Catalogue produit, données structurées, corpus éditorial, présence sur les sources tierces. Puis on repose exactement les mêmes questions, et on compare au relevé initial. Nous montrons ce qui a changé, sans affirmer que la correction en est la cause.</p>
-      </div>
+ </section>
+ <section class="section" id="audit">
+  <div class="wrap">
+   <div class="sectIntro">
+    <div><div class="pretitle">Audit AIGEO · 149 € en une fois</div><h2>Votre tableau <em>de bord.</em></h2></div>
+    <dl class="compare"><div><dt>Test gratuit</dt><dd>3 questions sur OpenAI pour un premier aperçu.</dd></div><div><dt>Audit · 149 €</dt><dd>20 questions métier sur GPT, Gemini et Claude. Réponses, sources et corrections prioritaires page par page.</dd></div></dl>
+   </div>
+   <div class="auditContext">
+    <label class="sectorInput"><span id="auditIcon"></span><select id="auditSector" aria-label="Secteur de l’exemple d’audit"></select><svg class="icon" aria-hidden="true"><use href="#i-ChevronDown"/></svg></label>
+    <span id="contextNote" role="status"></span><button class="otherCase textLink" id="otherCase"></button>
+    <button id="visitMode" class="visitMode"></button>
+   </div>
+   <div id="dashboard" tabindex="-1" aria-label="Démonstration du tableau de bord" role="region">
+    <div class="dashTop">
+     <div class="project"><img class="lightAsset" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iQ2FscXVlXzEiIGRhdGEtbmFtZT0iQ2FscXVlIDEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHZpZXdCb3g9IjAgMCAzMDAgMzAwIj4KICA8ZGVmcz4KICAgIDxzdHlsZT4KICAgICAgLmNscy0xIHsKICAgICAgICBmaWxsOiB1cmwoI0TDqWdyYWTDqV9zYW5zX25vbV8xMTMpOwogICAgICB9CgogICAgICAuY2xzLTEsIC5jbHMtMiwgLmNscy0zLCAuY2xzLTQsIC5jbHMtNSB7CiAgICAgICAgc3Ryb2tlLXdpZHRoOiAwcHg7CiAgICAgIH0KCiAgICAgIC5jbHMtMyB7CiAgICAgICAgZmlsbDogdXJsKCNEw6lncmFkw6lfc2Fuc19ub21fMTc0KTsKICAgICAgfQoKICAgICAgLmNscy00IHsKICAgICAgICBmaWxsOiB1cmwoI0TDqWdyYWTDqV9zYW5zX25vbV8xMTMtMik7CiAgICAgIH0KCiAgICAgIC5jbHMtNSB7CiAgICAgICAgZmlsbDogdXJsKCNEw6lncmFkw6lfc2Fuc19ub21fMTEzLTMpOwogICAgICB9CiAgICA8L3N0eWxlPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJEw6lncmFkw6lfc2Fuc19ub21fMTc0IiBkYXRhLW5hbWU9IkTDqWdyYWTDqSBzYW5zIG5vbSAxNzQiIHgxPSIxNzIuMDYiIHkxPSIxNjguNDUiIHgyPSIzMDAuMDQiIHkyPSIxNjguNDUiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNzUwY2JhIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2M4MDZhOCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iRMOpZ3JhZMOpX3NhbnNfbm9tXzExMyIgZGF0YS1uYW1lPSJEw6lncmFkw6kgc2FucyBub20gMTEzIiB4MT0iOTg1LjQ2IiB5MT0iMTUwLjA5IiB4Mj0iMTE0OC4zOCIgeTI9IjE1MC4wOSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3NTE1YmMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjY2MwYmFiIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJEw6lncmFkw6lfc2Fuc19ub21fMTEzLTIiIGRhdGEtbmFtZT0iRMOpZ3JhZMOpIHNhbnMgbm9tIDExMyIgeTE9IjYyLjcxIiB5Mj0iNjIuNzEiIHhsaW5rOmhyZWY9IiNEw6lncmFkw6lfc2Fuc19ub21fMTEzIi8+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9IkTDqWdyYWTDqV9zYW5zX25vbV8xMTMtMyIgZGF0YS1uYW1lPSJEw6lncmFkw6kgc2FucyBub20gMTEzIiB5MT0iMjM3LjE2IiB5Mj0iMjM3LjE2IiB4bGluazpocmVmPSIjRMOpZ3JhZMOpX3NhbnNfbm9tXzExMyIvPgogIDwvZGVmcz4KICA8cGF0aCBjbGFzcz0iY2xzLTMiIGQ9Im0xNzIuMDYsMjA0Ljc5YzEzLjIyLDQuNywyMi45NCwxNC4xLDI3Ljc3LDI3LjQyLDkuMS0yMS40OSwyOC45MS0zNS41Miw1MS44MS0zNi4yNiw5LjA2LS4yOSwxNy41My0xLjc2LDI1LjI2LTYuMiwyMy4yLTEzLjM1LDMwLjM1LTQzLjE3LDE1LjA1LTY1LjM5LTguOTItMTIuOTYtMjQuNDItMjAuNjQtNDAuMjctMTkuNTctNC41Mi4zLTguNTMsMS4zNi0xMi40NiwyLjc3LTE4LjY1LDYuNzEtMzAuNTIsMjQuMS0zMC4wMiw0My45Mi0uNjMsOC44OC0yLjIzLDE3LjA5LTYuMjcsMjQuODItNi43NCwxMi44OC0xNy4wNCwyMi43OS0zMC44NywyOC41WiIvPgogIDxwYXRoIGNsYXNzPSJjbHMtMiIgZD0ibTIwNC44MSwxMjcuODNjNC41LTEzLjI5LDE0LjMxLTIyLjk5LDI3LjUxLTI3LjY4LTE4LjIxLTcuMjktMzEuMzYtMjIuNzgtMzUuMzktNDEuNjYtMS4xMS01LjE3LTEuMzctMTAuMDQtMS42Ni0xNS4zMS0xLTE4LjExLTEyLjAyLTMzLjQ0LTI4Ljk1LTQwLjA5LTE1Ljc0LTYuMTktMzMuNzEtMi44OC00Ni4zNiw4LjMtMTIuNTYsMTEuMDktMTguMjUsMjguMjYtMTQuMTIsNDQuNzksNC45MiwxOS42NywyMi4zLDM0LjIzLDQyLjgzLDM0LjY1LDE0Ljk4LjMxLDI4LjgyLDQuOTEsNDAuMzQsMTQuOTksNi44NCw1Ljk5LDEyLjA1LDEzLjI3LDE1LjgsMjIuMDJaIi8+CiAgPHBhdGggY2xhc3M9ImNscy0yIiBkPSJtNDkuMjcsMTk1LjE1YzI0Ljc4LTIuMyw0MS4xOS0yMS45LDQxLjc0LTQ2LjM3LjEtNC4yMy4yMy04LjA3LDEuMjctMTIuMzQsNC40Mi0xOC4zMiwxNy43Ni0zNC4zNCwzNS43OC00MS4wNC0xNC4xNS01LjU5LTIyLjY0LTEzLjUxLTI3LjgxLTI3Ljc2LTYuMDksMTQuMzQtMTYuNTksMjUuNDItMzAuNTEsMzEuNjgtOC4yNywzLjcyLTE3LjA5LDUuMTktMjYuMTksNS4xNi0zLjI0LS4wMS02LjE4LjgtOS4wNSwxLjVDMTMuNDgsMTExLjEzLS43NCwxMjkuODMuMDMsMTUxLjU0Yy40NCwxMi4yNiw1LjM5LDIzLjU2LDE0LjYsMzEuODQsOS42Miw4LjY1LDIxLjgyLDEyLjk1LDM0LjY0LDExLjc2WiIvPgogIDxwYXRoIGNsYXNzPSJjbHMtMiIgZD0ibTE2MC4zMiwyOTguODNjMTMuMzgtMywyNC4wMy0xMi4wNCwzMC4wNS0yNC4xMSw4LjI5LTE2LjYzLDUuNjktMzYuNjUtNi45MS01MC41OS05LjMtMTAuMjktMjIuNTQtMTUuMjctMzYuMzEtMTUuMTMtNS43OC4wNi0xMS4wOS0xLjEzLTE2LjQxLTIuOTUtMTUuNzItNS4zOS0yOS4zNi0xNy43OS0zNS40OS0zMy43NmwtNC4zOSw4LjljLTUuMzYsOC43LTEyLjkxLDE1LjA4LTIyLjk0LDE4Ljc3LDkuMzMsMy43MywxNi45Miw5LjUyLDIzLjE2LDE3LjIxLDguOSwxMC45NywxMy41NiwyNC4yNiwxMy4xNywzOC41Ni45LDI4Ljg5LDI3LjQ4LDQ5LjUyLDU2LjA3LDQzLjFaIi8+CiAgPHJlY3QgY2xhc3M9ImNscy0xIiB4PSI5ODUuNDYiIHk9IjEzNy40NiIgd2lkdGg9IjE2Mi45MiIgaGVpZ2h0PSIyNS4yNyIvPgogIDxwYXRoIGNsYXNzPSJjbHMtMiIgZD0ibTE0MDIuMSw5OC43OGMtMTcuMzYtMjcuNTQtNDcuMzItNDQuOTEtODEuNDctNDcuNi00Mi4xOS0zLjMyLTgzLjIyLDE0Ljc4LTEwNS45Miw0OC4xNC0xOC43NSwyNy41Ni0yMS41NCw2MS4wOS03LjcyLDkxLjE0LDEyLjE2LDI2LjQ2LDM2LjIzLDQ2LjIyLDY2LjA1LDU0LjI0LDE1LjU4LDQuMiwzMS4zMSw1LjI2LDQ3LjU4LDMuODQsNDcuMDUtNC4xMSw4NC4xLTM0LjA0LDk0LjIzLTc3LjU3LDUuODYtMjUuMTUsMS4wOS01MC4yMy0xMi43Ni03Mi4yWm0tMTMuMTQsNjYuNzJjLTEwLjkxLDQ1LjU3LTU4LjI2LDY5LjI1LTEwNS43NSw1Ny4yNS0yMC42OC01LjIyLTM3LjYxLTE3Ljk4LTQ3LjcyLTM1LjUxLTE2LjMzLTI4LjI5LTEyLjItNjMuMzEsMTEuNDEtODYuODgsMjEuNTItMjEuNDgsNTQuMTktMzAuMDYsODQuNy0yMi45NSw0MS43Myw5LjcyLDY2LjcyLDQ5LjAzLDU3LjM3LDg4LjA4WiIvPgogIDxwYXRoIGNsYXNzPSJjbHMtMiIgZD0ibTQ2OC4xMSw4Mi4xLTg0LjI0LDE2Ny44N2gtMzEuNzZsOTYuNTMtMTg3LjI4YzQuMDUtNy44NiwxMS42OS0xMi43MiwxOS45OC0xMi43MmguMTJjOC4zMywwLDE2LjAxLDQuOTEsMjAuMDQsMTIuODNsOTUuMzYsMTg3LjE3aC0zMC43OGwtODEuNzQtMTYwLjkzYy0xLjQ2LTIuODgtNS41Ny0yLjg3LTcuMDIuMDJsLTgwLjc0LDE2MC45MVoiLz4KICA8cG9seWdvbiBjbGFzcz0iY2xzLTIiIHBvaW50cz0iNjYxLjg0IDUwLjA5IDY2MS44NCAyNTAgNjMzLjg2IDI1MCA2MzMuODcgNTAgNjYxLjg0IDUwLjA5Ii8+CiAgPHJlY3QgY2xhc3M9ImNscy00IiB4PSI5ODUuNDYiIHk9IjQ5Ljk4IiB3aWR0aD0iMTYyLjkyIiBoZWlnaHQ9IjI1LjQ3Ii8+CiAgPHJlY3QgY2xhc3M9ImNscy01IiB4PSI5ODUuNDYiIHk9IjIyNC41MiIgd2lkdGg9IjE2Mi45MiIgaGVpZ2h0PSIyNS4yNyIvPgogIDxwYXRoIGNsYXNzPSJjbHMtMiIgZD0ibTgzMi4yOSwxNDMuMTVsLS4xNywyMy45Miw2Ni4wNi0uMDQuMDUsMzMuMTJjLTcuMzUsNi4xMy0xNC44NCwxMS4zNi0yMy41MiwxNi4wNC0yMy40LDExLjM4LTUxLjA1LDEzLjAzLTc1LjU1LDMuNjItMjQuMjEtOS4zLTQxLjU0LTI4LjU1LTQ3LjQ4LTUxLjkzLTExLjIyLTQ0LjE1LDIwLjU0LTg2LjcxLDY4LjQ5LTkyLjYzLDMxLjAxLTMuODMsNTYuNjMsNS43OCw3OC4xNywyNy43bDE4LjU0LTE2LjhjLTMzLjA3LTM1LjM1LTg1LjE1LTQ1LjI1LTEzMC41OC0yNy4xMi0zNy4wNywxNC43OS02MS44OCw0OC4xLTYzLjg3LDg1LjY5LTIuMSwzOS42NywyMC41Miw3Ni4zMyw1OC42Niw5My45NywxOS4yMiw4Ljg4LDQwLjUsMTIuMzUsNjEuMzYsMTAuNzMsMjQuNDMtMS45LDQ3LjU2LTExLjEsNjYuNDgtMjUuNjlsMTUuODYtMTIuMjN2LTY4LjMzcy05Mi40OCwwLTkyLjQ4LDBaIi8+Cjwvc3ZnPg==" alt="AIGEO" width="25" height="25"><img class="darkAsset" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iQ2FscXVlXzEiIGRhdGEtbmFtZT0iQ2FscXVlIDEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHZpZXdCb3g9IjAgMCAzMDAgMzAwIj4KICA8ZGVmcz4KICAgIDxzdHlsZT4KICAgICAgLmNscy0xIHsKICAgICAgICBmaWxsOiB1cmwoI0TDqWdyYWTDqV9zYW5zX25vbV8xMTMpOwogICAgICB9CgogICAgICAuY2xzLTEsIC5jbHMtMiwgLmNscy0zLCAuY2xzLTQsIC5jbHMtNSB7CiAgICAgICAgc3Ryb2tlLXdpZHRoOiAwcHg7CiAgICAgIH0KCiAgICAgIC5jbHMtMiB7CiAgICAgICAgZmlsbDogdXJsKCNEw6lncmFkw6lfc2Fuc19ub21fMTc0KTsKICAgICAgfQoKICAgICAgLmNscy0zIHsKICAgICAgICBmaWxsOiB1cmwoI0TDqWdyYWTDqV9zYW5zX25vbV8xMTMtMik7CiAgICAgIH0KCiAgICAgIC5jbHMtNCB7CiAgICAgICAgZmlsbDogI2ZmZjsKICAgICAgfQoKICAgICAgLmNscy01IHsKICAgICAgICBmaWxsOiB1cmwoI0TDqWdyYWTDqV9zYW5zX25vbV8xMTMtMyk7CiAgICAgIH0KICAgIDwvc3R5bGU+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9IkTDqWdyYWTDqV9zYW5zX25vbV8xNzQiIGRhdGEtbmFtZT0iRMOpZ3JhZMOpIHNhbnMgbm9tIDE3NCIgeDE9IjE3Mi4wNiIgeTE9IjE2OC40NSIgeDI9IjMwMC4wNCIgeTI9IjE2OC40NSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3NTBjYmEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzgwNmE4Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJEw6lncmFkw6lfc2Fuc19ub21fMTEzIiBkYXRhLW5hbWU9IkTDqWdyYWTDqSBzYW5zIG5vbSAxMTMiIHgxPSI5ODUuNDYiIHkxPSIxNTAuMDkiIHgyPSIxMTQ4LjM4IiB5Mj0iMTUwLjA5IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzc1MTViYyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjYzBiYWIiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9IkTDqWdyYWTDqV9zYW5zX25vbV8xMTMtMiIgZGF0YS1uYW1lPSJEw6lncmFkw6kgc2FucyBub20gMTEzIiB5MT0iNjIuNzEiIHkyPSI2Mi43MSIgeGxpbms6aHJlZj0iI0TDqWdyYWTDqV9zYW5zX25vbV8xMTMiLz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iRMOpZ3JhZMOpX3NhbnNfbm9tXzExMy0zIiBkYXRhLW5hbWU9IkTDqWdyYWTDqSBzYW5zIG5vbSAxMTMiIHkxPSIyMzcuMTYiIHkyPSIyMzcuMTYiIHhsaW5rOmhyZWY9IiNEw6lncmFkw6lfc2Fuc19ub21fMTEzIi8+CiAgPC9kZWZzPgogIDxwYXRoIGNsYXNzPSJjbHMtMiIgZD0ibTE3Mi4wNiwyMDQuNzljMTMuMjIsNC43LDIyLjk0LDE0LjEsMjcuNzcsMjcuNDIsOS4xLTIxLjQ5LDI4LjkxLTM1LjUyLDUxLjgxLTM2LjI2LDkuMDYtLjI5LDE3LjUzLTEuNzYsMjUuMjYtNi4yLDIzLjItMTMuMzUsMzAuMzUtNDMuMTcsMTUuMDUtNjUuMzktOC45Mi0xMi45Ni0yNC40Mi0yMC42NC00MC4yNy0xOS41Ny00LjUyLjMtOC41MywxLjM2LTEyLjQ2LDIuNzctMTguNjUsNi43MS0zMC41MiwyNC4xLTMwLjAyLDQzLjkyLS42Myw4Ljg4LTIuMjMsMTcuMDktNi4yNywyNC44Mi02Ljc0LDEyLjg4LTE3LjA0LDIyLjc5LTMwLjg3LDI4LjVaIi8+CiAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJtMjA0LjgxLDEyNy44M2M0LjUtMTMuMjksMTQuMzEtMjIuOTksMjcuNTEtMjcuNjgtMTguMjEtNy4yOS0zMS4zNi0yMi43OC0zNS4zOS00MS42Ni0xLjExLTUuMTctMS4zNy0xMC4wNC0xLjY2LTE1LjMxLTEtMTguMTEtMTIuMDItMzMuNDQtMjguOTUtNDAuMDktMTUuNzQtNi4xOS0zMy43MS0yLjg4LTQ2LjM2LDguMy0xMi41NiwxMS4wOS0xOC4yNSwyOC4yNi0xNC4xMiw0NC43OSw0LjkyLDE5LjY3LDIyLjMsMzQuMjMsNDIuODMsMzQuNjUsMTQuOTguMzEsMjguODIsNC45MSw0MC4zNCwxNC45OSw2Ljg0LDUuOTksMTIuMDUsMTMuMjcsMTUuOCwyMi4wMloiLz4KICA8cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Im00OS4yNywxOTUuMTVjMjQuNzgtMi4zLDQxLjE5LTIxLjksNDEuNzQtNDYuMzcuMS00LjIzLjIzLTguMDcsMS4yNy0xMi4zNCw0LjQyLTE4LjMyLDE3Ljc2LTM0LjM0LDM1Ljc4LTQxLjA0LTE0LjE1LTUuNTktMjIuNjQtMTMuNTEtMjcuODEtMjcuNzYtNi4wOSwxNC4zNC0xNi41OSwyNS40Mi0zMC41MSwzMS42OC04LjI3LDMuNzItMTcuMDksNS4xOS0yNi4xOSw1LjE2LTMuMjQtLjAxLTYuMTguOC05LjA1LDEuNUMxMy40OCwxMTEuMTMtLjc0LDEyOS44My4wMywxNTEuNTRjLjQ0LDEyLjI2LDUuMzksMjMuNTYsMTQuNiwzMS44NCw5LjYyLDguNjUsMjEuODIsMTIuOTUsMzQuNjQsMTEuNzZaIi8+CiAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJtMTYwLjMyLDI5OC44M2MxMy4zOC0zLDI0LjAzLTEyLjA0LDMwLjA1LTI0LjExLDguMjktMTYuNjMsNS42OS0zNi42NS02LjkxLTUwLjU5LTkuMy0xMC4yOS0yMi41NC0xNS4yNy0zNi4zMS0xNS4xMy01Ljc4LjA2LTExLjA5LTEuMTMtMTYuNDEtMi45NS0xNS43Mi01LjM5LTI5LjM2LTE3Ljc5LTM1LjQ5LTMzLjc2bC00LjM5LDguOWMtNS4zNiw4LjctMTIuOTEsMTUuMDgtMjIuOTQsMTguNzcsOS4zMywzLjczLDE2LjkyLDkuNTIsMjMuMTYsMTcuMjEsOC45LDEwLjk3LDEzLjU2LDI0LjI2LDEzLjE3LDM4LjU2LjksMjguODksMjcuNDgsNDkuNTIsNTYuMDcsNDMuMVoiLz4KICA8cmVjdCBjbGFzcz0iY2xzLTEiIHg9Ijk4NS40NiIgeT0iMTM3LjQ2IiB3aWR0aD0iMTYyLjkyIiBoZWlnaHQ9IjI1LjI3Ii8+CiAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJtMTQwMi4xLDk4Ljc4Yy0xNy4zNi0yNy41NC00Ny4zMi00NC45MS04MS40Ny00Ny42LTQyLjE5LTMuMzItODMuMjIsMTQuNzgtMTA1LjkyLDQ4LjE0LTE4Ljc1LDI3LjU2LTIxLjU0LDYxLjA5LTcuNzIsOTEuMTQsMTIuMTYsMjYuNDYsMzYuMjMsNDYuMjIsNjYuMDUsNTQuMjQsMTUuNTgsNC4yLDMxLjMxLDUuMjYsNDcuNTgsMy44NCw0Ny4wNS00LjExLDg0LjEtMzQuMDQsOTQuMjMtNzcuNTcsNS44Ni0yNS4xNSwxLjA5LTUwLjIzLTEyLjc2LTcyLjJabS0xMy4xNCw2Ni43MmMtMTAuOTEsNDUuNTctNTguMjYsNjkuMjUtMTA1Ljc1LDU3LjI1LTIwLjY4LTUuMjItMzcuNjEtMTcuOTgtNDcuNzItMzUuNTEtMTYuMzMtMjguMjktMTIuMi02My4zMSwxMS40MS04Ni44OCwyMS41Mi0yMS40OCw1NC4xOS0zMC4wNiw4NC43LTIyLjk1LDQxLjczLDkuNzIsNjYuNzIsNDkuMDMsNTcuMzcsODguMDhaIi8+CiAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJtNDY4LjExLDgyLjEtODQuMjQsMTY3Ljg3aC0zMS43Nmw5Ni41My0xODcuMjhjNC4wNS03Ljg2LDExLjY5LTEyLjcyLDE5Ljk4LTEyLjcyaC4xMmM4LjMzLDAsMTYuMDEsNC45MSwyMC4wNCwxMi44M2w5NS4zNiwxODcuMTdoLTMwLjc4bC04MS43NC0xNjAuOTNjLTEuNDYtMi44OC01LjU3LTIuODctNy4wMi4wMmwtODAuNzQsMTYwLjkxWiIvPgogIDxwb2x5Z29uIGNsYXNzPSJjbHMtNCIgcG9pbnRzPSI2NjEuODQgNTAuMDkgNjYxLjg0IDI1MCA2MzMuODYgMjUwIDYzMy44NyA1MCA2NjEuODQgNTAuMDkiLz4KICA8cmVjdCBjbGFzcz0iY2xzLTMiIHg9Ijk4NS40NiIgeT0iNDkuOTgiIHdpZHRoPSIxNjIuOTIiIGhlaWdodD0iMjUuNDciLz4KICA8cmVjdCBjbGFzcz0iY2xzLTUiIHg9Ijk4NS40NiIgeT0iMjI0LjUyIiB3aWR0aD0iMTYyLjkyIiBoZWlnaHQ9IjI1LjI3Ii8+CiAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJtODMyLjI5LDE0My4xNWwtLjE3LDIzLjkyLDY2LjA2LS4wNC4wNSwzMy4xMmMtNy4zNSw2LjEzLTE0Ljg0LDExLjM2LTIzLjUyLDE2LjA0LTIzLjQsMTEuMzgtNTEuMDUsMTMuMDMtNzUuNTUsMy42Mi0yNC4yMS05LjMtNDEuNTQtMjguNTUtNDcuNDgtNTEuOTMtMTEuMjItNDQuMTUsMjAuNTQtODYuNzEsNjguNDktOTIuNjMsMzEuMDEtMy44Myw1Ni42Myw1Ljc4LDc4LjE3LDI3LjdsMTguNTQtMTYuOGMtMzMuMDctMzUuMzUtODUuMTUtNDUuMjUtMTMwLjU4LTI3LjEyLTM3LjA3LDE0Ljc5LTYxLjg4LDQ4LjEtNjMuODcsODUuNjktMi4xLDM5LjY3LDIwLjUyLDc2LjMzLDU4LjY2LDkzLjk3LDE5LjIyLDguODgsNDAuNSwxMi4zNSw2MS4zNiwxMC43MywyNC40My0xLjksNDcuNTYtMTEuMSw2Ni40OC0yNS42OWwxNS44Ni0xMi4yM3YtNjguMzNzLTkyLjQ4LDAtOTIuNDgsMFoiLz4KPC9zdmc+" alt="AIGEO" width="25" height="25"><span>/</span><strong id="auditBrand"></strong></div>
+     <nav class="tabs" aria-label="Sections du tableau de bord">
+      <button data-tab="0" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-LayoutDashboard"/></svg>Synthèse</button>
+      <button data-tab="1"><svg class="icon" aria-hidden="true"><use href="#i-MessagesSquare"/></svg>Questions</button>
+      <button data-tab="2"><svg class="icon" aria-hidden="true"><use href="#i-ListChecks"/></svg>Plan d’action</button>
+     </nav>
+     <div class="exampleNote">Exemple fictif
+      <button id="tourReplay" type="button" aria-label="Rejouer la visite du tableau de bord" title="Rejouer la visite">
+       <svg class="tourDial" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" pathLength="100"/><circle cx="17" cy="17" r="15" pathLength="100" id="tourTime" stroke-dasharray="100" stroke-dashoffset="100"/></svg>
+       <svg class="icon" aria-hidden="true"><use href="#i-RotateCcw"/></svg>
+      </button>
+     </div>
     </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <h2>Ce que nous ne faisons pas</h2>
-      <div class="grid g2">
-        <div>
-          <ul class="no">
-            <li>Nous n'achetons pas d'espace publicitaire pour vous, IA Ads compris.</li>
-            <li>Nous ne garantissons pas une position : personne ne le peut honnêtement.</li>
-          </ul>
-        </div>
-        <div>
-          <ul class="no">
-            <li>Nous n'affirmons jamais un classement que nous n'avons pas mesuré nous-mêmes.</li>
-            <li>Nous ne produisons pas de contenu automatisé en masse : c'est exactement ce que les modèles apprennent à ignorer.</li>
-          </ul>
-        </div>
-      </div>
+    <div id="dashContent"></div>
+    <div id="tourCursor" aria-hidden="true">
+     <svg viewBox="0 0 32 36"><path d="M3 3.3c-.24-.96.67-1.42 1.36-.98l23.71 15.26c1.22.84.96 2.43-.55 2.64l-10.08 1.22-5.67 9.18c-.79 1.22-2.23.91-2.57-.56z" fill="#17141c" stroke="white" stroke-width="2.1" stroke-linejoin="round"/></svg>
+     <i></i>
     </div>
-  </section>
-</div>
-
-<!-- ================= OFFRES ================= -->
-<div class="page" id="offres">
-  <div class="wrap hero short">
-    <div class="eyebrow">Offres</div>
-    <h1>Un audit, un suivi,<br>et <span class="grad">du fait pour vous.</span></h1>
-    <p class="lead" style="margin-top:24px">Chaque offre a un prix affiché. Pour l'audit, vous validez vos 20 questions avant la mesure. Expert et Pilote se valident au devis, avant toute commande.</p>
-    <p class="small" style="margin-top:18px">Avant d'engager quoi que ce soit, le <b>test est gratuit</b> : trois situations adaptées à votre activité, posées à OpenAI (l'éditeur de ChatGPT), résultat en ligne.</p>
-    <div class="btns" style="margin-top:24px"><a class="cta" href="/tarifs/">Voir la grille détaillée</a><a class="cta ghost" href="/rendez-vous/">Réserver un échange de 30 minutes</a></div>
+   </div>
+   <div class="auditFeet"><div><p>Accès dans votre espace client, sans abonnement.<br>Les corrections sont proposées, puis vous décidez de les appliquer.<br><a class="textLink" href="/methode/">Ce que contient l’audit<svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"></use></svg></a></p></div><a class="btn accent" href="/contact/?sujet=audit" data-audit-cta>Commander l’audit · 149 € <svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"/></svg></a></div>
   </div>
-
-  <section>
-    <div class="wrap">
-      <div class="grid start" style="max-width:560px">
-
-        <div class="plan hi">
-          <span class="badge">Pour savoir</span>
-          <h3>L'Audit AIGEO</h3>
-          <div class="price"><b data-prix-audit data-prix-mention>149 €</b><span class="small">paiement unique</span></div>
-          <div class="grow">
-            <p class="small">20 questions d'acheteur propres à votre activité, posées à OpenAI (l'éditeur de ChatGPT), à Gemini (Google) et à Claude (Anthropic) avec recherche web, 2 essais au plus par question et par IA, puis un diagnostic et vos actions prioritaires dans votre espace AIGEO. Le nombre de réponses exploitables n'est pas garanti. Gemini ne lance pas toujours de recherche sur le web. Quand il n'en lance pas, la question peut lui être reposée une fois avec une consigne de recherche, et nous vous l'indiquons. S'il ne cherche toujours pas, sa réponse n'est pas comptée.</p>
-            <ul class="check">
-              <li>Votre fiche entreprise confirmée : activité, zone réellement servie, concurrents, variantes de votre nom</li>
-              <li>20 questions d'acheteur construites par situations d'achat, validées puis figées avant la mesure</li>
-              <li>OpenAI (l'éditeur de ChatGPT), Gemini (Google) et Claude (Anthropic), avec recherche web, 2 essais au plus par question et par IA</li>
-              <li>Les sources citées par les IA, lorsqu'elles sont présentes dans la mesure</li>
-              <li>Un diagnostic et vos actions prioritaires</li>
-              <li>Résultats sous 5 jours ouvrés après le paiement, délai suspendu tant que vos questions ne sont pas confirmées, dans votre espace AIGEO</li>
-            </ul>
-            <p class="tiny" style="margin-top:14px"><span data-bf-deduction>Le montant payé pour votre Audit est déduit</span> de l'Expert ou du Pilote si vous acceptez le devis dans les 30 jours suivant vos résultats. Une seule déduction par Audit.</p>
-          </div>
-          <div class="btns" style="margin-top:24px"><button class="cta full" type="button" data-topic="audit" data-audit-cta onclick="go('contact')">Définir mon audit</button></div>
-          <p class="tiny" style="margin-top:12px" data-audit-parcours="ferme" hidden>Écrivez-nous : nous ouvrons avec vous votre compte et votre projet dans l'espace client. Aucun paiement n'est demandé avant.</p>
-          <p class="tiny" style="margin-top:12px" data-audit-parcours="ouvert">Vous créez votre compte et votre projet dans l'espace client, puis vous réglez en ligne, par carte. Aucun paiement n'est demandé avant.</p>
-        </div>
-
-
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <h2>Quand il faut agir à votre place</h2>
-      <p class="lead">Quand l'audit montre ce qui manque, nous pouvons le faire à votre place, une fois ou en continu.</p>
-      <div class="grid g2 start" style="margin-top:32px">
-
-        <div class="plan">
-          <span class="badge soft">Expert</span>
-          <h3>Les corrections, livrées à date</h3>
-          <div class="price"><b>dès 500 €</b><span class="small">sur devis</span></div>
-          <div class="grow">
-            <p class="small">Chaque action correspond à un livrable concret défini avant commande : vous savez ce qui sera produit, sur quel périmètre et à quel prix.</p>
-            <div class="tblwrap" style="margin-top:18px">
-              <table class="tranches">
-                <thead><tr><th>Action</th><th>Prix</th></tr></thead>
-                <tbody>
-                  <tr><td>Action standard</td><td>150 €</td></tr>
-                  <tr><td>Action complexe</td><td>225 €</td></tr>
-                  <tr><td>Publication par nous</td><td>+ 50 € par action</td></tr>
-                  <tr><td>Commerces : 5 fiches conseil</td><td>750 €, ou 1 000 € publiées</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="tiny" style="margin-top:14px">Une action est une modification publiée sur un canal (page du site, fiche établissement, données structurées, plateforme tierce, article). Elle est publiée sous l'identité réelle de votre entreprise ou d'AIGEO, jamais sous un faux auteur. Contrôle à la mise en ligne, puis remesure à 8 semaines. Acompte de 50 % à la signature.</p>
-          </div>
-          <div class="btns" style="margin-top:24px"><button class="cta full ghost" type="button" data-topic="expert" onclick="go('contact')">Nous en parler</button></div>
-        </div>
-
-        <div class="plan">
-          <span class="badge soft">Pilote</span>
-          <h3>Nous pilotons le sujet avec vous</h3>
-          <div class="price"><b>699 €</b><span class="small">par mois, 3 mois minimum</span></div>
-          <div class="grow">
-            <ul class="check">
-              <li>Audit initial inclus</li>
-              <li>Chaque semaine : mesure, surveillance, alertes</li>
-              <li>Toutes les deux semaines : une nouvelle priorité et son action</li>
-              <li>Jusqu'à 2 actions standard exécutées et publiées par mois</li>
-              <li>Chaque mois : une synthèse consolidée</li>
-            </ul>
-            <p class="small mb0" style="margin-top:16px">Vous n'avez plus à décider quoi analyser, quoi traiter en premier et quand remesurer.</p>
-          </div>
-          <div class="btns" style="margin-top:24px"><button class="cta full" type="button" data-topic="expert" onclick="go('contact')">Nous en parler</button></div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <h2>Pour apprendre à faire vous-même</h2>
-      <p class="lead">Un guide pratique pour fabriquer vous-même de courtes vidéos animées pour votre activité, avec Claude Code.</p>
-      <div class="grid start" style="max-width:560px;margin-top:32px">
-
-        <div class="plan">
-          <span class="badge soft">Guide pratique</span>
-          <h3>Créer des vidéos avec Claude</h3>
-          <div class="price"><b>99 €</b><span class="small">paiement unique</span></div>
-          <div class="grow">
-            <p class="small">Du brief à l'export, en faisant travailler Claude Code sur votre ordinateur. Le guide suit un exemple complet, plan par plan.</p>
-            <ul class="check">
-              <li>Le guide en PDF, 56 pages : 9 chapitres, 7 modèles, une grille de contrôle en 14 points et un glossaire</li>
-              <li>Un dossier d'exemple à télécharger, avec son résultat attendu pour vérifier le vôtre</li>
-              <li>9 vidéos d'environ 2 minutes, une par chapitre. Voix générée par IA</li>
-              <li>Accès dans votre espace dès la confirmation du paiement</li>
-            </ul>
-            <p class="tiny" style="margin-top:14px">Abonnement payant à Claude non compris. Mac ou Linux. Guide en accès libre, sans suivi et sans séance avec AIGEO.</p>
-          </div>
-          <div class="btns" style="margin-top:24px"><a class="cta full" href="/guide-videos/">Voir le guide</a></div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap grid g3 start">
-      <div>
-        <h3>Paiement</h3>
-        <p class="small mb0"><span data-audit-parcours="ferme" hidden>L'audit se règle par carte, une fois votre compte et votre projet créés, jamais avant.</span><span data-audit-parcours="ouvert">L'audit se règle en ligne par carte (y compris Apple Pay, Google Pay ou Link), via Stripe, une fois votre compte et votre projet créés.</span> Expert : acompte de 50 %, solde à la livraison. Pilote : chaque mois. TVA non applicable, article 293 B du code général des impôts : le montant affiché est le montant dû.</p>
-      </div>
-      <div>
-        <h3>Ce qui n'est jamais facturé</h3>
-        <p class="small mb0">Le test gratuit en ligne, le premier échange de cadrage et nos déplacements en Alsace. Nous ne facturons pas non plus l'achat média, puisque nous n'en achetons pas.</p>
-      </div>
-      <div>
-        <h3>Si le constat est bon</h3>
-        <p class="small mb0">Si l'audit montre que vous êtes déjà correctement cité, nous vous le disons et nous ne vous proposons pas de suite. Le prix de l'Audit couvre ce constat, rien de plus ne vous sera facturé.</p>
-      </div>
-    </div>
-    <div class="wrap"><p class="tiny" style="margin-top:18px">Aucune offre ne promet une position, une citation ou une progression dans les réponses des assistants IA. Toutes les conditions : <a class="ilink" href="/tarifs/">tarifs</a> et <a class="ilink" href="/conditions-generales/">conditions générales</a>. Une question ? Voir les <a class="ilink" href="/faq/">questions fréquentes</a>.</p></div>
-  </section>
-</div>
-
-<!-- ================= COMMERCES ================= -->
-<div class="page" id="commerces">
-<div class="wrap hero short">
-    <div class="eyebrow">Commerces et artisans</div>
-    <h1>Vos clients demandent<br>conseil à une IA. <span class="grad">Et elle répond.</span></h1>
-    <p class="lead" style="margin-top:24px">Un traiteur, un vélociste, un caviste, un artisan. Quand quelqu'un demande à ChatGPT ou à Google qui appeler dans votre secteur, un nom peut sortir. Nous mesurons si c'est le vôtre, nous relevons ce qui manque, et nous écrivons avec vous les réponses utiles.</p>
-    <p class="small" style="margin-top:18px">Nous nous déplaçons en Alsace. Le premier échange ne coûte rien.</p>
+ </section>
+ <section class="section" id="methode">
+  <div class="wrap">
+   <div class="sectIntro"><h2>Que révèle le<br><em>test gratuit ?</em></h2>
+   <p>Le test gratuit s’appuie sur OpenAI seul. Vous validez trois questions et découvrez les marques citées et les sources disponibles. Ci-dessous, un exemple fictif.</p></div>
+   <div class="method">
+    <div><div class="chapters" id="steps"></div><div class="methodcta"><button class="btn accent" data-test>Tester mon site gratuitement <svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"/></svg></button></div></div>
+    <div class="demoTest"><div id="screen">
+     <div class="filmTop"><img class="lightAsset" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iQ2FscXVlXzEiIGRhdGEtbmFtZT0iQ2FscXVlIDEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHZpZXdCb3g9IjAgMCAxNDE3LjMyIDMwMCI+CiAgPGRlZnM+CiAgICA8c3R5bGU+CiAgICAgIC5jbHMtMSB7CiAgICAgICAgZmlsbDogdXJsKCNEw6lncmFkw6lfc2Fuc19ub21fMTEzKTsKICAgICAgfQoKICAgICAgLmNscy0xLCAuY2xzLTIsIC5jbHMtMywgLmNscy00LCAuY2xzLTUgewogICAgICAgIHN0cm9rZS13aWR0aDogMHB4OwogICAgICB9CgogICAgICAuY2xzLTMgewogICAgICAgIGZpbGw6IHVybCgjRMOpZ3JhZMOpX3NhbnNfbm9tXzE3NCk7CiAgICAgIH0KCiAgICAgIC5jbHMtNCB7CiAgICAgICAgZmlsbDogdXJsKCNEw6lncmFkw6lfc2Fuc19ub21fMTEzLTIpOwogICAgICB9CgogICAgICAuY2xzLTUgewogICAgICAgIGZpbGw6IHVybCgjRMOpZ3JhZMOpX3NhbnNfbm9tXzExMy0zKTsKICAgICAgfQogICAgPC9zdHlsZT4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iRMOpZ3JhZMOpX3NhbnNfbm9tXzE3NCIgZGF0YS1uYW1lPSJEw6lncmFkw6kgc2FucyBub20gMTc0IiB4MT0iMTcyLjA2IiB5MT0iMTY4LjQ1IiB4Mj0iMzAwLjA0IiB5Mj0iMTY4LjQ1IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzc1MGNiYSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjODA2YTgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9IkTDqWdyYWTDqV9zYW5zX25vbV8xMTMiIGRhdGEtbmFtZT0iRMOpZ3JhZMOpIHNhbnMgbm9tIDExMyIgeDE9Ijk4NS40NiIgeTE9IjE1MC4wOSIgeDI9IjExNDguMzgiIHkyPSIxNTAuMDkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNzUxNWJjIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2NjMGJhYiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iRMOpZ3JhZMOpX3NhbnNfbm9tXzExMy0yIiBkYXRhLW5hbWU9IkTDqWdyYWTDqSBzYW5zIG5vbSAxMTMiIHkxPSI2Mi43MSIgeTI9IjYyLjcxIiB4bGluazpocmVmPSIjRMOpZ3JhZMOpX3NhbnNfbm9tXzExMyIvPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJEw6lncmFkw6lfc2Fuc19ub21fMTEzLTMiIGRhdGEtbmFtZT0iRMOpZ3JhZMOpIHNhbnMgbm9tIDExMyIgeTE9IjIzNy4xNiIgeTI9IjIzNy4xNiIgeGxpbms6aHJlZj0iI0TDqWdyYWTDqV9zYW5zX25vbV8xMTMiLz4KICA8L2RlZnM+CiAgPHBhdGggY2xhc3M9ImNscy0zIiBkPSJtMTcyLjA2LDIwNC43OWMxMy4yMiw0LjcsMjIuOTQsMTQuMSwyNy43NywyNy40Miw5LjEtMjEuNDksMjguOTEtMzUuNTIsNTEuODEtMzYuMjYsOS4wNi0uMjksMTcuNTMtMS43NiwyNS4yNi02LjIsMjMuMi0xMy4zNSwzMC4zNS00My4xNywxNS4wNS02NS4zOS04LjkyLTEyLjk2LTI0LjQyLTIwLjY0LTQwLjI3LTE5LjU3LTQuNTIuMy04LjUzLDEuMzYtMTIuNDYsMi43Ny0xOC42NSw2LjcxLTMwLjUyLDI0LjEtMzAuMDIsNDMuOTItLjYzLDguODgtMi4yMywxNy4wOS02LjI3LDI0LjgyLTYuNzQsMTIuODgtMTcuMDQsMjIuNzktMzAuODcsMjguNVoiLz4KICA8cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Im0yMDQuODEsMTI3LjgzYzQuNS0xMy4yOSwxNC4zMS0yMi45OSwyNy41MS0yNy42OC0xOC4yMS03LjI5LTMxLjM2LTIyLjc4LTM1LjM5LTQxLjY2LTEuMTEtNS4xNy0xLjM3LTEwLjA0LTEuNjYtMTUuMzEtMS0xOC4xMS0xMi4wMi0zMy40NC0yOC45NS00MC4wOS0xNS43NC02LjE5LTMzLjcxLTIuODgtNDYuMzYsOC4zLTEyLjU2LDExLjA5LTE4LjI1LDI4LjI2LTE0LjEyLDQ0Ljc5LDQuOTIsMTkuNjcsMjIuMywzNC4yMyw0Mi44MywzNC42NSwxNC45OC4zMSwyOC44Miw0LjkxLDQwLjM0LDE0Ljk5LDYuODQsNS45OSwxMi4wNSwxMy4yNywxNS44LDIyLjAyWiIvPgogIDxwYXRoIGNsYXNzPSJjbHMtMiIgZD0ibTQ5LjI3LDE5NS4xNWMyNC43OC0yLjMsNDEuMTktMjEuOSw0MS43NC00Ni4zNy4xLTQuMjMuMjMtOC4wNywxLjI3LTEyLjM0LDQuNDItMTguMzIsMTcuNzYtMzQuMzQsMzUuNzgtNDEuMDQtMTQuMTUtNS41OS0yMi42NC0xMy41MS0yNy44MS0yNy43Ni02LjA5LDE0LjM0LTE2LjU5LDI1LjQyLTMwLjUxLDMxLjY4LTguMjcsMy43Mi0xNy4wOSw1LjE5LTI2LjE5LDUuMTYtMy4yNC0uMDEtNi4xOC44LTkuMDUsMS41QzEzLjQ4LDExMS4xMy0uNzQsMTI5LjgzLjAzLDE1MS41NGMuNDQsMTIuMjYsNS4zOSwyMy41NiwxNC42LDMxLjg0LDkuNjIsOC42NSwyMS44MiwxMi45NSwzNC42NCwxMS43NloiLz4KICA8cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Im0xNjAuMzIsMjk4LjgzYzEzLjM4LTMsMjQuMDMtMTIuMDQsMzAuMDUtMjQuMTEsOC4yOS0xNi42Myw1LjY5LTM2LjY1LTYuOTEtNTAuNTktOS4zLTEwLjI5LTIyLjU0LTE1LjI3LTM2LjMxLTE1LjEzLTUuNzguMDYtMTEuMDktMS4xMy0xNi40MS0yLjk1LTE1LjcyLTUuMzktMjkuMzYtMTcuNzktMzUuNDktMzMuNzZsLTQuMzksOC45Yy01LjM2LDguNy0xMi45MSwxNS4wOC0yMi45NCwxOC43Nyw5LjMzLDMuNzMsMTYuOTIsOS41MiwyMy4xNiwxNy4yMSw4LjksMTAuOTcsMTMuNTYsMjQuMjYsMTMuMTcsMzguNTYuOSwyOC44OSwyNy40OCw0OS41Miw1Ni4wNyw0My4xWiIvPgogIDxyZWN0IGNsYXNzPSJjbHMtMSIgeD0iOTg1LjQ2IiB5PSIxMzcuNDYiIHdpZHRoPSIxNjIuOTIiIGhlaWdodD0iMjUuMjciLz4KICA8cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Im0xNDAyLjEsOTguNzhjLTE3LjM2LTI3LjU0LTQ3LjMyLTQ0LjkxLTgxLjQ3LTQ3LjYtNDIuMTktMy4zMi04My4yMiwxNC43OC0xMDUuOTIsNDguMTQtMTguNzUsMjcuNTYtMjEuNTQsNjEuMDktNy43Miw5MS4xNCwxMi4xNiwyNi40NiwzNi4yMyw0Ni4yMiw2Ni4wNSw1NC4yNCwxNS41OCw0LjIsMzEuMzEsNS4yNiw0Ny41OCwzLjg0LDQ3LjA1LTQuMTEsODQuMS0zNC4wNCw5NC4yMy03Ny41Nyw1Ljg2LTI1LjE1LDEuMDktNTAuMjMtMTIuNzYtNzIuMlptLTEzLjE0LDY2LjcyYy0xMC45MSw0NS41Ny01OC4yNiw2OS4yNS0xMDUuNzUsNTcuMjUtMjAuNjgtNS4yMi0zNy42MS0xNy45OC00Ny43Mi0zNS41MS0xNi4zMy0yOC4yOS0xMi4yLTYzLjMxLDExLjQxLTg2Ljg4LDIxLjUyLTIxLjQ4LDU0LjE5LTMwLjA2LDg0LjctMjIuOTUsNDEuNzMsOS43Miw2Ni43Miw0OS4wMyw1Ny4zNyw4OC4wOFoiLz4KICA8cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Im00NjguMTEsODIuMS04NC4yNCwxNjcuODdoLTMxLjc2bDk2LjUzLTE4Ny4yOGM0LjA1LTcuODYsMTEuNjktMTIuNzIsMTkuOTgtMTIuNzJoLjEyYzguMzMsMCwxNi4wMSw0LjkxLDIwLjA0LDEyLjgzbDk1LjM2LDE4Ny4xN2gtMzAuNzhsLTgxLjc0LTE2MC45M2MtMS40Ni0yLjg4LTUuNTctMi44Ny03LjAyLjAybC04MC43NCwxNjAuOTFaIi8+CiAgPHBvbHlnb24gY2xhc3M9ImNscy0yIiBwb2ludHM9IjY2MS44NCA1MC4wOSA2NjEuODQgMjUwIDYzMy44NiAyNTAgNjMzLjg3IDUwIDY2MS44NCA1MC4wOSIvPgogIDxyZWN0IGNsYXNzPSJjbHMtNCIgeD0iOTg1LjQ2IiB5PSI0OS45OCIgd2lkdGg9IjE2Mi45MiIgaGVpZ2h0PSIyNS40NyIvPgogIDxyZWN0IGNsYXNzPSJjbHMtNSIgeD0iOTg1LjQ2IiB5PSIyMjQuNTIiIHdpZHRoPSIxNjIuOTIiIGhlaWdodD0iMjUuMjciLz4KICA8cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Im04MzIuMjksMTQzLjE1bC0uMTcsMjMuOTIsNjYuMDYtLjA0LjA1LDMzLjEyYy03LjM1LDYuMTMtMTQuODQsMTEuMzYtMjMuNTIsMTYuMDQtMjMuNCwxMS4zOC01MS4wNSwxMy4wMy03NS41NSwzLjYyLTI0LjIxLTkuMy00MS41NC0yOC41NS00Ny40OC01MS45My0xMS4yMi00NC4xNSwyMC41NC04Ni43MSw2OC40OS05Mi42MywzMS4wMS0zLjgzLDU2LjYzLDUuNzgsNzguMTcsMjcuN2wxOC41NC0xNi44Yy0zMy4wNy0zNS4zNS04NS4xNS00NS4yNS0xMzAuNTgtMjcuMTItMzcuMDcsMTQuNzktNjEuODgsNDguMS02My44Nyw4NS42OS0yLjEsMzkuNjcsMjAuNTIsNzYuMzMsNTguNjYsOTMuOTcsMTkuMjIsOC44OCw0MC41LDEyLjM1LDYxLjM2LDEwLjczLDI0LjQzLTEuOSw0Ny41Ni0xMS4xLDY2LjQ4LTI1LjY5bDE1Ljg2LTEyLjIzdi02OC4zM3MtOTIuNDgsMC05Mi40OCwwWiIvPgo8L3N2Zz4=" width="93" alt="AIGEO"><img class="darkAsset" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iQ2FscXVlXzEiIGRhdGEtbmFtZT0iQ2FscXVlIDEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHZpZXdCb3g9IjAgMCAxNDE3LjMyIDMwMCI+CiAgPGRlZnM+CiAgICA8c3R5bGU+CiAgICAgIC5jbHMtMSB7CiAgICAgICAgZmlsbDogdXJsKCNEw6lncmFkw6lfc2Fuc19ub21fMTEzKTsKICAgICAgfQoKICAgICAgLmNscy0xLCAuY2xzLTIsIC5jbHMtMywgLmNscy00LCAuY2xzLTUgewogICAgICAgIHN0cm9rZS13aWR0aDogMHB4OwogICAgICB9CgogICAgICAuY2xzLTIgewogICAgICAgIGZpbGw6IHVybCgjRMOpZ3JhZMOpX3NhbnNfbm9tXzE3NCk7CiAgICAgIH0KCiAgICAgIC5jbHMtMyB7CiAgICAgICAgZmlsbDogdXJsKCNEw6lncmFkw6lfc2Fuc19ub21fMTEzLTIpOwogICAgICB9CgogICAgICAuY2xzLTQgewogICAgICAgIGZpbGw6ICNmZmY7CiAgICAgIH0KCiAgICAgIC5jbHMtNSB7CiAgICAgICAgZmlsbDogdXJsKCNEw6lncmFkw6lfc2Fuc19ub21fMTEzLTMpOwogICAgICB9CiAgICA8L3N0eWxlPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJEw6lncmFkw6lfc2Fuc19ub21fMTc0IiBkYXRhLW5hbWU9IkTDqWdyYWTDqSBzYW5zIG5vbSAxNzQiIHgxPSIxNzIuMDYiIHkxPSIxNjguNDUiIHgyPSIzMDAuMDQiIHkyPSIxNjguNDUiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNzUwY2JhIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2M4MDZhOCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iRMOpZ3JhZMOpX3NhbnNfbm9tXzExMyIgZGF0YS1uYW1lPSJEw6lncmFkw6kgc2FucyBub20gMTEzIiB4MT0iOTg1LjQ2IiB5MT0iMTUwLjA5IiB4Mj0iMTE0OC4zOCIgeTI9IjE1MC4wOSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3NTE1YmMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjY2MwYmFiIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJEw6lncmFkw6lfc2Fuc19ub21fMTEzLTIiIGRhdGEtbmFtZT0iRMOpZ3JhZMOpIHNhbnMgbm9tIDExMyIgeTE9IjYyLjcxIiB5Mj0iNjIuNzEiIHhsaW5rOmhyZWY9IiNEw6lncmFkw6lfc2Fuc19ub21fMTEzIi8+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9IkTDqWdyYWTDqV9zYW5zX25vbV8xMTMtMyIgZGF0YS1uYW1lPSJEw6lncmFkw6kgc2FucyBub20gMTEzIiB5MT0iMjM3LjE2IiB5Mj0iMjM3LjE2IiB4bGluazpocmVmPSIjRMOpZ3JhZMOpX3NhbnNfbm9tXzExMyIvPgogIDwvZGVmcz4KICA8cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Im0xNzIuMDYsMjA0Ljc5YzEzLjIyLDQuNywyMi45NCwxNC4xLDI3Ljc3LDI3LjQyLDkuMS0yMS40OSwyOC45MS0zNS41Miw1MS44MS0zNi4yNiw5LjA2LS4yOSwxNy41My0xLjc2LDI1LjI2LTYuMiwyMy4yLTEzLjM1LDMwLjM1LTQzLjE3LDE1LjA1LTY1LjM5LTguOTItMTIuOTYtMjQuNDItMjAuNjQtNDAuMjctMTkuNTctNC41Mi4zLTguNTMsMS4zNi0xMi40NiwyLjc3LTE4LjY1LDYuNzEtMzAuNTIsMjQuMS0zMC4wMiw0My45Mi0uNjMsOC44OC0yLjIzLDE3LjA5LTYuMjcsMjQuODItNi43NCwxMi44OC0xNy4wNCwyMi43OS0zMC44NywyOC41WiIvPgogIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0ibTIwNC44MSwxMjcuODNjNC41LTEzLjI5LDE0LjMxLTIyLjk5LDI3LjUxLTI3LjY4LTE4LjIxLTcuMjktMzEuMzYtMjIuNzgtMzUuMzktNDEuNjYtMS4xMS01LjE3LTEuMzctMTAuMDQtMS42Ni0xNS4zMS0xLTE4LjExLTEyLjAyLTMzLjQ0LTI4Ljk1LTQwLjA5LTE1Ljc0LTYuMTktMzMuNzEtMi44OC00Ni4zNiw4LjMtMTIuNTYsMTEuMDktMTguMjUsMjguMjYtMTQuMTIsNDQuNzksNC45MiwxOS42NywyMi4zLDM0LjIzLDQyLjgzLDM0LjY1LDE0Ljk4LjMxLDI4LjgyLDQuOTEsNDAuMzQsMTQuOTksNi44NCw1Ljk5LDEyLjA1LDEzLjI3LDE1LjgsMjIuMDJaIi8+CiAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJtNDkuMjcsMTk1LjE1YzI0Ljc4LTIuMyw0MS4xOS0yMS45LDQxLjc0LTQ2LjM3LjEtNC4yMy4yMy04LjA3LDEuMjctMTIuMzQsNC40Mi0xOC4zMiwxNy43Ni0zNC4zNCwzNS43OC00MS4wNC0xNC4xNS01LjU5LTIyLjY0LTEzLjUxLTI3LjgxLTI3Ljc2LTYuMDksMTQuMzQtMTYuNTksMjUuNDItMzAuNTEsMzEuNjgtOC4yNywzLjcyLTE3LjA5LDUuMTktMjYuMTksNS4xNi0zLjI0LS4wMS02LjE4LjgtOS4wNSwxLjVDMTMuNDgsMTExLjEzLS43NCwxMjkuODMuMDMsMTUxLjU0Yy40NCwxMi4yNiw1LjM5LDIzLjU2LDE0LjYsMzEuODQsOS42Miw4LjY1LDIxLjgyLDEyLjk1LDM0LjY0LDExLjc2WiIvPgogIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0ibTE2MC4zMiwyOTguODNjMTMuMzgtMywyNC4wMy0xMi4wNCwzMC4wNS0yNC4xMSw4LjI5LTE2LjYzLDUuNjktMzYuNjUtNi45MS01MC41OS05LjMtMTAuMjktMjIuNTQtMTUuMjctMzYuMzEtMTUuMTMtNS43OC4wNi0xMS4wOS0xLjEzLTE2LjQxLTIuOTUtMTUuNzItNS4zOS0yOS4zNi0xNy43OS0zNS40OS0zMy43NmwtNC4zOSw4LjljLTUuMzYsOC43LTEyLjkxLDE1LjA4LTIyLjk0LDE4Ljc3LDkuMzMsMy43MywxNi45Miw5LjUyLDIzLjE2LDE3LjIxLDguOSwxMC45NywxMy41NiwyNC4yNiwxMy4xNywzOC41Ni45LDI4Ljg5LDI3LjQ4LDQ5LjUyLDU2LjA3LDQzLjFaIi8+CiAgPHJlY3QgY2xhc3M9ImNscy0xIiB4PSI5ODUuNDYiIHk9IjEzNy40NiIgd2lkdGg9IjE2Mi45MiIgaGVpZ2h0PSIyNS4yNyIvPgogIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0ibTE0MDIuMSw5OC43OGMtMTcuMzYtMjcuNTQtNDcuMzItNDQuOTEtODEuNDctNDcuNi00Mi4xOS0zLjMyLTgzLjIyLDE0Ljc4LTEwNS45Miw0OC4xNC0xOC43NSwyNy41Ni0yMS41NCw2MS4wOS03LjcyLDkxLjE0LDEyLjE2LDI2LjQ2LDM2LjIzLDQ2LjIyLDY2LjA1LDU0LjI0LDE1LjU4LDQuMiwzMS4zMSw1LjI2LDQ3LjU4LDMuODQsNDcuMDUtNC4xMSw4NC4xLTM0LjA0LDk0LjIzLTc3LjU3LDUuODYtMjUuMTUsMS4wOS01MC4yMy0xMi43Ni03Mi4yWm0tMTMuMTQsNjYuNzJjLTEwLjkxLDQ1LjU3LTU4LjI2LDY5LjI1LTEwNS43NSw1Ny4yNS0yMC42OC01LjIyLTM3LjYxLTE3Ljk4LTQ3LjcyLTM1LjUxLTE2LjMzLTI4LjI5LTEyLjItNjMuMzEsMTEuNDEtODYuODgsMjEuNTItMjEuNDgsNTQuMTktMzAuMDYsODQuNy0yMi45NSw0MS43Myw5LjcyLDY2LjcyLDQ5LjAzLDU3LjM3LDg4LjA4WiIvPgogIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0ibTQ2OC4xMSw4Mi4xLTg0LjI0LDE2Ny44N2gtMzEuNzZsOTYuNTMtMTg3LjI4YzQuMDUtNy44NiwxMS42OS0xMi43MiwxOS45OC0xMi43MmguMTJjOC4zMywwLDE2LjAxLDQuOTEsMjAuMDQsMTIuODNsOTUuMzYsMTg3LjE3aC0zMC43OGwtODEuNzQtMTYwLjkzYy0xLjQ2LTIuODgtNS41Ny0yLjg3LTcuMDIuMDJsLTgwLjc0LDE2MC45MVoiLz4KICA8cG9seWdvbiBjbGFzcz0iY2xzLTQiIHBvaW50cz0iNjYxLjg0IDUwLjA5IDY2MS44NCAyNTAgNjMzLjg2IDI1MCA2MzMuODcgNTAgNjYxLjg0IDUwLjA5Ii8+CiAgPHJlY3QgY2xhc3M9ImNscy0zIiB4PSI5ODUuNDYiIHk9IjQ5Ljk4IiB3aWR0aD0iMTYyLjkyIiBoZWlnaHQ9IjI1LjQ3Ii8+CiAgPHJlY3QgY2xhc3M9ImNscy01IiB4PSI5ODUuNDYiIHk9IjIyNC41MiIgd2lkdGg9IjE2Mi45MiIgaGVpZ2h0PSIyNS4yNyIvPgogIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0ibTgzMi4yOSwxNDMuMTVsLS4xNywyMy45Miw2Ni4wNi0uMDQuMDUsMzMuMTJjLTcuMzUsNi4xMy0xNC44NCwxMS4zNi0yMy41MiwxNi4wNC0yMy40LDExLjM4LTUxLjA1LDEzLjAzLTc1LjU1LDMuNjItMjQuMjEtOS4zLTQxLjU0LTI4LjU1LTQ3LjQ4LTUxLjkzLTExLjIyLTQ0LjE1LDIwLjU0LTg2LjcxLDY4LjQ5LTkyLjYzLDMxLjAxLTMuODMsNTYuNjMsNS43OCw3OC4xNywyNy43bDE4LjU0LTE2LjhjLTMzLjA3LTM1LjM1LTg1LjE1LTQ1LjI1LTEzMC41OC0yNy4xMi0zNy4wNywxNC43OS02MS44OCw0OC4xLTYzLjg3LDg1LjY5LTIuMSwzOS42NywyMC41Miw3Ni4zMyw1OC42Niw5My45NywxOS4yMiw4Ljg4LDQwLjUsMTIuMzUsNjEuMzYsMTAuNzMsMjQuNDMtMS45LDQ3LjU2LTExLjEsNjYuNDgtMjUuNjlsMTUuODYtMTIuMjN2LTY4LjMzcy05Mi40OCwwLTkyLjQ4LDBaIi8+Cjwvc3ZnPg==" width="93" alt="AIGEO"><span>Test gratuit · Exemple fictif</span></div>
+     <div id="film" role="group" aria-label="Illustration du test gratuit"></div>
+     <div class="filmFeet"><span>Illustration du déroulé</span><button id="pauseFilm"></button></div>
+    </div></div>
+   </div>
   </div>
-
-  <section>
-    <div class="wrap">
-      <h2>Trois endroits où l'on agit</h2>
-      <p class="lead">Rarement les trois en même temps. Le relevé de départ dit lequel compte pour vous.</p>
-      <div class="grid g3 start" style="margin-top:30px">
-
-        <div class="plan">
-          <span class="badge soft">Présence locale</span>
-          <h3>Être trouvé</h3>
-          <div class="grow">
-            <p class="small">Quand la question porte sur votre ville, la réponse s'appuie souvent sur des annuaires et des fiches, en plus de votre site. Encore faut-il y figurer, et dans la bonne catégorie.</p>
-            <ul class="check">
-              <li>Fiche Google Business Profile</li>
-              <li>Cohérence des annuaires et des pages jaunes</li>
-              <li>Annuaires de votre métier</li>
-              <li>Dispositif d'avis clients et réponses aux avis</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="plan hi">
-          <span class="badge">Le cœur du travail</span>
-          <h3>Être cité</h3>
-          <div class="grow">
-            <p class="small">Quand la question porte sur un conseil, la réponse vient de ce qui est écrit. Nous publions vos réponses, à partir de ce que vous seul savez.</p>
-            <ul class="check">
-              <li>Fiches conseil : la question réelle, la réponse chiffrée</li>
-              <li>Fiches conseil spécialisées par métier</li>
-              <li>Corpus éditorial et blog</li>
-              <li>Fiches produits ou prestations : les attributs qui manquent</li>
-              <li>Vos plaquettes PDF transformées en pages lisibles</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="plan">
-          <span class="badge soft">Lecture par les IA</span>
-          <h3>Être lisible</h3>
-          <div class="grow">
-            <p class="small">Un modèle lit le texte de vos pages. S'il est enfermé dans une image, il risque de ne pas être lu. Un PDF est plus difficile à exploiter qu'une page.</p>
-            <ul class="check">
-              <li>Données structurées du site</li>
-              <li>Accès des robots d'IA à vos pages</li>
-              <li>Structure des titres et des réponses courtes</li>
-              <li>Liens entre fiches conseil et fiches produits</li>
-              <li>Remaniement du site quand il le faut</li>
-            </ul>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <h2>Comment ça se passe</h2>
-      <div class="grid g4 start" style="margin-top:30px">
-        <div class="card">
-          <div class="num">1</div>
-          <h3>Le test gratuit</h3>
-          <p class="small mb0">Trois situations réalistes sont préparées à partir de votre activité, puis posées à OpenAI (l'éditeur de ChatGPT) sans session personnelle. Vous voyez si votre entreprise apparaît et quelles entreprises sont citées. <b>Gratuit.</b></p>
-        </div>
-        <div class="card">
-          <div class="num">2</div>
-          <h3>Un premier échange</h3>
-          <p class="small mb0">En visio, 30 minutes, ou sur place en Alsace si vous le demandez. Nous regardons votre site, vos fiches, vos annuaires, et nous vous disons ce qui bloque. <a class="ilink" href="/?sujet=commerce#contact" data-topic="commerce" onclick="go('contact');return false">Demander une visite en Alsace</a></p>
-        </div>
-        <div class="card">
-          <div class="num">3</div>
-          <h3>La production</h3>
-          <p class="small mb0">Un entretien d'une heure pour extraire ce que vous savez, puis nous écrivons et publions. Vous relisez et validez tout avant mise en ligne.</p>
-        </div>
-        <div class="card">
-          <div class="num">4</div>
-          <h3>La re-mesure</h3>
-          <p class="small mb0">Les mêmes questions, quelques semaines plus tard, avec les réponses datées. Vous voyez ce qui a bougé, et ce qui n'a pas bougé.</p>
-        </div>
-      </div>
-      <div class="cta-band"><p>Votre marque est-elle citée par les IA&nbsp;?<small>Test gratuit · 3 situations · résultat en ligne</small></p><div class="btns"><a class="cta big" href="https://app.aigeoconseil.com/scan?src=site" data-cta-location="middle">Tester mon entreprise gratuitement</a><a class="cta big ghost" href="/rendez-vous/">Réserver un relevé en direct</a></div></div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap grid g2 start">
-      <div class="card">
-        <h3>Ce qui est toujours inclus</h3>
-        <p class="small mb0">Quand nous travaillons à votre place : un relevé avant et un relevé après, sur les mêmes questions, avec les réponses datées. S'il ne bouge pas, nous vous le disons aussi.</p>
-      </div>
-      <div class="card">
-        <h3>Ce que nous ne faisons jamais</h3>
-        <ul class="no" style="margin-top:10px">
-          <li>Promettre une position, sur Google ou dans une réponse d'IA</li>
-          <li>Annoncer un nombre de clients ou un chiffre d'affaires</li>
-          <li>Écrire ou acheter de faux avis</li>
-          <li>Publier un contenu que vous n'avez pas relu</li>
-          <li>Demander un mot de passe</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap grid g3 start">
-      <div>
-        <h3>Le prix</h3>
-        <p class="small mb0">L'audit a un prix affiché, voir les <a class="ilink" href="/tarifs/">tarifs</a>. Pour un commerce, un paquet de 5 fiches conseil coûte 750 €, 1 000 € si nous les publions. Le reste se chiffre au cadrage, avant toute commande. TVA non applicable, article 293 B du code général des impôts : le montant annoncé est le montant dû.</p>
-      </div>
-      <div>
-        <h3>Sans engagement</h3>
-        <p class="small mb0">L'audit se commande seul, sans abonnement.</p>
-      </div>
-      <div>
-        <h3>Si vous sortez déjà</h3>
-        <p class="small mb0">Si le test montre que vous apparaissez déjà, le résultat l'indique aussi. Vous restez libre d'aller plus loin ou de vous arrêter là.</p>
-      </div>
-    </div>
-  </section>
-</div>
-
-<!-- ================= BLOG ================= -->
-<div class="page" id="blog">
-<div class="wrap hero short">
-    <div class="eyebrow">Blog</div>
-    <h1>Ce que nous voyons<br>dans les <span class="grad">réponses.</span></h1>
-    <p class="lead" style="margin-top:24px">Nos relevés, nos méthodes et nos erreurs, et ce que nous lisons du marché. Pas de conseils génériques : quand nous avançons un chiffre, il vient soit de nos propres mesures, datées, soit d'une source citée.</p>
+ </section>
+ <div id="offres"></div><section class="section" id="tarifs">
+  <div class="wrap">
+   <div class="sectIntro">
+    <h2>Choisissez <em>votre formule.</em></h2>
+   </div>
+   <div class="prices">
+    <article class="tier" data-tier="free"><span class="productType">Découverte</span><h3>Test gratuit</h3><div class="amount">0 €</div><p>Vérifiez si votre nom apparaît.</p>
+     <ul><li>3 questions de vos clients</li><li>OpenAI avec recherche web</li><li>Bilan consultable sans compte</li></ul>
+     <button class="btn outline" data-test>Tester mon site gratuitement <svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"/></svg></button>
+    </article>
+    <article class="tier selected" data-tier="audit"><div class="offerTop"><span class="productType">Ponctuel</span><span class="fav"><svg class="icon" aria-hidden="true"><use href="#i-Star"/></svg>Recommandé</span></div><h3>Audit AIGEO</h3><div class="amount">149 € <small>en une fois</small></div><p>Sachez quoi corriger, page par page.</p>
+     <ul><li>20 questions validées avec vous</li><li>GPT, Gemini et Claude</li><li>Tableau de bord et plan d’action</li></ul>
+     <a class="btn accent" href="/contact/?sujet=audit" data-audit-cta>Commander l’audit · 149 € <svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"/></svg></a>
+    </article>
+    <article class="tier pilote" data-tier="pilot"><div class="offerTop"><span class="productType">Abonnement</span></div><h3>Pilote</h3><div class="amount" id="price" aria-live="polite">699 € / mois</div><p>Nous corrigeons et suivons vos pages.</p>
+     <ul><li>Audit et suivi hebdomadaire inclus</li><li>Jusqu’à 2 actions standard par mois</li><li id="contract">3 mois minimum, soit 2 097 €</li></ul>
+     <button class="btn outline" id="subscribe">Choisir mon suivi <svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"/></svg></button>
+    </article>
+   </div>
+   <div class="expert"><div><strong>Besoin d’une intervention unique&#8239;?</strong><p>Expert, dès 500 € sur devis. Corrections ciblées et nouvelle mesure à huit semaines.</p></div><button id="expertLink" class="textLink">Voir l’offre Expert <svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"/></svg></button></div>
+   <div class="tarifnote">Les 149 € de l’audit sont déduits une fois si vous acceptez un devis Expert ou Pilote dans les 30 jours suivant vos résultats. <a href="/tarifs/">Tarifs et conditions <svg class="icon" aria-hidden="true"><use href="#i-ArrowUpRight"/></svg></a></div>
   </div>
-
-  <section>
-    <div class="wrap">
-      <a class="post feature" href="/blog/publicite-ia-generative-ce-qui-a-change/" style="text-decoration:none">
-        <div class="txt">
-          <div class="meta">Publicité et GEO · 14 septembre 2026 · 7 min</div>
-          <h3>Publicité dans les réponses IA : ce qui a changé depuis fin août 2026</h3>
-          <p class="small">ChatGPT Ads arrive en France, Amazon s'associe à OpenAI, et une étude mesure ce que Google AI Mode montre réellement en produits. Ce qui change pour votre marque, et ce que ça ne remplace pas.</p>
-          <p class="small mb0"><b>Lire l'article &rarr;</b></p>
-        </div>
-        <div class="vis"><div><b>Fin août 2026</b>ChatGPT Ads arrive en France.</div></div>
-      </a>
-
-      <div class="grid g4 start" style="margin-top:24px">
-        <a class="post" href="/blog/ia-confond-entreprises-meme-nom/" style="text-decoration:none"><img src="/blog/ia-confond-entreprises-meme-nom/cover.png" alt="Deux entreprises fictives portent le nom Atelier X. Une plaque en laiton sur une porte bleu nuit fait face à une plaque émaillée sur une porte mauve." width="1200" height="675" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 28 décembre 2026</div><h3>Votre entreprise porte le même nom qu’une autre : comment repérer une confusion dans les réponses IA</h3><p class="small grow">Deux commerces ont le même nom. Vérifiez l&#39;activité, l&#39;adresse, le domaine et les pages associées avec un protocole de désambiguïsation.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/ia-lien-reservation-site-officiel-intermediaire/" style="text-decoration:none"><img src="/blog/ia-lien-reservation-site-officiel-intermediaire/cover.png" alt="Où mène le lien de réservation de l’IA ? Deux chemins violets aboutissent à deux tickets de restaurant." width="1200" height="675" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 27 décembre 2026</div><h3>L’IA vous recommande : le lien mène-t-il à votre réservation officielle ?</h3><p class="small grow">Vérifiez où un assistant envoie un client qui veut réserver, commander ou prendre rendez-vous. Une méthode concrète pour contrôler le bon parcours.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/retours-apres-fetes-conditions-produit-ia/" style="text-decoration:none"><img src="/blog/retours-apres-fetes-conditions-produit-ia/cover.png" alt="Retours après les fêtes. Une flèche en demi-tour sort d’un colis ouvert portant une étiquette vierge." width="1200" height="675" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 26 décembre 2026</div><h3>Retours après les fêtes : les quatre informations que votre fiche produit devrait rendre visibles</h3><p class="small grow">Délai, produit concerné, démarche et frais : vérifiez la lisibilité de votre politique de retour et les exceptions temporaires après les fêtes.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/avis-clients-criteres-choix-ia/" style="text-decoration:none"><img src="/blog/avis-clients-criteres-choix-ia/cover.png" alt="Avis clients. Que vérifier derrière un conseil d’IA ? Deux fiches annotées dans un carnet évoquent le calme et le bruit, sans note ni témoignage réel." width="1200" height="675" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 25 décembre 2026</div><h3>Les avis clients peuvent-ils éclairer un conseil d’IA ? Ce qu’il faut vérifier</h3><p class="small grow">Une note moyenne ne suffit pas pour comprendre ce qu&#39;un acheteur cherche. Apprenez à examiner les avis, le lieu, la date et les critères exacts.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/horaires-exceptionnels-google-fetes-visibilite-ia/" style="text-decoration:none"><img src="/blog/horaires-exceptionnels-google-fetes-visibilite-ia/cover.png" alt="Mise en situation. Sur la vitrine d’une boulangerie, une ardoise indique la fermeture à 13 h le 24 décembre et le retrait des commandes jusqu’à midi." width="1200" height="675" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 24 décembre 2026</div><h3>Horaires exceptionnels : votre magasin est-il vraiment ouvert quand l’IA le conseille ?</h3><p class="small grow">Avant un jour férié, vérifiez les horaires spéciaux de votre établissement et les pages que les assistants peuvent consulter. Un parcours simple et daté.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/date-limite-commande-livraison-ia/" style="text-decoration:none"><img src="/blog/date-limite-commande-livraison-ia/cover.png" alt="Mise en situation. Jusqu’à quand commander pour les fêtes ? Un colis au ruban violet repose devant un calendrier où le 23 est entouré." width="1200" height="675" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 23 décembre 2026</div><h3>Livraison avant une fête : rendre la vraie date limite de commande compréhensible</h3><p class="small grow">Expédition, livraison et retrait sont trois échéances différentes. Une méthode concrète pour rendre vos délais de commande lisibles avant les fêtes.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/search-console-mesurer-visibilite-ia-google/" style="text-decoration:none"><img src="/blog/search-console-mesurer-visibilite-ia-google/cover.png" alt="Vos pages dans les réponses IA de Google. Une fenêtre découpée dans une page en papier s’ouvre sur un paysage violet que pointe un curseur." width="1200" height="675" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 22 décembre 2026</div><h3>Votre site apparaît dans les réponses IA de Google : que mesurer dans Search Console ?</h3><p class="small grow">Google Search Console permet de suivre les impressions et clics liés aux fonctions IA. Découvrez comment les interpréter page par page et décider quoi améliorer.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/chatgpt-sources-independantes/" style="text-decoration:none"><img src="/blog/chatgpt-sources-independantes/cover.png" alt="Trois documents reprennent le même passage surligné. Les trois tracés violets se rejoignent en un seul point. Trois liens. Une seule origine ?" width="1200" height="675" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 21 décembre 2026</div><h3>ChatGPT cite trois sites : comment vérifier si les sources sont indépendantes ?</h3><p class="small grow">Trois liens peuvent reprendre la même information. Apprenez à remonter à la source originale et à vérifier ce que l&#39;IA affirme sur votre entreprise.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/ia-fiche-produit-reference-variante/" style="text-decoration:none"><img src="/blog/ia-fiche-produit-reference-variante/cover.png" alt="Une lettre d’écart, une fonction différente : GSR et GSB 18V-55." width="1200" height="675" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 18 décembre 2026</div><h3>L’IA rapproche deux produits : comment vérifier que la bonne référence ressort ?</h3><p class="small grow">Un cas réel de deux références proches dans Gemini, puis la vérification sur les fiches officielles. Découvrez quoi préciser sur votre catalogue.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/chatgpt-recommande-concurrent-que-verifier/" style="text-decoration:none"><img src="/blog/chatgpt-recommande-concurrent-que-verifier/cover.png" alt="ChatGPT recommande un concurrent : réponse, source, action." width="1200" height="675" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 14 décembre 2026</div><h3>ChatGPT recommande un concurrent : que vérifier en premier ?</h3><p class="small grow">Un cas réel de recommandation ChatGPT : ouvrez la source, vérifiez les critères d&#39;achat, corrigez votre page et reprenez le relevé.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/apres-la-prestation-quels-fichiers-gardez-vous/" style="text-decoration:none"><img src="/blog/apres-la-prestation-quels-fichiers-gardez-vous/7ca7a4b8a3b083eccf586afee34dc0973a0f0af942ecc51ef7e71aa14c333d77.png" alt="Couverture de l’article Le rendu. Et les fichiers. Texte : Le rendu. Et les fichiers. Précisez ce que le client reçoit." width="1600" height="900" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 13 novembre 2026</div><h3>Après la prestation, quels fichiers gardez-vous ?</h3><p class="small grow">Faire distinguer un rendu final des fichiers nécessaires pour modifier ou reprendre un travail, sans affirmer un droit de propriété automatique.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/livrer-a-une-adresse-ne-dit-pas-comment-entrer/" style="text-decoration:none"><img src="/blog/livrer-a-une-adresse-ne-dit-pas-comment-entrer/f5b352a71b55801f2b850a28e791299d166b177b3594bf5e90ef3983538bc93b.png" alt="Couverture de l’article Livrer. Et pouvoir entrer. Texte : Livrer. Et pouvoir entrer. L’accès change la prestation." width="1600" height="900" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 11 novembre 2026</div><h3>Livrer à une adresse ne dit pas comment entrer.</h3><p class="small grow">Rendre visibles les conditions physiques de réception à vérifier pour une commande volumineuse, sans promettre un service de pose.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/une-piece-ou-une-serie-dites-ce-que-vous-vendez/" style="text-decoration:none"><img src="/blog/une-piece-ou-une-serie-dites-ce-que-vous-vendez/2714d236d29f169774091ca2d06adc47d86b775e6a95ba000b270a57a31dab5b.png" alt="Couverture de l’article Une pièce. Ou une série. Texte : Une pièce. Ou une série. Dites ce que vous vendez." width="1600" height="900" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 9 novembre 2026</div><h3>Une pièce ou une série : dites ce que vous vendez.</h3><p class="small grow">Permettre à l’acheteur de reconnaître si une commande unitaire ou une série est possible avant de prendre contact.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/photo-texte-service-visibilite-ia/" style="text-decoration:none"><img src="/blog/photo-texte-service-visibilite-ia/e1d43fc8264b8017dad6dc8edd8cac764f1badcef27991b63c8045c27415578c.png" alt="Votre plus belle photo ne dit pas tout de votre service. Illustration conceptuelle, composition A." width="1600" height="900" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 2 novembre 2026</div><h3>Votre plus belle photo ne dit pas tout de votre service.</h3><p class="small grow">Ajoutez sous une réalisation ce que vous avez réellement fait, pour qui et dans quelle zone. Une méthode AIGEO sans résultat ni visibilité garantis.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/reecrire-reponse-faq-perimetre-condition/" style="text-decoration:none"><img src="/blog/reecrire-reponse-faq-perimetre-condition/cover.png" alt="FAQ · ÉCRIRE · Une réponse précise. · Une promesse · maîtrisée. · entreprise.example / maintenance · La refonte est distincte. · Corrections de contenu · prévues au contrat. · La condition garde son sens. · Méthode AIGEO · Pour dirigeants de TPE / PME · Une décision. Une réponse. Une limite. · aigeoconseil.com · Exemple fictif · Méthode AIGEO · Aucune visibilité garantie.. Interface illustrative entièrement fictive ; aucune offre réelle ou preuve de résultat." width="1600" height="900" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 30 octobre 2026</div><h3>Réécrire une réponse de FAQ sans ajouter de promesse</h3><p class="small grow">Une démonstration fictive pour répondre directement, nommer une prestation et conserver sa condition sans ajouter de promesse.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/reponse-ia-lire-la-source/" style="text-decoration:none"><img src="/blog/reponse-ia-lire-la-source/cover.png" alt="Un lien est un début. Lisez la source. Couverture AIGEO accompagnée d’une illustration fictive du sujet." width="1800" height="1000" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 28 octobre 2026</div><h3>Un lien dans une réponse IA : prenez le temps de lire la source</h3><p class="small grow">Un titre ou un lien ne suffit pas à vérifier une réponse. Une méthode simple pour lire le passage utile, son contexte et la date de l’information.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/correction-contenu-observer-visibilite-ia/" style="text-decoration:none"><img src="/blog/correction-contenu-observer-visibilite-ia/b53c3d038eb25c16f71a6c33321bac13847f94619357b3eb9d89bafc0b610deb.png" alt="Deux états d’une page fictive clarifient la zone de service ; la correction est documentée et son effet reste à observer." width="1600" height="900" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 26 octobre 2026</div><h3>Après une correction, conservez ce qui a vraiment changé</h3><p class="small grow">Après une correction du site, conservez les changements et des relevés comparables pour interpréter la visibilité IA sans promettre un effet garanti.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/mieux-presenter-entreprise-en-ligne-premieres-actions/" style="text-decoration:none"><img src="/blog/mieux-presenter-entreprise-en-ligne-premieres-actions/cover.png" alt="Nom. Métier. Zone. Commencez par là. Couverture AIGEO accompagnée d’une illustration fictive du sujet." width="1800" height="1000" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 23 octobre 2026</div><h3>Par où commencer pour mieux présenter votre entreprise en ligne ?</h3><p class="small grow">Nom, activité, clients, zone et conditions : une première vérification simple pour rendre votre entreprise plus compréhensible sur votre site et vos profils.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/citation-ia-verifier-passage-source/" style="text-decoration:none"><img src="/blog/citation-ia-verifier-passage-source/cover_v2.png" alt="Un lien ne suffit pas : deux maillons 3D à droite, titre à gauche, sur fond anthracite. Signature AIGEO." width="1600" height="900" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 21 octobre 2026</div><h3>Une citation se vérifie dans le passage source</h3><p class="small grow">Une citation ne se lit pas seule. Retrouvez le passage source et ses conditions pour vérifier une affirmation sur votre entreprise.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/entreprise-citee-ou-recommandee/" style="text-decoration:none"><img src="/blog/entreprise-citee-ou-recommandee/cover-v2.png" alt="Être cité ne signifie pas être recommandé : quatre états de lecture." width="1200" height="675" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 19 octobre 2026</div><h3>Comment savoir si ChatGPT recommande vraiment votre entreprise ?</h3><p class="small grow">Distinguez une citation de marque, une recommandation, une réserve et une absence dans ChatGPT. Vérifiez la question, le passage et les sources.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/client-cherche-solution-avant-votre-nom/" style="text-decoration:none"><img src="/blog/client-cherche-solution-avant-votre-nom/cover.png" alt="Il cherche une solution. Pas forcément votre nom. Couverture AIGEO accompagnée d’une illustration fictive du sujet." width="1800" height="1000" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 16 octobre 2026</div><h3>Votre client cherche une solution avant de chercher votre nom</h3><p class="small grow">Une présentation de marque et une recherche de prestataire répondent à deux besoins différents. Apprenez à partir d’une vraie question de client.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/geo-explique-simplement-entreprises/" style="text-decoration:none"><img src="/blog/geo-explique-simplement-entreprises/cover.png" alt="Le GEO, en mots simples. Couverture AIGEO accompagnée d’une illustration fictive du sujet." width="1800" height="1000" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 14 octobre 2026</div><h3>Le GEO, expliqué simplement aux entreprises</h3><p class="small grow">Le GEO concerne la présence de votre entreprise dans les réponses des IA. Comprenez le sujet avec un exemple simple et une première action utile.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/aigeo-comprendre-place-reponses-ia/" style="text-decoration:none"><img src="/blog/aigeo-comprendre-place-reponses-ia/cover.png" alt="AIGEO, concrètement. Couverture AIGEO accompagnée d’une illustration fictive du sujet." width="1800" height="1000" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 12 octobre 2026</div><h3>AIGEO : comprendre votre place dans les réponses des IA</h3><p class="small grow">Découvrez l’approche AIGEO : partir des questions de vos clients, examiner les réponses des IA et choisir les premières informations à améliorer.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/robots-ia-recherche-entrainement/" style="text-decoration:none"><img src="/blog/robots-ia-recherche-entrainement/cover_access_v3.png" alt="Deux chemins indépendants partent d’un site : recherche et entraînement. Chaque chemin possède son propre contrôle. Schéma de principe, sans état réel de site." width="1600" height="900" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 9 octobre 2026</div><h3>Recherche et entraînement : deux accès à distinguer</h3><p class="small grow">Recherche et entraînement ont des usages distincts. Voici les questions à poser avant de modifier les accès des robots sur votre site.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/coherence-informations-entreprise-visibilite/" style="text-decoration:none"><img src="/blog/coherence-informations-entreprise-visibilite/cover_pilot_v2.png" alt="Deux supports de la même entreprise fictive : accompagnement à distance en France et déplacements dans une région. Vérifier les conditions avant de conclure à une contradiction." width="1600" height="900" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-bottom:16px"><div class="meta">Méthode AIGEO · 8 octobre 2026</div><h3>Votre entreprise raconte-t-elle la même histoire partout ?</h3><p class="small grow">Nom, activité, zone de service et coordonnées : une méthode pour vérifier la cohérence des informations de votre entreprise sur ses supports.</p><p class="small mb0"><b>Lire l’article &rarr;</b></p></a>
-        <a class="post" href="/blog/publicite-reponses-ia-visibilite-marque-geo/" style="text-decoration:none">
-          <div class="meta">Publicité et GEO · 8 septembre 2026 · 6 min</div>
-          <h3>Publicité dans les réponses IA : faut-il l'intégrer à votre visibilité de marque ?</h3>
-          <p class="small grow">ChatGPT teste des annonces sponsorisées, Google fait passer deux réglages de campagne vers AI Max, Perplexity a fait marche arrière. Trois positions opposées en 2026.</p>
-          <p class="small mb0"><b>Lire l'article &rarr;</b></p>
-        </a>
-        <a class="post" href="/blog/geo-vs-seo-ce-qui-change/" style="text-decoration:none">
-          <div class="meta">GEO vs SEO · 3 septembre 2026 · 6 min</div>
-          <h3>GEO vs SEO : ce qui change vraiment quand Google répond à votre place</h3>
-          <p class="small grow">Depuis le 22 juillet, Google affiche des Aperçus IA en France. Une première étude d'éditeur mesure une baisse de clics sur les sites les plus exposés ; l'effet durable reste à mesurer.</p>
-          <p class="small mb0"><b>Lire l'article &rarr;</b></p>
-        </a>
-        <a class="post" href="/blog/requetes-conversationnelles-achat/" style="text-decoration:none">
-          <div class="meta">Comportement d'achat · 1<sup>er</sup> septembre 2026 · 6 min</div>
-          <h3>Ce que les Français demandent vraiment à l'IA avant d'acheter</h3>
-          <p class="small grow">Un cyberacheteur sur trois utilise l'IA quand il achète en ligne, surtout avant l'achat. Ce qu'il lui demande, et ce que ça change.</p>
-          <p class="small mb0"><b>Lire l'article &rarr;</b></p>
-        </a>
-
-      </div>
-
-      <div class="btns"><button class="cta big" onclick="go('contact')">Recevoir nos publications</button></div>
-    </div>
-  </section>
-</div>
-
-<!-- ================= CONTACT ================= -->
-<div class="page" id="contact">
-  <div class="wrap hero short">
-    <div class="eyebrow">Contact</div>
-    <h1>Parlons de <span class="grad">votre entreprise.</span></h1>
-    <p class="lead" style="margin-top:24px">Une question sur votre résultat, sur l'Audit AIGEO ou sur votre projet ? Écrivez-nous ou réservez un échange de 30 minutes.</p>
+ </section>
+ <section id="etudes" class="section">
+  <div class="wrap">
+   <div class="proofHeading"><h2>Études de cas externes</h2><p>Études de Profound et Peec AI</p></div>
+   <div class="measures">
+    <button class="measure" data-measure="0">
+     <span class="benefit">Apparaître plus souvent</span>
+     <span class="metric"><span>3,2&#8239;%</span> <svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"/></svg> <em>22,2&#8239;%</em></span>
+     <span class="why">En un mois, Ramp a gagné 19 points de visibilité sur les questions liées aux factures fournisseurs.</span>
+     <span class="caseLink">Le cas Ramp <span>· Profound</span> <svg class="icon" aria-hidden="true"><use href="#i-ArrowUpRight"/></svg></span>
+    </button>
+    <button class="measure" data-measure="1">
+     <span class="benefit">Attirer plus de visiteurs</span>
+     <span class="metric"><em>+82&#8239;%</em></span>
+     <span class="why">Aleph a attiré 82&#8239;% de visites en plus depuis les IA en répondant aux questions de ses acheteurs.</span>
+     <span class="caseLink">Le cas Aleph <span>· Profound</span> <svg class="icon" aria-hidden="true"><use href="#i-ArrowUpRight"/></svg></span>
+    </button>
+    <button class="measure" data-measure="2">
+     <span class="benefit">Générer plus de demandes</span>
+     <span class="metric"><em>×7</em></span>
+     <span class="why">Après la publication d’un comparatif, Merge a reçu sept fois plus de demandes de démo via les IA.</span>
+     <span class="caseLink">Le cas Merge <span>· Peec AI</span> <svg class="icon" aria-hidden="true"><use href="#i-ArrowUpRight"/></svg></span>
+    </button>
+   </div>
+   <div class="underproof"><div class="proofNote">Ces entreprises sont clientes de Profound ou de Peec AI. AIGEO n’a pas réalisé ces missions. Les résultats varient selon le marché. <a href="/blog/#analyses">Voir nos analyses publiées</a></div><button class="textLink" data-test>Tester mon site gratuitement <svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"/></svg></button></div>
   </div>
-
-  <section>
-    <div class="wrap contact-layout">
-      <div class="contact-panel">
-        <h2>Écrivez-nous</h2>
-        <p class="small mb0">Georges ou Romain lira votre message et vous répondra par email.</p>
-        <form onsubmit="send(event)">
-          <div>
-            <label for="f0">Votre demande</label>
-            <select id="f0">
-              <option>J'ai une question</option>
-              <option>Parler de mon test gratuit</option>
-              <option>Définir mon Audit AIGEO</option>
-              <option>Expert ou Pilote</option>
-              <option>Commerce ou artisan en Alsace</option>
-            </select>
-          </div>
-          <div class="f2">
-            <div><label for="f1">Votre marque</label><input id="f1" placeholder="Nom de la marque" required></div>
-            <div><label for="f2">Votre email</label><input id="f2" type="email" placeholder="prenom@marque.com" required></div>
-          </div>
-          <div>
-            <label for="f3">Votre message</label>
-            <textarea id="f3" rows="5" placeholder="Décrivez votre question ou ce que vous aimeriez comprendre." required></textarea>
-          </div>
-          <details class="contact-extra"><summary>Préciser mon activité (facultatif)</summary>
-            <div class="f2"><div><label for="f4">Votre secteur</label><input id="f4" placeholder="Literie, nutrition animale…"></div><div><label for="f5">Pays ou marché visé</label><input id="f5" placeholder="France, Belgique…"></div></div>
-          </details>
-          <div aria-hidden="true" style="position:absolute;left:-9999px"><label for="fofficeFax">Fax</label><input id="fofficeFax" name="officeFax" tabindex="-1" autocomplete="off"></div>
-          <div><button class="cta big full" type="submit">Envoyer ma demande</button></div>
-          <p id="contact-status" class="small" role="status" aria-live="polite" hidden></p>
-          <p class="tiny mb0">Si l'envoi échoue, votre message reste affiché. <a class="ilink" href="/confidentialite/#contact">Utilisation des données</a>.</p>
-        </form>
-      </div>
-      <div class="contact-aside">
-        <div class="contact-panel">
-          <h2>En direct</h2>
-          <p class="small">Un échange gratuit de 30 minutes pour regarder une réponse IA ensemble.</p>
-          <ul class="check">
-            <li>La question posée, mot pour mot</li>
-            <li>La réponse observée en direct</li>
-            <li>Les entreprises citées dans cette réponse</li>
-          </ul>
-          <a class="cta big full" href="https://calendly.com/aigeo/releve-en-direct" target="_blank" rel="noopener noreferrer">Choisir un créneau</a>
-          <p class="tiny" style="margin-top:14px"><a class="ilink" href="/rendez-vous/">Voir le déroulement du rendez-vous</a></p>
-        </div>
-        <div class="contact-panel">
-          <h2>Par email</h2>
-          <p class="small mb0">Vous préférez votre messagerie ?<br><a class="ilink" href="mailto:contact@aigeoconseil.com">contact@aigeoconseil.com</a></p>
-        </div>
-      </div>
-    </div>
-    <div class="wrap contact-meta"><span>Marques à distance · commerces et artisans en Alsace</span><span>Georges Hartmann &amp; Romain Boos</span></div>
-  </section>
-</div>
-
-</main>
-
-<div class="wrap"><footer>
-  <div>© 2026 AIGEO · Georges Hartmann &amp; Romain Boos<br>Visibilité des marques dans les réponses génératives · E-commerce à distance, commerces de proximité en Alsace
-    <div class="footer-links"><a class="ilink" href="/tarifs/">Tarifs</a><a class="ilink" href="/#commerces" onclick="go('commerces');return false;">Commerces et artisans</a><a class="ilink" href="/faq/">Questions fréquentes</a><a class="ilink" href="https://espace.aigeoconseil.com">Espace client</a><a class="ilink" href="/mentions-legales/">Mentions légales</a><a class="ilink" href="/confidentialite/">Confidentialité</a><a class="ilink" href="/conditions-generales/">Conditions générales</a></div>
+ </section>
+<section id="blog" class="section hub"><div class="wrap"><div class="catalogHead"><h2>Guides pratiques</h2><a class="textLink" href="/blog/">Voir tous les guides<svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"></use></svg></a></div><div class="cartesArticles"><a class="carteArticle" href="/blog/ia-confond-entreprises-meme-nom/"><img class="vignette" src="/blog/ia-confond-entreprises-meme-nom/vignette.webp" alt="Deux entreprises fictives portent le nom Atelier X. Une plaque en laiton sur une porte bleu nuit fait face à une plaque émaillée sur une porte mauve." width="720" height="405" loading="lazy"><span>Vérifier · 28 décembre 2026</span><h3>L’IA confond-elle votre entreprise avec un homonyme ?</h3></a><a class="carteArticle" href="/blog/ia-lien-reservation-site-officiel-intermediaire/"><img class="vignette" src="/blog/ia-lien-reservation-site-officiel-intermediaire/vignette.webp" alt="Où mène le lien de réservation de l’IA ? Deux chemins violets aboutissent à deux tickets de restaurant." width="720" height="405" loading="lazy"><span>Vérifier · 27 décembre 2026</span><h3>Où mène le lien de réservation proposé par l’IA ?</h3></a><a class="carteArticle" href="/blog/retours-apres-fetes-conditions-produit-ia/"><img class="vignette" src="/blog/retours-apres-fetes-conditions-produit-ia/vignette.webp" alt="Retours après les fêtes. Une flèche en demi-tour sort d’un colis ouvert portant une étiquette vierge." width="720" height="405" loading="lazy"><span>Corriger · 26 décembre 2026</span><h3>Retours après les fêtes, que préciser sur une fiche produit ?</h3></a><a class="carteArticle" href="/blog/avis-clients-criteres-choix-ia/"><img class="vignette" src="/blog/avis-clients-criteres-choix-ia/vignette.webp" alt="Avis clients. Que vérifier derrière un conseil d’IA ? Deux fiches annotées dans un carnet évoquent le calme et le bruit, sans note ni témoignage réel." width="720" height="405" loading="lazy"><span>Vérifier · 25 décembre 2026</span><h3>Les avis confirment-ils le conseil de l’IA ?</h3></a><a class="carteArticle" href="/blog/horaires-exceptionnels-google-fetes-visibilite-ia/"><img class="vignette" src="/blog/horaires-exceptionnels-google-fetes-visibilite-ia/vignette.webp" alt="Mise en situation. Sur la vitrine d’une boulangerie, une ardoise indique la fermeture à 13 h le 24 décembre et le retrait des commandes jusqu’à midi." width="720" height="405" loading="lazy"><span>Corriger · 24 décembre 2026</span><h3>Votre magasin est-il ouvert aux horaires annoncés ?</h3></a><a class="carteArticle" href="/blog/date-limite-commande-livraison-ia/"><img class="vignette" src="/blog/date-limite-commande-livraison-ia/vignette.webp" alt="Mise en situation. Jusqu’à quand commander pour les fêtes ? Un colis au ruban violet repose devant un calendrier où le 23 est entouré." width="720" height="405" loading="lazy"><span>Corriger · 23 décembre 2026</span><h3>Quelle date limite de commande afficher avant les fêtes ?</h3></a></div><details class="allLinks"><summary>Tous les articles <svg class="icon" aria-hidden="true"><use href="#i-ChevronDown"></use></svg></summary><div><a href="/blog/aigeo-comprendre-place-reponses-ia/">Comment AIGEO lit une réponse d’IA</a><a href="/blog/apres-la-prestation-quels-fichiers-gardez-vous/">Quels fichiers le client reçoit-il en fin de mission ?</a><a href="/blog/avis-clients-criteres-choix-ia/">Les avis confirment-ils le conseil de l’IA ?</a><a href="/blog/chatgpt-recommande-concurrent-que-verifier/">ChatGPT recommande un concurrent. Que vérifier en premier ?</a><a href="/blog/chatgpt-sources-independantes/">Les trois sources de ChatGPT sont-elles indépendantes ?</a><a href="/blog/citation-ia-verifier-passage-source/">Comment vérifier une citation, phrase par phrase ?</a><a href="/blog/client-cherche-solution-avant-votre-nom/">Comment formuler une question sans citer votre marque ?</a><a href="/blog/coherence-informations-entreprise-visibilite/">Vos coordonnées et vos offres concordent-elles partout ?</a><a href="/blog/correction-contenu-observer-visibilite-ia/">Après une correction, comment suivre votre visibilité ?</a><a href="/blog/geo-explique-simplement-entreprises/">À quoi sert le GEO pour une entreprise ?</a><a href="/blog/geo-vs-seo-ce-qui-change/">GEO et SEO, que deviennent les clics quand Google répond ?</a><a href="/blog/horaires-exceptionnels-google-fetes-visibilite-ia/">Votre magasin est-il ouvert aux horaires annoncés ?</a><a href="/blog/ia-fiche-produit-reference-variante/">Deux références proches, laquelle répond au besoin ?</a><a href="/blog/ia-lien-reservation-site-officiel-intermediaire/">Où mène le lien de réservation proposé par l’IA ?</a><a href="/blog/livrer-a-une-adresse-ne-dit-pas-comment-entrer/">La livraison comprend-elle la montée à l’étage ?</a><a href="/blog/mieux-presenter-entreprise-en-ligne-premieres-actions/">Quelles informations corriger en premier sur votre site ?</a><a href="/blog/photo-texte-service-visibilite-ia/">Que préciser sous la photo d’une réalisation ?</a><a href="/blog/publicite-ia-generative-ce-qui-a-change/">Publicité dans les IA, les annonces de l’automne 2026</a><a href="/blog/publicite-reponses-ia-visibilite-marque-geo/">Comment distinguer publicité et visibilité naturelle dans les IA ?</a><a href="/blog/reecrire-reponse-faq-perimetre-condition/">Comment répondre dans une FAQ sans élargir votre offre ?</a><a href="/blog/reponse-ia-lire-la-source/">Que lire autour du passage cité par une IA ?</a><a href="/blog/requetes-conversationnelles-achat/">À quel moment les acheteurs français consultent-ils une IA ?</a><a href="/blog/retours-apres-fetes-conditions-produit-ia/">Retours après les fêtes, que préciser sur une fiche produit ?</a><a href="/blog/robots-ia-recherche-entrainement/">Quelle différence entre robots de recherche et d’entraînement ?</a><a href="/blog/search-console-mesurer-visibilite-ia-google/">Que mesurer dans Search Console pour les réponses IA de Google ?</a><a href="/blog/une-piece-ou-une-serie-dites-ce-que-vous-vendez/">Peut-on acheter une seule pièce ou faut-il commander un lot ?</a></div></details></div></section><section class="wrap onward"><div id="apropos"><h2>Qui réalise l’audit ?</h2><p>Georges Hartmann et Romain Boos accompagnent les marques en ligne et les entreprises locales en Alsace.</p><a class="textLink" href="/a-propos/">Découvrir l’équipe<svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"></use></svg></a></div><div id="commerces"><h2>Commerce ou artisan ?</h2><p>Découvrez comment vérifier votre zone d’intervention, vos horaires et les prestations décrites en ligne.</p><a class="textLink" href="/commerces/">Voir le parcours local<svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"></use></svg></a></div><div id="contact"><h2>Une question ?</h2><p>Consultez la <a href="/faq/">FAQ</a> ou préparez un <a href="/rendez-vous/">échange de 30 minutes</a> avec l’équipe.</p><a class="textLink" href="/contact/">Nous contacter<svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"></use></svg></a></div></section> <section class="closer">
+  <div class="wrap">
+ 
+   <h2>Et pour <em>votre site&#8239;?</em></h2>
+   <button class="btn big accent" data-test>Tester mon site gratuitement <svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"/></svg></button><p class="fine">Sans compte · 3 questions sur OpenAI</p>
   </div>
-  <div class="social" id="social-footer"></div>
-</footer></div>
-<script>
-/* =========================================================
-   RÉGLAGES : tout ce qui se modifie sans toucher au reste.
-   ========================================================= */
-const EMAIL = "contact@aigeoconseil.com";
-const FREE_SCAN_URL = "https://app.aigeoconseil.com/scan";
-
-function heroScanDestination(rawValue){
-  const value=String(rawValue||'').trim();
-  if(!value) throw new Error("Entrez l'adresse de votre site.");
-  if(/\s/.test(value)) throw new Error("Cette adresse ne ressemble pas à un site. Exemple : votreentreprise.fr");
-  const candidate=/^https?:\/\//i.test(value)?value:'https://'+value;
-  let website;
-  try{website=new URL(candidate)}catch(e){throw new Error("Cette adresse ne ressemble pas à un site. Exemple : votreentreprise.fr");}
-  if(!['http:','https:'].includes(website.protocol)||website.username||website.password){
-    throw new Error("Cette adresse ne ressemble pas à un site. Exemple : votreentreprise.fr");
-  }
-  const labels=website.hostname.toLowerCase().split('.');
-  if(labels.length<2||labels.some(label=>!label||!/^[a-z0-9-]+$/.test(label)||label.startsWith('-')||label.endsWith('-'))){
-    throw new Error("Cette adresse ne ressemble pas à un site. Exemple : votreentreprise.fr");
-  }
-  website.hash='';
-  const destination=new URL(FREE_SCAN_URL);
-  destination.searchParams.set('url',website.toString());
-  destination.searchParams.set('src','site');
-  return destination.toString();
-}
-
-function clearHeroScanError(){
-  const input=document.getElementById('hero-scan-url');
-  const error=document.getElementById('hero-scan-error');
-  if(input) input.removeAttribute('aria-invalid');
-  if(error){error.hidden=true;error.textContent='';}
-}
-
-function submitHeroScan(event){
-  event.preventDefault();
-  const input=document.getElementById('hero-scan-url');
-  const error=document.getElementById('hero-scan-error');
-  try{
-    const destination=heroScanDestination(input?input.value:'');
-    clearHeroScanError();
-    window.location.assign(destination);
-  }catch(reason){
-    if(input){input.setAttribute('aria-invalid','true');input.focus();}
-    if(error){error.textContent=reason instanceof Error?reason.message:"Entrez l'adresse de votre site.";error.hidden=false;}
-  }
-}
-
-/* Photos en noir et blanc, pour harmoniser deux prises de vue
-   très différentes. Passe à false pour revenir à la couleur. */
-const PHOTOS_NB = true;
-
-const SOCIALS = [
-  {name:"LinkedIn",  url:"https://www.linkedin.com/company/agence-aigeo/", icon:'<path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.76V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9z"/>'},
-  {name:"Instagram", url:"https://www.instagram.com/aigeo.conseil/", icon:'<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3"/>'},
-  {name:"TikTok",    url:"https://www.tiktok.com/@aigeo.conseil", icon:'<path d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.2c-1.5 0-2.8-.4-4-1.2v6.1c0 3.2-2.6 5.8-5.8 5.8S5 18.2 5 15s2.6-5.8 5.8-5.8c.3 0 .6 0 .9.1v3.3c-.3-.1-.6-.2-.9-.2-1.4 0-2.6 1.2-2.6 2.6s1.2 2.6 2.6 2.6 2.6-1.2 2.6-2.6V3h3.2z"/>'},
-];
-
-/* ---------------------------------------------------------
-   RETOURS CLIENTS
-   Tant que TEMOIGNAGES_EXEMPLE vaut true, un bandeau signale
-   que ce sont des exemples de mise en page. Remplace les
-   trois entrées par de vrais retours, avec l'accord écrit
-   de la personne citée, puis passe la valeur à false.
-   --------------------------------------------------------- */
-const TEMOIGNAGES_EXEMPLE = false;
-const TEMOIGNAGES = [];
-
-const PAGES=[
-  ['accueil','Accueil'],['offres','Offres'],['methode','Méthode'],
-  ['blog','Blog'],['contact','Contact']
-];
-const ALIAS={local:'commerces',preuve:'methode',recevez:'offres',apropos:'accueil',veille:'offres',audit:'offres'};
-const TOPICS={audit:"Définir mon Audit AIGEO",expert:"Expert ou Pilote",commerce:"Commerce ou artisan en Alsace"};
-function setTopic(k){const s=document.getElementById('f0');if(s&&TOPICS[k])s.value=TOPICS[k];}
-
-/* ========================= MOTEUR ========================= */
-const LOGO_D="/brand/aigeo-logo-noir.svg", LOGO_L="/brand/aigeo-logo-blanc.svg";
-
-function buildSocials(){
-  const html=SOCIALS.map(s=>
-    `<a href="${s.url}" target="_blank" rel="noopener" aria-label="${s.name}" title="${s.name}"><svg viewBox="0 0 24 24">${s.icon}</svg></a>`
-  ).join('');
-  ['social-contact','social-footer'].forEach(id=>{
-    const el=document.getElementById(id); if(el) el.innerHTML=html;
-  });
-}
-
-function buildTestimonials(){
-  const grid=document.getElementById('testi-grid');
-  const note=document.getElementById('testi-notice');
-  if(!grid) return;
-  if(TEMOIGNAGES_EXEMPLE && note){
-    note.innerHTML='<div class="notice"><b>Exemples de mise en page.</b> À remplacer par de vrais retours clients, avec accord écrit, avant la mise en ligne.</div>';
-  }
-  grid.innerHTML=TEMOIGNAGES.map(t=>
-    `<div class="testi"><div class="q">« ${t.q} »</div>
-     <div class="who"><div class="av"></div><div><b>${t.n}</b><div class="tiny">${t.r}</div></div></div></div>`
-  ).join('');
-}
-
-const nav=document.getElementById('nav');
-PAGES.forEach(([id,label])=>{
-  const b=document.createElement('button');b.textContent=label;b.dataset.id=id;
-  b.onclick=()=>go(id);nav.appendChild(b);
-});
-{const v=document.createElement('a');v.href='/services/';v.textContent='Services';nav.insertBefore(v,nav.querySelector('button[data-id="methode"]'));}
-{const f=document.createElement('a');f.href='/faq/';f.textContent='FAQ';nav.insertBefore(f,nav.querySelector('button[data-id="contact"]'));}
-{const g=document.createElement('a');g.href='/guide-videos/';g.textContent='Guide vidéo';nav.insertBefore(g,nav.querySelector('button[data-id="methode"]'));}
-function go(id){
-  id=ALIAS[id]||id;
-  if(!document.getElementById(id)||!document.getElementById(id).classList.contains('page')) id='accueil';
-  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===id));
-  nav.querySelectorAll('button[data-id]').forEach(b=>b.classList.toggle('on',b.dataset.id===id));
-  window.scrollTo({top:0,behavior:'instant'});
-  history.replaceState(null,'','#'+id);
-}
-
-const SUN='<path d="M12 4V2m0 20v-2m8-8h2M2 12h2m13.7-5.7 1.4-1.4M4.9 19.1l1.4-1.4m0-11.4L4.9 4.9m14.2 14.2-1.4-1.4"/><circle cx="12" cy="12" r="4"/>';
-const MOON='<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
-function applyTheme(t){
-  document.documentElement.dataset.theme=t;
-  document.getElementById('logo').src = (t==='dark')?LOGO_L:LOGO_D;
-  document.getElementById('ticon').innerHTML = (t==='dark')?SUN:MOON;
-}
-function toggleTheme(){
-  const next=document.documentElement.dataset.theme==='dark'?'light':'dark';
-  applyTheme(next);
-  try{localStorage.setItem('aigeo-theme',next)}catch(e){}
-}
-let start='light';
-try{
-  const s=localStorage.getItem('aigeo-theme');
-  if(s) start=s;
-  else if(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches) start='dark';
-}catch(e){}
-applyTheme(start);
-document.documentElement.dataset.photos = PHOTOS_NB ? 'nb' : 'couleur';
-buildSocials();
-buildTestimonials();
-document.querySelectorAll('.mailto').forEach(a=>{a.href='mailto:'+EMAIL;a.textContent=EMAIL;});
-document.addEventListener('click',e=>{const t=e.target.closest('[data-topic]');if(t)setTopic(t.dataset.topic);});
-window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
-go((location.hash||'#accueil').slice(1));
-try{const k=new URLSearchParams(location.search).get('sujet');if(k){setTopic(k);go('contact');}}catch(e){}
-window.addEventListener('load',()=>requestAnimationFrame(()=>window.scrollTo(0,0)));
-
-function v(id){const el=document.getElementById(id);return el?el.value.trim():'';}
-async function send(e){
-  e.preventDefault();
-  const form=e.currentTarget;
-  const button=form.querySelector('button[type="submit"]');
-  const status=document.getElementById('contact-status');
-  if(button.disabled)return;
-  const objet=v('f0'), marque=v('f1');
-  const context=new URLSearchParams(window.location.search);
-  const scan=context.get('scan')||'';
-  const site=context.get('site')||'';
-  status.hidden=false;
-  button.disabled=true;
-  status.textContent='Envoi en cours…';
-  try{
-    const extra=[v('f4')&&('Secteur : '+v('f4')),v('f5')&&('Marché : '+v('f5')),site&&('Site testé : '+site),scan&&('Test : '+scan)].filter(Boolean).join('\n');
-    const response=await fetch('/api/contact',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({topic:objet,brand:marque,email:v('f2'),message:v('f3')+(extra?'\n\n'+extra:''),website:v('fofficeFax')})
-    });
-    if(!response.ok)throw new Error('contact_unavailable');
-    status.textContent='Votre demande a été envoyée. Nous vous répondrons par email.';
-    form.reset();
-  }catch{
-    status.textContent="L'envoi n'a pas abouti. Vos réponses sont conservées à l'écran ; écrivez-nous directement à contact@aigeoconseil.com.";
-  }finally{
-    button.disabled=false;
-  }
-}
-
-function showScanContext(){
-  const context=new URLSearchParams(window.location.search);
-  const scan=context.get('scan');
-  const site=context.get('site');
-  const offre=context.get('offre');
-  if(!scan&&!site&&!offre)return;
-  const form=document.querySelector('#contact form');
-  if(!form)return;
-  const reason=document.getElementById('f0');
-  if(offre==='audit'&&reason)reason.value='Définir mon Audit AIGEO';
-  else if((scan||site)&&reason)reason.value='Résultat du test gratuit';
-  if(scan||site){
-    const note=document.createElement('p');
-    note.className='small';
-    note.textContent='Votre résultat de test sera rappelé dans le message'+(site?' pour '+site:'')+'.';
-    form.prepend(note);
-  }
-}
-showScanContext();
-</script>
-<script src="/black-friday-2026.js" defer></script>
-<script src="/noel-2026.js" defer></script>
-</body>
-</html>
+ </section>
+</main><footer class="globalFoot"><div class="wrap"><div class="footGrid"><div><a class="brand" href="/" aria-label="AIGEO · Accueil"><img class="lightAsset" alt="AIGEO" width="136" height="29" src="/assets/logo.svg"><img class="darkAsset" alt="AIGEO" width="136" height="29" src="/assets/logo-blanc.svg"></a><p>Georges Hartmann<br>et Romain Boos<br>Alsace · France</p></div><div><strong>Découvrir</strong><a href="#test-gratuit">Test gratuit</a><a href="#audit">Exemple d’audit</a><a href="/methode/">Fonctionnement</a><a href="/tarifs/">Tarifs</a><a href="/services/">Services</a><a href="/commerces/">Commerces et artisans</a></div><div><strong>Ressources</strong><a href="/blog/">Tous les guides</a><a href="/blog/#analyses">Analyses publiées</a><a href="#etudes">Études externes</a><a href="/faq/">Questions fréquentes</a><a href="/guide-videos/">Guide vidéo</a></div><div><strong>AIGEO</strong><a href="/a-propos/">À propos</a><a href="/contact/">Contact</a><a href="/rendez-vous/">Rendez-vous</a><a href="https://espace.aigeoconseil.com">Espace client <svg class="icon" aria-hidden="true"><use href="#i-ArrowUpRight"></use></svg></a></div><div><strong>Informations légales</strong><a href="/mentions-legales/">Mentions légales</a><a href="/confidentialite/">Confidentialité</a><a href="/conditions-generales/">Conditions générales</a><a href="/conditions-generales/espace/">Espace et données</a><a href="/conditions-generales/guide-videos/">Vente du guide</a><a href="/conditions-generales/retractation/">Rétractation</a></div></div><div class="footEnd"><span>© 2026 AIGEO</span><span class="footSocial"><a href="https://www.linkedin.com/company/agence-aigeo/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/aigeo.conseil/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@aigeo.conseil" target="_blank" rel="noopener">TikTok</a></span><a href="#accueil">Haut de page <svg class="icon" aria-hidden="true"><use href="#i-ArrowUp"></use></svg></a></div></div></footer><dialog id="dialog" aria-labelledby="modalTitle">
+ <div class="dhead"><button id="back" class="round" hidden aria-label="Retour"><svg class="icon" aria-hidden="true"><use href="#i-ArrowLeft"/></svg></button><img class="lightAsset" alt="AIGEO" width="110" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iQ2FscXVlXzEiIGRhdGEtbmFtZT0iQ2FscXVlIDEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHZpZXdCb3g9IjAgMCAxNDE3LjMyIDMwMCI+CiAgPGRlZnM+CiAgICA8c3R5bGU+CiAgICAgIC5jbHMtMSB7CiAgICAgICAgZmlsbDogdXJsKCNEw6lncmFkw6lfc2Fuc19ub21fMTEzKTsKICAgICAgfQoKICAgICAgLmNscy0xLCAuY2xzLTIsIC5jbHMtMywgLmNscy00LCAuY2xzLTUgewogICAgICAgIHN0cm9rZS13aWR0aDogMHB4OwogICAgICB9CgogICAgICAuY2xzLTMgewogICAgICAgIGZpbGw6IHVybCgjRMOpZ3JhZMOpX3NhbnNfbm9tXzE3NCk7CiAgICAgIH0KCiAgICAgIC5jbHMtNCB7CiAgICAgICAgZmlsbDogdXJsKCNEw6lncmFkw6lfc2Fuc19ub21fMTEzLTIpOwogICAgICB9CgogICAgICAuY2xzLTUgewogICAgICAgIGZpbGw6IHVybCgjRMOpZ3JhZMOpX3NhbnNfbm9tXzExMy0zKTsKICAgICAgfQogICAgPC9zdHlsZT4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iRMOpZ3JhZMOpX3NhbnNfbm9tXzE3NCIgZGF0YS1uYW1lPSJEw6lncmFkw6kgc2FucyBub20gMTc0IiB4MT0iMTcyLjA2IiB5MT0iMTY4LjQ1IiB4Mj0iMzAwLjA0IiB5Mj0iMTY4LjQ1IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzc1MGNiYSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjODA2YTgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9IkTDqWdyYWTDqV9zYW5zX25vbV8xMTMiIGRhdGEtbmFtZT0iRMOpZ3JhZMOpIHNhbnMgbm9tIDExMyIgeDE9Ijk4NS40NiIgeTE9IjE1MC4wOSIgeDI9IjExNDguMzgiIHkyPSIxNTAuMDkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNzUxNWJjIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2NjMGJhYiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iRMOpZ3JhZMOpX3NhbnNfbm9tXzExMy0yIiBkYXRhLW5hbWU9IkTDqWdyYWTDqSBzYW5zIG5vbSAxMTMiIHkxPSI2Mi43MSIgeTI9IjYyLjcxIiB4bGluazpocmVmPSIjRMOpZ3JhZMOpX3NhbnNfbm9tXzExMyIvPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJEw6lncmFkw6lfc2Fuc19ub21fMTEzLTMiIGRhdGEtbmFtZT0iRMOpZ3JhZMOpIHNhbnMgbm9tIDExMyIgeTE9IjIzNy4xNiIgeTI9IjIzNy4xNiIgeGxpbms6aHJlZj0iI0TDqWdyYWTDqV9zYW5zX25vbV8xMTMiLz4KICA8L2RlZnM+CiAgPHBhdGggY2xhc3M9ImNscy0zIiBkPSJtMTcyLjA2LDIwNC43OWMxMy4yMiw0LjcsMjIuOTQsMTQuMSwyNy43NywyNy40Miw5LjEtMjEuNDksMjguOTEtMzUuNTIsNTEuODEtMzYuMjYsOS4wNi0uMjksMTcuNTMtMS43NiwyNS4yNi02LjIsMjMuMi0xMy4zNSwzMC4zNS00My4xNywxNS4wNS02NS4zOS04LjkyLTEyLjk2LTI0LjQyLTIwLjY0LTQwLjI3LTE5LjU3LTQuNTIuMy04LjUzLDEuMzYtMTIuNDYsMi43Ny0xOC42NSw2LjcxLTMwLjUyLDI0LjEtMzAuMDIsNDMuOTItLjYzLDguODgtMi4yMywxNy4wOS02LjI3LDI0LjgyLTYuNzQsMTIuODgtMTcuMDQsMjIuNzktMzAuODcsMjguNVoiLz4KICA8cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Im0yMDQuODEsMTI3LjgzYzQuNS0xMy4yOSwxNC4zMS0yMi45OSwyNy41MS0yNy42OC0xOC4yMS03LjI5LTMxLjM2LTIyLjc4LTM1LjM5LTQxLjY2LTEuMTEtNS4xNy0xLjM3LTEwLjA0LTEuNjYtMTUuMzEtMS0xOC4xMS0xMi4wMi0zMy40NC0yOC45NS00MC4wOS0xNS43NC02LjE5LTMzLjcxLTIuODgtNDYuMzYsOC4zLTEyLjU2LDExLjA5LTE4LjI1LDI4LjI2LTE0LjEyLDQ0Ljc5LDQuOTIsMTkuNjcsMjIuMywzNC4yMyw0Mi44MywzNC42NSwxNC45OC4zMSwyOC44Miw0LjkxLDQwLjM0LDE0Ljk5LDYuODQsNS45OSwxMi4wNSwxMy4yNywxNS44LDIyLjAyWiIvPgogIDxwYXRoIGNsYXNzPSJjbHMtMiIgZD0ibTQ5LjI3LDE5NS4xNWMyNC43OC0yLjMsNDEuMTktMjEuOSw0MS43NC00Ni4zNy4xLTQuMjMuMjMtOC4wNywxLjI3LTEyLjM0LDQuNDItMTguMzIsMTcuNzYtMzQuMzQsMzUuNzgtNDEuMDQtMTQuMTUtNS41OS0yMi42NC0xMy41MS0yNy44MS0yNy43Ni02LjA5LDE0LjM0LTE2LjU5LDI1LjQyLTMwLjUxLDMxLjY4LTguMjcsMy43Mi0xNy4wOSw1LjE5LTI2LjE5LDUuMTYtMy4yNC0uMDEtNi4xOC44LTkuMDUsMS41QzEzLjQ4LDExMS4xMy0uNzQsMTI5LjgzLjAzLDE1MS41NGMuNDQsMTIuMjYsNS4zOSwyMy41NiwxNC42LDMxLjg0LDkuNjIsOC42NSwyMS44MiwxMi45NSwzNC42NCwxMS43NloiLz4KICA8cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Im0xNjAuMzIsMjk4LjgzYzEzLjM4LTMsMjQuMDMtMTIuMDQsMzAuMDUtMjQuMTEsOC4yOS0xNi42Myw1LjY5LTM2LjY1LTYuOTEtNTAuNTktOS4zLTEwLjI5LTIyLjU0LTE1LjI3LTM2LjMxLTE1LjEzLTUuNzguMDYtMTEuMDktMS4xMy0xNi40MS0yLjk1LTE1LjcyLTUuMzktMjkuMzYtMTcuNzktMzUuNDktMzMuNzZsLTQuMzksOC45Yy01LjM2LDguNy0xMi45MSwxNS4wOC0yMi45NCwxOC43Nyw5LjMzLDMuNzMsMTYuOTIsOS41MiwyMy4xNiwxNy4yMSw4LjksMTAuOTcsMTMuNTYsMjQuMjYsMTMuMTcsMzguNTYuOSwyOC44OSwyNy40OCw0OS41Miw1Ni4wNyw0My4xWiIvPgogIDxyZWN0IGNsYXNzPSJjbHMtMSIgeD0iOTg1LjQ2IiB5PSIxMzcuNDYiIHdpZHRoPSIxNjIuOTIiIGhlaWdodD0iMjUuMjciLz4KICA8cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Im0xNDAyLjEsOTguNzhjLTE3LjM2LTI3LjU0LTQ3LjMyLTQ0LjkxLTgxLjQ3LTQ3LjYtNDIuMTktMy4zMi04My4yMiwxNC43OC0xMDUuOTIsNDguMTQtMTguNzUsMjcuNTYtMjEuNTQsNjEuMDktNy43Miw5MS4xNCwxMi4xNiwyNi40NiwzNi4yMyw0Ni4yMiw2Ni4wNSw1NC4yNCwxNS41OCw0LjIsMzEuMzEsNS4yNiw0Ny41OCwzLjg0LDQ3LjA1LTQuMTEsODQuMS0zNC4wNCw5NC4yMy03Ny41Nyw1Ljg2LTI1LjE1LDEuMDktNTAuMjMtMTIuNzYtNzIuMlptLTEzLjE0LDY2LjcyYy0xMC45MSw0NS41Ny01OC4yNiw2OS4yNS0xMDUuNzUsNTcuMjUtMjAuNjgtNS4yMi0zNy42MS0xNy45OC00Ny43Mi0zNS41MS0xNi4zMy0yOC4yOS0xMi4yLTYzLjMxLDExLjQxLTg2Ljg4LDIxLjUyLTIxLjQ4LDU0LjE5LTMwLjA2LDg0LjctMjIuOTUsNDEuNzMsOS43Miw2Ni43Miw0OS4wMyw1Ny4zNyw4OC4wOFoiLz4KICA8cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Im00NjguMTEsODIuMS04NC4yNCwxNjcuODdoLTMxLjc2bDk2LjUzLTE4Ny4yOGM0LjA1LTcuODYsMTEuNjktMTIuNzIsMTkuOTgtMTIuNzJoLjEyYzguMzMsMCwxNi4wMSw0LjkxLDIwLjA0LDEyLjgzbDk1LjM2LDE4Ny4xN2gtMzAuNzhsLTgxLjc0LTE2MC45M2MtMS40Ni0yLjg4LTUuNTctMi44Ny03LjAyLjAybC04MC43NCwxNjAuOTFaIi8+CiAgPHBvbHlnb24gY2xhc3M9ImNscy0yIiBwb2ludHM9IjY2MS44NCA1MC4wOSA2NjEuODQgMjUwIDYzMy44NiAyNTAgNjMzLjg3IDUwIDY2MS44NCA1MC4wOSIvPgogIDxyZWN0IGNsYXNzPSJjbHMtNCIgeD0iOTg1LjQ2IiB5PSI0OS45OCIgd2lkdGg9IjE2Mi45MiIgaGVpZ2h0PSIyNS40NyIvPgogIDxyZWN0IGNsYXNzPSJjbHMtNSIgeD0iOTg1LjQ2IiB5PSIyMjQuNTIiIHdpZHRoPSIxNjIuOTIiIGhlaWdodD0iMjUuMjciLz4KICA8cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Im04MzIuMjksMTQzLjE1bC0uMTcsMjMuOTIsNjYuMDYtLjA0LjA1LDMzLjEyYy03LjM1LDYuMTMtMTQuODQsMTEuMzYtMjMuNTIsMTYuMDQtMjMuNCwxMS4zOC01MS4wNSwxMy4wMy03NS41NSwzLjYyLTI0LjIxLTkuMy00MS41NC0yOC41NS00Ny40OC01MS45My0xMS4yMi00NC4xNSwyMC41NC04Ni43MSw2OC40OS05Mi42MywzMS4wMS0zLjgzLDU2LjYzLDUuNzgsNzguMTcsMjcuN2wxOC41NC0xNi44Yy0zMy4wNy0zNS4zNS04NS4xNS00NS4yNS0xMzAuNTgtMjcuMTItMzcuMDcsMTQuNzktNjEuODgsNDguMS02My44Nyw4NS42OS0yLjEsMzkuNjcsMjAuNTIsNzYuMzMsNTguNjYsOTMuOTcsMTkuMjIsOC44OCw0MC41LDEyLjM1LDYxLjM2LDEwLjczLDI0LjQzLTEuOSw0Ny41Ni0xMS4xLDY2LjQ4LTI1LjY5bDE1Ljg2LTEyLjIzdi02OC4zM3MtOTIuNDgsMC05Mi40OCwwWiIvPgo8L3N2Zz4="><img class="darkAsset" alt="AIGEO" width="110" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iQ2FscXVlXzEiIGRhdGEtbmFtZT0iQ2FscXVlIDEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHZpZXdCb3g9IjAgMCAxNDE3LjMyIDMwMCI+CiAgPGRlZnM+CiAgICA8c3R5bGU+CiAgICAgIC5jbHMtMSB7CiAgICAgICAgZmlsbDogdXJsKCNEw6lncmFkw6lfc2Fuc19ub21fMTEzKTsKICAgICAgfQoKICAgICAgLmNscy0xLCAuY2xzLTIsIC5jbHMtMywgLmNscy00LCAuY2xzLTUgewogICAgICAgIHN0cm9rZS13aWR0aDogMHB4OwogICAgICB9CgogICAgICAuY2xzLTIgewogICAgICAgIGZpbGw6IHVybCgjRMOpZ3JhZMOpX3NhbnNfbm9tXzE3NCk7CiAgICAgIH0KCiAgICAgIC5jbHMtMyB7CiAgICAgICAgZmlsbDogdXJsKCNEw6lncmFkw6lfc2Fuc19ub21fMTEzLTIpOwogICAgICB9CgogICAgICAuY2xzLTQgewogICAgICAgIGZpbGw6ICNmZmY7CiAgICAgIH0KCiAgICAgIC5jbHMtNSB7CiAgICAgICAgZmlsbDogdXJsKCNEw6lncmFkw6lfc2Fuc19ub21fMTEzLTMpOwogICAgICB9CiAgICA8L3N0eWxlPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJEw6lncmFkw6lfc2Fuc19ub21fMTc0IiBkYXRhLW5hbWU9IkTDqWdyYWTDqSBzYW5zIG5vbSAxNzQiIHgxPSIxNzIuMDYiIHkxPSIxNjguNDUiIHgyPSIzMDAuMDQiIHkyPSIxNjguNDUiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNzUwY2JhIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2M4MDZhOCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iRMOpZ3JhZMOpX3NhbnNfbm9tXzExMyIgZGF0YS1uYW1lPSJEw6lncmFkw6kgc2FucyBub20gMTEzIiB4MT0iOTg1LjQ2IiB5MT0iMTUwLjA5IiB4Mj0iMTE0OC4zOCIgeTI9IjE1MC4wOSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3NTE1YmMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjY2MwYmFiIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJEw6lncmFkw6lfc2Fuc19ub21fMTEzLTIiIGRhdGEtbmFtZT0iRMOpZ3JhZMOpIHNhbnMgbm9tIDExMyIgeTE9IjYyLjcxIiB5Mj0iNjIuNzEiIHhsaW5rOmhyZWY9IiNEw6lncmFkw6lfc2Fuc19ub21fMTEzIi8+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9IkTDqWdyYWTDqV9zYW5zX25vbV8xMTMtMyIgZGF0YS1uYW1lPSJEw6lncmFkw6kgc2FucyBub20gMTEzIiB5MT0iMjM3LjE2IiB5Mj0iMjM3LjE2IiB4bGluazpocmVmPSIjRMOpZ3JhZMOpX3NhbnNfbm9tXzExMyIvPgogIDwvZGVmcz4KICA8cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Im0xNzIuMDYsMjA0Ljc5YzEzLjIyLDQuNywyMi45NCwxNC4xLDI3Ljc3LDI3LjQyLDkuMS0yMS40OSwyOC45MS0zNS41Miw1MS44MS0zNi4yNiw5LjA2LS4yOSwxNy41My0xLjc2LDI1LjI2LTYuMiwyMy4yLTEzLjM1LDMwLjM1LTQzLjE3LDE1LjA1LTY1LjM5LTguOTItMTIuOTYtMjQuNDItMjAuNjQtNDAuMjctMTkuNTctNC41Mi4zLTguNTMsMS4zNi0xMi40NiwyLjc3LTE4LjY1LDYuNzEtMzAuNTIsMjQuMS0zMC4wMiw0My45Mi0uNjMsOC44OC0yLjIzLDE3LjA5LTYuMjcsMjQuODItNi43NCwxMi44OC0xNy4wNCwyMi43OS0zMC44NywyOC41WiIvPgogIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0ibTIwNC44MSwxMjcuODNjNC41LTEzLjI5LDE0LjMxLTIyLjk5LDI3LjUxLTI3LjY4LTE4LjIxLTcuMjktMzEuMzYtMjIuNzgtMzUuMzktNDEuNjYtMS4xMS01LjE3LTEuMzctMTAuMDQtMS42Ni0xNS4zMS0xLTE4LjExLTEyLjAyLTMzLjQ0LTI4Ljk1LTQwLjA5LTE1Ljc0LTYuMTktMzMuNzEtMi44OC00Ni4zNiw4LjMtMTIuNTYsMTEuMDktMTguMjUsMjguMjYtMTQuMTIsNDQuNzksNC45MiwxOS42NywyMi4zLDM0LjIzLDQyLjgzLDM0LjY1LDE0Ljk4LjMxLDI4LjgyLDQuOTEsNDAuMzQsMTQuOTksNi44NCw1Ljk5LDEyLjA1LDEzLjI3LDE1LjgsMjIuMDJaIi8+CiAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJtNDkuMjcsMTk1LjE1YzI0Ljc4LTIuMyw0MS4xOS0yMS45LDQxLjc0LTQ2LjM3LjEtNC4yMy4yMy04LjA3LDEuMjctMTIuMzQsNC40Mi0xOC4zMiwxNy43Ni0zNC4zNCwzNS43OC00MS4wNC0xNC4xNS01LjU5LTIyLjY0LTEzLjUxLTI3LjgxLTI3Ljc2LTYuMDksMTQuMzQtMTYuNTksMjUuNDItMzAuNTEsMzEuNjgtOC4yNywzLjcyLTE3LjA5LDUuMTktMjYuMTksNS4xNi0zLjI0LS4wMS02LjE4LjgtOS4wNSwxLjVDMTMuNDgsMTExLjEzLS43NCwxMjkuODMuMDMsMTUxLjU0Yy40NCwxMi4yNiw1LjM5LDIzLjU2LDE0LjYsMzEuODQsOS42Miw4LjY1LDIxLjgyLDEyLjk1LDM0LjY0LDExLjc2WiIvPgogIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0ibTE2MC4zMiwyOTguODNjMTMuMzgtMywyNC4wMy0xMi4wNCwzMC4wNS0yNC4xMSw4LjI5LTE2LjYzLDUuNjktMzYuNjUtNi45MS01MC41OS05LjMtMTAuMjktMjIuNTQtMTUuMjctMzYuMzEtMTUuMTMtNS43OC4wNi0xMS4wOS0xLjEzLTE2LjQxLTIuOTUtMTUuNzItNS4zOS0yOS4zNi0xNy43OS0zNS40OS0zMy43NmwtNC4zOSw4LjljLTUuMzYsOC43LTEyLjkxLDE1LjA4LTIyLjk0LDE4Ljc3LDkuMzMsMy43MywxNi45Miw5LjUyLDIzLjE2LDE3LjIxLDguOSwxMC45NywxMy41NiwyNC4yNiwxMy4xNywzOC41Ni45LDI4Ljg5LDI3LjQ4LDQ5LjUyLDU2LjA3LDQzLjFaIi8+CiAgPHJlY3QgY2xhc3M9ImNscy0xIiB4PSI5ODUuNDYiIHk9IjEzNy40NiIgd2lkdGg9IjE2Mi45MiIgaGVpZ2h0PSIyNS4yNyIvPgogIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0ibTE0MDIuMSw5OC43OGMtMTcuMzYtMjcuNTQtNDcuMzItNDQuOTEtODEuNDctNDcuNi00Mi4xOS0zLjMyLTgzLjIyLDE0Ljc4LTEwNS45Miw0OC4xNC0xOC43NSwyNy41Ni0yMS41NCw2MS4wOS03LjcyLDkxLjE0LDEyLjE2LDI2LjQ2LDM2LjIzLDQ2LjIyLDY2LjA1LDU0LjI0LDE1LjU4LDQuMiwzMS4zMSw1LjI2LDQ3LjU4LDMuODQsNDcuMDUtNC4xMSw4NC4xLTM0LjA0LDk0LjIzLTc3LjU3LDUuODYtMjUuMTUsMS4wOS01MC4yMy0xMi43Ni03Mi4yWm0tMTMuMTQsNjYuNzJjLTEwLjkxLDQ1LjU3LTU4LjI2LDY5LjI1LTEwNS43NSw1Ny4yNS0yMC42OC01LjIyLTM3LjYxLTE3Ljk4LTQ3LjcyLTM1LjUxLTE2LjMzLTI4LjI5LTEyLjItNjMuMzEsMTEuNDEtODYuODgsMjEuNTItMjEuNDgsNTQuMTktMzAuMDYsODQuNy0yMi45NSw0MS43Myw5LjcyLDY2LjcyLDQ5LjAzLDU3LjM3LDg4LjA4WiIvPgogIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0ibTQ2OC4xMSw4Mi4xLTg0LjI0LDE2Ny44N2gtMzEuNzZsOTYuNTMtMTg3LjI4YzQuMDUtNy44NiwxMS42OS0xMi43MiwxOS45OC0xMi43MmguMTJjOC4zMywwLDE2LjAxLDQuOTEsMjAuMDQsMTIuODNsOTUuMzYsMTg3LjE3aC0zMC43OGwtODEuNzQtMTYwLjkzYy0xLjQ2LTIuODgtNS41Ny0yLjg3LTcuMDIuMDJsLTgwLjc0LDE2MC45MVoiLz4KICA8cG9seWdvbiBjbGFzcz0iY2xzLTQiIHBvaW50cz0iNjYxLjg0IDUwLjA5IDY2MS44NCAyNTAgNjMzLjg2IDI1MCA2MzMuODcgNTAgNjYxLjg0IDUwLjA5Ii8+CiAgPHJlY3QgY2xhc3M9ImNscy0zIiB4PSI5ODUuNDYiIHk9IjQ5Ljk4IiB3aWR0aD0iMTYyLjkyIiBoZWlnaHQ9IjI1LjQ3Ii8+CiAgPHJlY3QgY2xhc3M9ImNscy01IiB4PSI5ODUuNDYiIHk9IjIyNC41MiIgd2lkdGg9IjE2Mi45MiIgaGVpZ2h0PSIyNS4yNyIvPgogIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0ibTgzMi4yOSwxNDMuMTVsLS4xNywyMy45Miw2Ni4wNi0uMDQuMDUsMzMuMTJjLTcuMzUsNi4xMy0xNC44NCwxMS4zNi0yMy41MiwxNi4wNC0yMy40LDExLjM4LTUxLjA1LDEzLjAzLTc1LjU1LDMuNjItMjQuMjEtOS4zLTQxLjU0LTI4LjU1LTQ3LjQ4LTUxLjkzLTExLjIyLTQ0LjE1LDIwLjU0LTg2LjcxLDY4LjQ5LTkyLjYzLDMxLjAxLTMuODMsNTYuNjMsNS43OCw3OC4xNywyNy43bDE4LjU0LTE2LjhjLTMzLjA3LTM1LjM1LTg1LjE1LTQ1LjI1LTEzMC41OC0yNy4xMi0zNy4wNywxNC43OS02MS44OCw0OC4xLTYzLjg3LDg1LjY5LTIuMSwzOS42NywyMC41Miw3Ni4zMyw1OC42Niw5My45NywxOS4yMiw4Ljg4LDQwLjUsMTIuMzUsNjEuMzYsMTAuNzMsMjQuNDMtMS45LDQ3LjU2LTExLjEsNjYuNDgtMjUuNjlsMTUuODYtMTIuMjN2LTY4LjMzcy05Mi40OCwwLTkyLjQ4LDBaIi8+Cjwvc3ZnPg=="><button id="close" class="round" aria-label="Fermer"><svg class="icon" aria-hidden="true"><use href="#i-X"/></svg></button></div>
+ <div id="panel"></div>
+</dialog><script src="/reglages-audit.js"></script><script src="/assets/accueil.js"></script><script src="/assets/apparence.js"></script></body></html>
